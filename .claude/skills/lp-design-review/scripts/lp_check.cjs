@@ -48,7 +48,17 @@ const url = /^https?:/.test(file) ? file : 'file://' + path.resolve(file);
   say(t.low.length === 0, `文字と背景のコントラスト（4.5:1、大きい文字3:1）: ${t.low.length ? t.low.join('、') : 'すべて満たす'}`);
   say(t.extNoNote.length === 0 ? true : false, `外部サイトへのリンクに「外部サイトに移動」の明示: 外部リンク ${t.ext}件${t.extNoNote.length ? '／明示なし: ' + t.extNoNote.join('、') : ''}`);
   if (t.placeholder.length) say(null, `href="#" のままのリンク（URL未設定）: ${t.placeholder.join('、')}`);
-  // 3. 動きを減らす設定で、動いている要素が残っていないか
+  // 3. 共有・検索・押しやすさ
+  const m = await p.evaluate(() => { const g = (q) => { const e = document.querySelector(q); return e ? (e.getAttribute('content') || e.textContent || '').trim() : ''; };
+    const btn = [...document.querySelectorAll('a,button')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && /予約|チケット|購入|申し込|reserve|ticket/i.test(e.textContent); }).map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent.trim().slice(0, 14), h: Math.round(r.height), w: Math.round(r.width) }; });
+    let ld = []; document.querySelectorAll('script[type="application/ld+json"]').forEach((s) => { try { const j = JSON.parse(s.textContent); (Array.isArray(j) ? j : [j]).forEach((x) => ld.push(x['@type'])); } catch (e) { ld.push('JSONエラー'); } });
+    return { title: document.title, desc: g('meta[name="description"]'), ogt: g('meta[property="og:title"]'), ogi: g('meta[property="og:image"]'), ogd: g('meta[property="og:description"]'), tw: g('meta[name="twitter:card"]'), vp: g('meta[name="viewport"]'), btn, ld }; });
+  say(!!m.title && !!m.desc, `title・meta description: ${m.title ? 'titleあり' : 'titleなし'}／${m.desc ? 'descriptionあり' : 'descriptionなし'}`);
+  say(!!(m.ogt && m.ogi) ? true : null, `OGP（og:title / og:image / og:description、twitter:card）: ${[m.ogt ? 'title' : '', m.ogi ? 'image' : '', m.ogd ? 'description' : '', m.tw ? 'twitter' : ''].filter(Boolean).join('・') || 'なし'}（SNS共有で絵が出ない）`);
+  say(!/user-scalable\s*=\s*no|maximum-scale\s*=\s*1(\.0)?\b/.test(m.vp), `ピンチ拡大を禁止していない（viewport: ${m.vp || 'なし'}）`);
+  const small = m.btn.filter((b) => b.h < 44); say(m.btn.length ? small.length === 0 : null, `予約ボタンの高さ44px以上: ${m.btn.length ? (small.length ? small.map((b) => `${b.h}px「${b.t}」`).join('、') : m.btn.length + '個すべて満たす') : '予約ボタンが見つからない'}`);
+  say(m.ld.some((x) => /Event/.test(x)) ? true : null, `構造化データ（TheaterEvent等）: ${m.ld.length ? m.ld.join('、') : 'なし'}`);
+  // 4. 動きを減らす設定で、動いている要素が残っていないか
   const rm = await p.evaluate(() => document.getAnimations().filter((x) => x.playState === 'running' && x.effect && x.effect.getComputedTiming().activeDuration > 1000).map((x) => (x.effect.target && (x.effect.target.className.baseVal ?? x.effect.target.className)) || '?'));
   say(rm.length === 0, `動きを減らす設定で動き続ける要素: ${rm.length ? [...new Set(rm)].slice(0, 6).join('、') : 'なし'}`);
   await b.close();

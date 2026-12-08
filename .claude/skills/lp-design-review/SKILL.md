@@ -28,6 +28,8 @@ node scripts/lp_check.cjs page.html --first "#choose .btns" --body ".story p,.da
 - 320/375/390px：1画面目に必須要素（例：公演地の2択）／横スクロールなし／スクリプトエラーなし
 - 本文17px以上（`--body` で本文だけ指定）／コントラスト4.5:1（大きい文字3:1）
 - 外部サイトへのリンクに「外部サイトに移動」の明示／`href="#"` の残り
+- title・meta description／OGP（og:title・og:image・og:description、twitter:card）／構造化データ（TheaterEvent）
+- ピンチ拡大を禁止していない／予約ボタンの高さ44px以上
 - 動きを減らす設定で動き続ける要素がない
 
 ### B. 目で見る（画像を開いて必ず見る）
