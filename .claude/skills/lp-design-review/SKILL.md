@@ -20,6 +20,8 @@ description: 演劇・文化事業の公演特設LP（スマホ中心の静的HT
 3. **動く図形**は `references/motion-silhouette.md` に沿って作る。時刻を受け取って描く関数（例 `window.__draw(t)`）と、自動の動きを止めるフラグを必ず用意する。
 4. **提出前チェック**（下）を全部通す。NGがあれば直してから出す。
 
+余白・文字サイズの段階・本文組みの数値の根拠と測定は `design-basics` スキルを使う。
+
 ## 提出前チェック
 ### A. 自動（スクリプト）
 ```
@@ -60,3 +62,4 @@ node scripts/motion_frames.cjs page.html --sel ".mermaid" --seek "__mermaidDraw"
 - 人魚が泳いで見えない／塊／髪が太い・禿げ・段差 → 形と動きを目で確認せず出した → B のチェック、motion-silhouette.md
 
 - 依頼の言葉を自分の解釈で作り、何度も作り直し（海の婦人で14往復）→ 目的と参考を確かめずに見た目から始めた → 手順0、practice-briefs.md
+- 両端揃えの本文に文節改行（auto-phrase）を当て、字間が不揃いに伸びた（ノアLPのあらすじ）→ 文節改行は見出し・短文だけ。本文の数値は design-basics で測る
