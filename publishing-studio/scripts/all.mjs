@@ -20,7 +20,17 @@ if (!id) {
 const step = (n, t) => console.log(`\n[${n}/5] ${t}`);
 try {
   step(1, 'validate');
-  const findings = await validateModel(loadIssue(id));
+  let findings = await validateModel(loadIssue(id));
+  if (!hasErrors(findings)) {
+    // page budget before building: measure the frames (same as publication:validate) so text overflow is reported here, not only after render
+    try {
+      const { probeLayout } = await import('./lib/layout-probe.mjs');
+      const m = loadIssue(id);
+      findings = await validateModel(m, { probe: await probeLayout(m) });
+    } catch (e) {
+      findings.push({ level: 'warning', code: 'LAYOUT_PROBE_SKIPPED', message: `layout/text-volume checks skipped: ${e.message.split('\n')[0]}` });
+    }
+  }
   for (const f of findings.filter((x) => x.level !== 'info')) console.log(`  ${f.level.toUpperCase()} ${f.code}: ${f.message}${f.where ? ` [${f.where}]` : ''}`);
   const model0 = loadIssue(id);
   const bnd = issueBoundary(model0.dir, { allowPublicTree: overrideRequested(flags) });

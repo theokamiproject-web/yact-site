@@ -89,6 +89,10 @@ test('preflight FAILs on overflowing text and on a PDF that no longer matches th
   pf = ws.run('preflight.mjs', 'test-issue-01');
   assert.equal(pf.status, 1);
   assert.match(pf.stdout, /FAIL\s+P19 overflow/);
+  // page budget: publication:all must report the measured overflow at step 1 (before the build), with how much to cut
+  const all = ws.run('all.mjs', 'test-issue-01');
+  const step1 = all.stdout.split('[2/5]')[0];
+  assert.match(step1, /TEXT_MAY_OVERFLOW: .*cut about \d+ characters/);
   fs.writeFileSync(dir, orig);
 });
 

@@ -115,7 +115,13 @@ export async function validateModel(model, { probe } = {}) {
   for (const [e, p] of plan) {
     const where = `flatplan p${e.pages.join('-')}`;
     const c = contractFor(reg.components[e.layout], roles.get(e.pages[0]));
-    if (p.fill > 1.05) add('warning', 'TEXT_MAY_OVERFLOW', `body text on p${e.pages.join('-')} is estimated at ${Math.round(p.fill * 100)}% of its (measured) frame`, where);
+    if (p.fill > 1.05) {
+      // page budget: say how much to cut, or how many pages the overflow would take (saddle-stitch grows in 4-page steps)
+      const cut = Math.ceil((p.capacity ?? 0) * (p.fill - 1) / 10) * 10;
+      const extra = Math.ceil(p.fill - 1);
+      const saddle = model.issue?.binding === 'saddle-stitch' ? `; saddle-stitch: the issue grows by ${Math.ceil(extra / 4) * 4} pages (${model.issue.pages} -> ${model.issue.pages + Math.ceil(extra / 4) * 4})` : '';
+      add('warning', 'TEXT_MAY_OVERFLOW', `body text on p${e.pages.join('-')} is estimated at ${Math.round(p.fill * 100)}% of its (measured) frame: cut about ${cut} characters (estimate; re-run validate after editing), or add ${extra} page(s) for this article${saddle}`, where);
+    }
     else if (e.intentional_sparse || c.sparseAllowed) continue;
     else if (!p.blocks.length) add('warning', 'TEXT_PAGE_EMPTY', `p${e.pages.join('-')} (${e.layout}) is a text layout but receives no body text; shorten the plan, add copy, or declare intentional_sparse with a reason`, where);
     else if (c.expected && p.fill < c.expected[0]) add('warning', 'TEXT_UNDERFILLED', `body text on p${e.pages.join('-')} is estimated at ${Math.round(p.fill * 100)}% of its frame; a "${roles.get(e.pages[0])}" page of this component is expected ≥${Math.round(c.expected[0] * 100)}% (heuristic, estimate before rendering)`, where);

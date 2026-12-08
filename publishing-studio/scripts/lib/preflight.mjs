@@ -135,7 +135,7 @@ export async function runPreflight(id) {
     const broken = pg.flatMap((m) => m.images.filter((i) => !i.ok).map((i) => ({ n: m.n, f: i.file })));
     add('P18', 'broken images', broken.length ? 'FAIL' : 'PASS', broken.length ? broken.map((b) => `p${b.n} ${b.f}`).join(', ') : `${pg.reduce((a, m) => a + m.images.length, 0)} placed image(s) decoded`, broken.map((b) => b.n));
     const ov = pg.filter((m) => m.overflow.length || m.outside.length);
-    add('P19', 'overflow / text clipping', ov.length ? 'FAIL' : 'PASS', ov.length ? ov.map((m) => `p${m.n}: ${[...m.overflow.map((o) => `${o.el} clipped`), ...m.outside.map((o) => o.kind)].join(', ')}`).join(' / ') : 'no clipped text frames, nothing outside the trim box', ov.map((m) => m.n));
+    add('P19', 'overflow / text clipping', ov.length ? 'FAIL' : 'PASS', ov.length ? ov.map((m) => { const c = {}; for (const k of [...m.overflow.map((o) => `${o.el} clipped`), ...m.outside.map((o) => o.kind)]) c[k] = (c[k] ?? 0) + 1; return `p${m.n}: ${Object.entries(c).map(([k, v]) => (v > 1 ? `${k} ×${v}` : k)).join(', ')}`; }).join(' / ') : 'no clipped text frames, nothing outside the trim box', ov.map((m) => m.n));
     const noFolio = pg.filter((m) => m.chrome !== 'none' && !m.folio);
     const wrong = pg.filter((m) => m.folio && m.folio.text !== (m.folio.expected ?? String(m.n)));
     const beforeFirst = pg.filter((m) => m.folio && Number(m.folio.expected ?? m.n) < 1);

@@ -68,6 +68,8 @@ test('low image resolution: <100ppi FAIL, <200ppi WARNING', async () => {
 test('overflow / clipped text -> P19 FAIL (both .fit clipping and text outside the trim)', async () => {
   await withMetrics((m) => { m.pages[5].overflow = [{ el: 'fb-text fit', kind: 'content-clipped', scroll: [1, 2], client: [1, 1] }]; }, () => assert.equal(preflight().by.P19.status, 'FAIL'));
   await withMetrics((m) => { m.pages[5].outside = [{ kind: 'text-outside-trim' }]; }, () => assert.equal(preflight().by.P19.status, 'FAIL'));
+  // readable detail: hundreds of identical items are counted, not repeated
+  await withMetrics((m) => { m.pages[5].outside = Array.from({ length: 200 }, () => ({ kind: 'text-outside-trim' })); }, () => { const d = preflight().by.P19.detail; assert.match(d, /text-outside-trim ×200/); assert.ok(d.length < 300, d.length); });
 });
 
 test('blank page -> P17 FAIL unless declared intentional', async () => {

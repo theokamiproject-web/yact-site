@@ -80,6 +80,16 @@ test('text volume uses MEASURED frames: overlong body -> TEXT_MAY_OVERFLOW; no f
   assert.ok(!(await validateModel(m)).some((x) => x.code === 'TEXT_MAY_OVERFLOW'), 'without a probe there is nothing to measure against');
 });
 
+test('page budget: overflow message says how much to cut and how many pages it would take (8P->10P incident)', async () => {
+  const m = mutate((m) => { m.articles['editors-note'].blocks = Array.from({ length: 30 }, () => ({ type: 'p', md: 'あ'.repeat(120) })); });
+  const probe = { frames: new Map([[3, frame()]]), metrics: [] };
+  const f = (await validateModel(m, { probe })).find((x) => x.code === 'TEXT_MAY_OVERFLOW');
+  assert.ok(f);
+  assert.match(f.message, /cut about \d+ characters/);
+  assert.match(f.message, /or add \d+ page/);
+  if (m.issue.binding === 'saddle-stitch') { const g = Number(f.message.match(/the issue grows by (\d+) pages/)?.[1]); assert.ok(g > 0 && g % 4 === 0, f.message); }
+});
+
 test('TEXT_NOT_PLACED: article with body text but no text layout', async () => {
   const c = await codes(mutate((m) => { for (const e of m.flatplan.pages.filter((x) => x.article === 'night-road')) { e.layout = 'divider'; e.variant = 'ink'; } }));
   assert.ok(c.includes('TEXT_NOT_PLACED'));
