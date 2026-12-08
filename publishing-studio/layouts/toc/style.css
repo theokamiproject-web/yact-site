@@ -8,3 +8,5 @@
 .toc-large .toc-item { padding: var(--space-2) 0; }
 .toc-large .toc-p { font-size: calc(34pt * var(--type-scale)); }
 .toc-large .toc-t h2 { font-size: calc(15pt * var(--type-scale)); }
+.toc-p { white-space: nowrap; }
+.toc-p .toc-to { font-size: 0.5em; font-weight: 700; }

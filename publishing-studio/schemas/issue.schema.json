@@ -26,6 +26,7 @@
     "binding": { "enum": ["saddle-stitch", "perfect", "none"] },
     "bleed": { "type": "number", "minimum": 0, "maximum": 10, "description": "mm" },
     "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
-    "running_header": { "type": "string", "description": "text for running header; defaults to title" }
+    "running_header": { "type": "string", "description": "text for running header; defaults to title" },
+    "folio_offset": { "type": "integer", "minimum": 0, "description": "reader page numbering: printed folio = page - folio_offset (e.g. 2 when cover and contents are unnumbered and the first body page shows 01). Default 0" }
   }
 }

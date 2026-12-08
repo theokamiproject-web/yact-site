@@ -45,7 +45,8 @@ export async function compose(model, { plan = new Map(), frames = new Map() } = 
         `data-intensity="${entry.visual_intensity ?? ''}"`,
       ].filter(Boolean).join(' ');
       const runhead = chrome === 'full' ? `<div class="runhead">${esc(side === 'left' ? runLeft : runRight)}</div>` : '';
-      const folio = chrome === 'none' ? '' : `<div class="folio" data-folio="${n}">${n}</div>`;
+      const shown = n - (issue.folio_offset ?? 0);
+      const folio = chrome === 'none' ? '' : `<div class="folio" data-folio="${n}" data-folio-expected="${shown}">${shown}</div>`;
       pages.push({ n, layout: entry.layout, variant, article: entry.article, side, html: `<section class="page" ${attrs}>${p.html}${runhead}${folio}</section>` });
     });
   }

@@ -101,3 +101,15 @@ test('loader reports YAML errors without throwing', () => {
   const m = loadIssue('does-not-exist');
   assert.equal(m.loadErrors[0].code, 'ISSUE_MISSING');
 });
+
+test('toc: multi-page article shows a page range; folio_offset shifts reader numbering (from user correction)', async () => {
+  const { tocEntries } = await import('../scripts/lib/inputs.mjs');
+  const m = clone(base);
+  const multi = tocEntries(m).find((t) => t.last > t.page);
+  assert.ok(multi, 'sample issue should contain a multi-page article in the contents');
+  assert.match(multi.label, /^\d{2}–\d{2}$/);
+  m.issue.folio_offset = 2;
+  const shifted = tocEntries(m).find((t) => t.id === multi.id);
+  assert.equal(shifted.label, `${String(multi.page - 2).padStart(2, '0')}–${String(multi.last - 2).padStart(2, '0')}`);
+  assert.deepEqual(checkSchema('issue', m.issue), []);
+});

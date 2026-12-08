@@ -95,12 +95,17 @@ export function pagesOf(entry, registry) {
 export function tocEntries(model) {
   const seen = new Set();
   const out = [];
+  const off = model.issue?.folio_offset ?? 0;
+  const lastOf = {};
+  for (const e of entriesOf(model)) lastOf[e.article] = Math.max(lastOf[e.article] ?? 0, ...e.pages);
   for (const e of entriesOf(model)) {
     const a = model.articles[e.article]?.meta;
     if (!a || seen.has(e.article)) continue;
     if (a.in_contents === false || !(a.in_contents === true || CONTENT_TYPES.includes(a.type))) continue;
     seen.add(e.article);
-    out.push({ id: e.article, page: e.pages[0], title: a.title, deck: a.deck, kicker: a.kicker, type: a.type, author: a.author });
+    const p0 = e.pages[0] - off, p1 = lastOf[e.article] - off;
+    const two = (v) => String(v).padStart(2, '0');
+    out.push({ id: e.article, page: e.pages[0], last: lastOf[e.article], label: p1 > p0 ? `${two(p0)}–${two(p1)}` : two(p0), title: a.title, deck: a.deck, kicker: a.kicker, type: a.type, author: a.author });
   }
   return out;
 }

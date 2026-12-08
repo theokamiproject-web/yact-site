@@ -137,11 +137,12 @@ export async function runPreflight(id) {
     const ov = pg.filter((m) => m.overflow.length || m.outside.length);
     add('P19', 'overflow / text clipping', ov.length ? 'FAIL' : 'PASS', ov.length ? ov.map((m) => `p${m.n}: ${[...m.overflow.map((o) => `${o.el} clipped`), ...m.outside.map((o) => o.kind)].join(', ')}`).join(' / ') : 'no clipped text frames, nothing outside the trim box', ov.map((m) => m.n));
     const noFolio = pg.filter((m) => m.chrome !== 'none' && !m.folio);
-    const wrong = pg.filter((m) => m.folio && m.folio.text !== String(m.n));
+    const wrong = pg.filter((m) => m.folio && m.folio.text !== (m.folio.expected ?? String(m.n)));
+    const beforeFirst = pg.filter((m) => m.folio && Number(m.folio.expected ?? m.n) < 1);
     const seen = {};
     for (const m of pg) if (m.folio) (seen[m.folio.text] ??= []).push(m.n);
     const dup = Object.entries(seen).filter(([, v]) => v.length > 1);
-    const pnProblems = [...noFolio.map((m) => `p${m.n} missing`), ...wrong.map((m) => `p${m.n} shows "${m.folio.text}"`), ...dup.map(([t, v]) => `"${t}" duplicated on p${v.join(',')}`)];
+    const pnProblems = [...noFolio.map((m) => `p${m.n} missing`), ...wrong.map((m) => `p${m.n} shows "${m.folio.text}"`), ...dup.map(([t, v]) => `"${t}" duplicated on p${v.join(',')}`), ...beforeFirst.map((m) => `p${m.n} shows a folio before reader page 1 (folio_offset): set its chrome to none`)];
     add('P20', 'page numbers (missing / duplicate / wrong)', pnProblems.length ? 'FAIL' : 'PASS', pnProblems.length ? pnProblems.join('; ') : `${pg.filter((m) => m.folio).length} folio(s) correct and unique; ${pg.filter((m) => m.chrome === 'none').length} page(s) intentionally without folio`);
     const safe = pg.filter((m) => m.safe_violations);
     add('P21', 'safe area (text ≥ 5mm from trim)', safe.length ? 'WARNING' : 'PASS', safe.length ? `text inside the safe margin on p${safe.map((m) => m.n).join(',')}` : 'all text clear of the trim edge', safe.map((m) => m.n));

@@ -193,7 +193,7 @@ export async function collectMetrics(browser, webDir, issue) {
 
       // folio
       const f = pg.querySelector('.folio');
-      m.folio = f ? { text: f.textContent.trim(), expected: String(m.n) } : null;
+      m.folio = f ? { text: f.textContent.trim(), expected: f.dataset.folioExpected ?? String(m.n) } : null;
       m.has_runhead = !!pg.querySelector('.runhead');
       out.push(m);
     }

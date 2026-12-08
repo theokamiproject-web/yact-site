@@ -80,6 +80,9 @@ test('page numbers: duplicate, missing and wrong folio -> P20 FAIL', async () =>
   await withMetrics((m) => { m.pages[5].folio = { text: '5', expected: '6' }; }, () => assert.equal(preflight().by.P20.status, 'FAIL')); // duplicate of p5 AND wrong
   await withMetrics((m) => { m.pages[5].folio = null; }, () => { const { by } = preflight(); assert.equal(by.P20.status, 'FAIL'); assert.match(by.P20.detail, /missing/); });
   await withMetrics((m) => { m.pages[6].folio = { text: '6', expected: '7' }; }, () => assert.match(preflight().by.P20.detail, /duplicated|shows/));
+  // folio_offset: a correct shifted folio passes; a folio on a page before reader page 1 fails
+  await withMetrics((m) => { for (const pg of m.pages) if (pg.folio) pg.folio = { text: String(pg.n - 1), expected: String(pg.n - 1) }; }, () => assert.notEqual(preflight().by.P20.status, 'FAIL'));
+  await withMetrics((m) => { const pg = m.pages.find((x) => x.folio); pg.folio = { text: '0', expected: '0' }; }, () => assert.match(preflight().by.P20.detail, /before reader page 1/));
 });
 
 test('broken image -> P18 FAIL; safe-area violation -> P21 WARNING; short bleed -> P23 WARNING', async () => {
