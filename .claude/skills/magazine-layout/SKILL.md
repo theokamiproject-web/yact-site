@@ -16,7 +16,7 @@ description: 誌面のlayout componentを選び、組む。component一覧と入
 | interview-opener | portrait-left / big-quote (1) | title, interviewee, portrait(portrait-left) | Q&Aを途中から開始 |
 | interview-body | qa / qa-portrait (1) | image(qa-portrait) | `Q:`/`A:` 段落 |
 | essay | opener / body / end (1) | title(opener) | endは終わりの印■ |
-| photo-essay | grid-3 / sequence-4 / wide-single (2) | images(3/4/1枚以上) | 見開き |
+| photo-essay | grid-3 / sequence-4 / wide-single / scatter (2) | images(3/4/1枚以上、scatter=4〜6枚) | 見開き。トリミング不可の写真は scatter(全体表示・白フチ・傾き交互) |
 | full-bleed-photo | single (1) / spread (2) | hero_image | 裁ち落とし |
 | quote-page | center / color-block / left-rule (1) | pull_quote | |
 | divider | ink / paper / accent (1) | title | |

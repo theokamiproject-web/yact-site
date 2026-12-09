@@ -26,3 +26,22 @@
 .fp-sp-r img { left: calc((var(--page-w) + var(--bleed)) * -1); }
 .fp-cap { position: absolute; bottom: calc(var(--folio-offset) + var(--baseline)); left: var(--margin-outer); right: var(--margin-outer); }
 .page[data-side="right"] .fp-cap { left: var(--margin-inner); }
+
+/* scatter: whole photos (no object-fit, no fixed image height), paper border drawn outside the layout box, slight alternating tilt */
+.pe-sc-frame { box-sizing: border-box; height: var(--content-h); display: flex; flex-direction: column; gap: var(--space-1); overflow: hidden; }
+.pe-sc-frame .pe-head { flex: none; margin-bottom: 0; }
+.pe-sc-snap { flex: 1 1 0; min-height: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.pe-sc-snap[data-tilt="r"] { align-items: flex-end; }
+.pe-sc-ph { flex: 1 1 0; min-height: var(--snap-min-h); width: var(--snap-w-landscape); padding: var(--snap-pad); box-sizing: border-box; display: flex; align-items: center; }
+.pe-sc-snap[data-orient="portrait"] .pe-sc-ph { width: var(--snap-w-portrait); }
+.pe-sc-snap[data-orient="square"] .pe-sc-ph { width: var(--snap-w-square); }
+.pe-sc-snap[data-tilt="r"] .pe-sc-ph { justify-content: flex-end; }
+.pe-sc-img { display: block; width: auto; max-width: 100%; max-height: 100%; box-shadow: 0 0 0 var(--snap-pad) var(--color-snap), 0 0 0 calc(var(--snap-pad) + var(--rule-thin)) var(--color-snap-edge); transform: rotate(calc(var(--snap-tilt) * -1)); }
+.pe-sc-snap[data-tilt="r"] .pe-sc-img { transform: rotate(var(--snap-tilt)); }
+.pe-sc-r { padding-top: var(--snap-r-top); }                       /* right page starts level with the left page's first photo, not above the head */
+.pe-sc-snap.pe-sc-lead { flex-grow: var(--snap-lead-grow); }
+.pe-sc-r .pe-sc-snap.pe-sc-last { align-items: flex-end; }           /* exit at the outer bottom corner */
+.pe-sc-r .pe-sc-last .pe-sc-ph { justify-content: flex-end; }
+.pe-sc-r .pe-sc-last .caption { text-align: right; }
+.pe-sc-snap .caption { flex: none; margin-top: var(--snap-cap-gap); padding: 0 var(--snap-pad); max-width: var(--snap-w-landscape); }
+.pe-sc-snap[data-tilt="r"] .caption { text-align: right; }

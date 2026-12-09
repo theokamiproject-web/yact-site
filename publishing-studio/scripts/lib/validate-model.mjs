@@ -83,6 +83,8 @@ export async function validateModel(model, { probe } = {}) {
       }
       const minImg = c.minImages?.[variant];
       if (minImg && (inputs.images?.length ?? 0) < minImg) add('error', 'MISSING_INPUT', `${e.layout}/${variant} needs at least ${minImg} images, got ${inputs.images?.length ?? 0}`, where);
+      const maxImg = c.maxImages?.[variant];
+      if (maxImg && (inputs.images?.length ?? 0) > maxImg) add('error', 'TOO_MANY_IMAGES', `${e.layout}/${variant} takes at most ${maxImg} images, got ${inputs.images.length}; move the rest to another page (photos are never dropped silently)`, where);
       for (const f of imageRefs(inputs)) {
         usedImages.add(f);
         if (!model.images[f]) add('error', 'MISSING_ASSET', `image "${f}" not found in images/`, where);

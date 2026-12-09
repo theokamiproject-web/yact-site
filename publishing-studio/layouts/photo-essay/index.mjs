@@ -1,16 +1,24 @@
 import { esc, img, captionHtml, when, has } from '../_shared.mjs';
 
+// scatter: whole photo (never cropped) as a bordered snap; width class from images.yaml orientation, tilt alternates l/r
+// the first snap is the spread's lead (larger share; not with 6, where the left page already carries head + 3); the last one is pushed to the outer bottom corner so the eye leaves the spread there
+const snap = (model, f, i, n) => {
+  const o = model.imageMeta?.[f]?.orientation ?? 'landscape';
+  const cls = i === 0 && n < 6 ? ' pe-sc-lead' : i === n - 1 ? ' pe-sc-last' : '';
+  return `<figure class="pe-sc-snap${cls}" data-orient="${esc(o)}" data-tilt="${i % 2 ? 'r' : 'l'}"><div class="pe-sc-ph">${img(model, f, 'pe-sc-img')}</div>${captionHtml(model, f)}</figure>`;
+};
 const fig = (model, f, cls = '') => `<figure class="fig pe-fig ${cls}">${img(model, f)}${captionHtml(model, f)}</figure>`;
 
 export default {
   family: 'photo-essay',
   components: {
     'photo-essay': {
-      variants: { 'grid-3': { pages: 2 }, 'sequence-4': { pages: 2 }, 'wide-single': { pages: 2 } },
+      variants: { 'grid-3': { pages: 2 }, 'sequence-4': { pages: 2 }, 'wide-single': { pages: 2 }, scatter: { pages: 2 } },
       defaultVariant: 'grid-3',
       required: (v) => ['images', ...(v === 'grid-3' ? [] : [])],
       optional: ['title', 'kicker'],
-      minImages: { 'grid-3': 3, 'sequence-4': 4, 'wide-single': 1 },
+      minImages: { 'grid-3': 3, 'sequence-4': 4, 'wide-single': 1, scatter: 4 },
+      maxImages: { scatter: 6 },
       captions: true,
       render({ inputs: i, variant, model, tone }) {
         const [a, b, c, d] = i.images;
@@ -19,6 +27,16 @@ export default {
           return [
             { chrome: 'folio', folioOn: tone(a).bottom, html: `<div class="pe-bleed-l">${img(model, a)}</div><div class="pe-capl ${tone(a).bottom === 'dark' ? 'on-dark' : ''}">${captionHtml(model, a)}</div>` },
             { html: `<div class="live pe-r">${head}<div class="c-all pe-r1">${fig(model, b)}</div><div class="c-all pe-r2">${fig(model, c)}</div></div>` },
+          ];
+        }
+        if (variant === 'scatter') {
+          // fewer snaps on the left page, which also carries the head (4→2/2, 5→2/3, 6→3/3); global index keeps the tilt alternating across the spread
+          const k = Math.floor(i.images.length / 2);
+          const n = i.images.length;
+          const frame = (files, from, cls, extra = '') => `<div class="live pe-sc"><div class="c-all fit pe-sc-frame ${cls}">${extra}${files.map((f, j) => snap(model, f, from + j, n)).join('')}</div></div>`;
+          return [
+            { html: frame(i.images.slice(0, k), 0, 'pe-sc-l', head) },
+            { html: frame(i.images.slice(k), k, 'pe-sc-r') },
           ];
         }
         if (variant === 'sequence-4') {

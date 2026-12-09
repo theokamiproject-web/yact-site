@@ -58,6 +58,15 @@
   --column-plain-max-h: calc(var(--content-h) * 0.795);
   --profile-text-max-h: calc(var(--content-h) * 0.3977);
   --quote-text-max-h: calc(var(--content-h) * 0.5);
+  --snap-w-landscape: var(--content-w);           /* photo-essay/scatter: snap box width by orientation (photo scales inside, uncropped) */
+  --snap-w-square: calc(var(--content-w) * 0.72);
+  --snap-w-portrait: calc(var(--content-w) * 0.6);
+  --snap-pad: calc(var(--page-w) * 0.017);        /* white border around a snap (≈2.5mm on A5: a thinner one disappears into the paper tint) */
+  --snap-tilt: 2deg;                              /* below ~1.5deg a tilt reads as a mounting error, not intent */
+  --snap-lead-grow: 1.6;                          /* lead photo's share of its page vs other snaps */
+  --snap-r-top: calc(var(--content-h) * 0.09);    /* ≈ head height: right page photos start level with the left page's first photo */
+  --snap-cap-gap: var(--space-1);                 /* caption sits clear of the tilted frame's low corner */
+  --snap-min-h: calc(var(--content-h) * 0.2);     /* a snap never shrinks below this: long captions overflow (P19) instead of shrinking photos to thumbnails */
   --num-col: calc(var(--page-w) * 0.1081);        /* contents page-number column */
   --label-col: calc(var(--page-w) * 0.1622);      /* colophon label column */
   --fact-col: calc(var(--page-w) * 0.1486);       /* profile fact label column */
@@ -100,4 +109,6 @@
   --color-tint: #efe9dc;
   --color-on-dark: #fbfaf6;
   --color-rule: var(--color-ink);
+  --color-snap: #ffffff;
+  --color-snap-edge: #d6d0c2;
 }

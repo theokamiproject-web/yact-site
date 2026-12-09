@@ -141,7 +141,7 @@ pages:
 | `interview-opener` | `portrait-left` `big-quote`（1） | `title` `interviewee` `portrait`（portrait-left） |
 | `interview-body` | `qa` `qa-portrait`（1） | `image`（qa-portrait） |
 | `essay` | `opener` `body` `end`（1） | `title`（opener） |
-| `photo-essay` | `grid-3` `sequence-4` `wide-single`（2） | `images`（3 / 4 / 1枚以上） |
+| `photo-essay` | `grid-3` `sequence-4` `wide-single` `scatter`（2） | `images`（3 / 4 / 1枚以上、scatter は4〜6枚・トリミングなし） |
 | `full-bleed-photo` | `single`（1）, `spread`（2） | `hero_image` |
 | `quote-page` | `center` `color-block` `left-rule`（1） | `pull_quote` |
 | `divider` | `ink` `paper` `accent`（1） | `title` |
