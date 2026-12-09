@@ -112,6 +112,7 @@ export async function validateModel(model, { probe } = {}) {
   const roles = pageRoles(model, reg);
   for (const e of entries) {
     if (e.intentional_sparse && !String(e.notes ?? '').trim()) add('error', 'INTENT_NEEDS_NOTE', `p${e.pages.join('-')}: intentional_sparse needs a reason in "notes" (intent must be explicit)`, `flatplan p${e.pages.join('-')}`);
+    if (e.intentional_similar && !String(e.notes ?? '').trim()) add('error', 'INTENT_NEEDS_NOTE', `p${e.pages.join('-')}: intentional_similar needs a reason in "notes" (intent must be explicit)`, `flatplan p${e.pages.join('-')}`);
     if (e.intentional_sparse && reg.components[e.layout]?.density?.sparse_allowed) add('info', 'INTENT_REDUNDANT', `p${e.pages.join('-')}: ${e.layout} already allows sparse pages`, `flatplan p${e.pages.join('-')}`);
   }
   for (const [e, p] of plan) {

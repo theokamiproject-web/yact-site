@@ -12,12 +12,13 @@ import { sourceHash } from './build.mjs';
 import { loadReviews, openSevere, freshStages } from './critic.mjs';
 import { issueBoundary, overrideRequested } from './boundary.mjs';
 import { loadRegistry } from './registry.mjs';
-import { densityFindings } from './density.mjs';
+import { densityFindings, entryForPage } from './density.mjs';
+import { imageSignature, similarOnSpreads } from './similar.mjs';
 
 const exec = promisify(execFile);
 const MM = 25.4 / 72;
 /** AUTOMATED CHECK = deterministic script measurement; HEURISTIC = rule of thumb that can be wrong; MANUAL CHECK = NOT verified. */
-const HEURISTIC_CODES = new Set(['P06', 'P29', 'P30']);
+const HEURISTIC_CODES = new Set(['P06', 'P29', 'P30', 'P35']);
 const mm = (pt) => +(pt * MM).toFixed(2);
 
 export async function runPreflight(id) {
@@ -126,7 +127,7 @@ export async function runPreflight(id) {
   // ---- DOM metrics based
   const mxOk = mx && hash && mx.source_hash === hash;
   if (!mx) {
-    for (const [c, k] of [['P16', 'blank pages'], ['P17', 'broken images'], ['P18', 'overflow / text clipping'], ['P19', 'page numbers'], ['P20', 'safe area'], ['P21', 'image resolution'], ['P22', 'bleed coverage of full-bleed images']]) add(c, k, 'MANUAL CHECK', `no metrics.json (not verified). Run: npm run publication:render -- ${id}`);
+    for (const [c, k] of [['P16', 'blank pages'], ['P17', 'broken images'], ['P18', 'overflow / text clipping'], ['P19', 'page numbers'], ['P20', 'safe area'], ['P21', 'image resolution'], ['P22', 'bleed coverage of full-bleed images'], ['P35', 'similar photos on one spread']]) add(c, k, 'MANUAL CHECK', `no metrics.json (not verified). Run: npm run publication:render -- ${id}`);
   } else {
     if (!mxOk) add('P16', 'render is current', 'FAIL', 'metrics.json/page PNGs are older than the sources; re-run render');
     const pg = mx.pages;
@@ -159,6 +160,16 @@ export async function runPreflight(id) {
       const reg = await loadRegistry();
       const d = densityFindings(model, reg, pg);
       add('P30', 'under-filled pages vs component density contracts', d.findings.length ? 'WARNING' : 'PASS', d.findings.length ? d.findings.map((f) => `p${f.pages[0]} ${f.message}`).join(' / ') : `no page violates its component contract${d.declared.length ? `; declared intentional_sparse: ${d.declared.map((x) => `p${x.page}`).join(', ')} (reason in flatplan notes)` : ''}`, d.findings.flatMap((f) => f.pages));
+    }
+    {
+      const files = [...new Set(pg.flatMap((m) => m.images.map((i) => i.file)))].filter((f) => model.images[f]);
+      const sigs = {};
+      for (const f of files) { try { sigs[f] = await imageSignature(model.images[f]); } catch { /* undecodable: P24 reports it */ } }
+      const declared = pg.filter((m) => entryForPage(model, m.n)?.intentional_similar).map((m) => m.n);
+      const sim = similarOnSpreads(pg, sigs, { allowed: (n) => declared.includes(n) });
+      add('P35', 'similar photos on one spread', sim.length ? 'WARNING' : 'PASS', sim.length
+        ? `${sim.map((s) => `p${s.pages.join('-')}: ${s.a} ≈ ${s.b} (d=${s.d})`).join(' / ')}. Move one to another spread or drop it (report what was dropped); if the sequence is deliberate, set intentional_similar: true with a reason in notes`
+        : `no look-alike pair on any spread (${files.length} photos compared by framing + colour layout)${declared.length ? `; declared intentional_similar: p${declared.join(',')}` : ''}`, sim.flatMap((s) => s.pages));
     }
     add('P23', 'full-bleed images extend into the bleed', bs.length ? 'WARNING' : 'PASS', bs.length ? bs.map((m) => `p${m.n}: ${m.bleed_short.map((b) => `${b.file} (${b.edges.join('/')})`).join(', ')}`).join(' / ') : 'images touching the trim edge also cover the bleed (spine edges excluded)', bs.map((m) => m.n));
   }

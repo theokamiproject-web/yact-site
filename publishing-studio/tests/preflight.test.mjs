@@ -9,6 +9,7 @@ import { PDFDocument } from 'pdf-lib';
 import * as yaml from 'js-yaml';
 import { workspace } from './helpers.mjs';
 import { sourceHash } from '../scripts/lib/build.mjs';
+import sharp from 'sharp';
 
 const ws = workspace();
 const ID = 'test-issue-01';
@@ -166,5 +167,26 @@ test('missing caption -> P05 FAIL (validate only warns)', async () => {
     const { by } = preflight();
     assert.equal(by.P05.status, 'FAIL');
     assert.match(by.P05.detail, /stage-inline\.jpg/);
+  });
+});
+
+test('similar photos on one spread -> P35 WARNING (heuristic) naming the pages and files; baseline PASS; intentional_similar declares intent', async () => {
+  assert.equal(preflight().by.P35.status, 'PASS', 'sample issue has no look-alike pair on a spread');
+  // p10-11 (photo-essay grid-3) holds tide-1 | tide-2, tide-3. Replace tide-3 with another cut of tide-2 (camera moved, a bit brighter).
+  const t3 = path.join(src, 'images/tide-3.jpg');
+  const cut = await sharp(path.join(src, 'images/tide-2.jpg')).extract({ left: 60, top: 30, width: 1260, height: 810 }).resize(1400, 900).modulate({ brightness: 1.05 }).jpeg().toBuffer();
+  await tamper(t3, () => cut, async () => {
+    const { by } = preflight();
+    assert.equal(by.P35.status, 'WARNING');
+    assert.equal(by.P35.kind, 'HEURISTIC');
+    assert.match(by.P35.detail, /p11/);
+    assert.match(by.P35.detail, /tide-2\.jpg/);
+    assert.match(by.P35.detail, /tide-3\.jpg/);
+    const fp = path.join(src, 'flatplan.yaml');
+    await withText(fp, (s) => s.replace('notes: 写真見開き。ページ間の静かな山場', 'intentional_similar: true, notes: 写真見開き。同じ場面の連続を意図'), () => {
+      const { by: b2 } = preflight();
+      assert.equal(b2.P35.status, 'PASS');
+      assert.match(b2.P35.detail, /intentional_similar/);
+    });
   });
 });
