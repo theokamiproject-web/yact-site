@@ -12,7 +12,8 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
    - 判型と余白（天・地・左右）／段（列数・段間）／本文（サイズ・行間・行長）／文字サイズの段階（4〜5種類）／余白の段階（3〜4種類）
    - 数値の根拠は references の3つ。迷ったら下の「既定値」
 2. **組む**。例外（はみ出し・巨大化・崩し）は1か所だけ、意図して入れる
-3. **題字・ロゴ**: `scripts/title_optical.mjs`（見た目の字間・かなの縮小）→ `scripts/logo_test.cjs`（16〜128px・反転・ぼかし）。比較画像は `scripts/svg_row.cjs`
+3. **ロゴを一から**: `scripts/skeleton.mjs`（骨格から字・線）→ `scripts/rough_sheet.cjs`（ラフ一覧と類似度）→ 清書 → `logo_test.cjs`。工程は references/logo-making.md
+   **題字・ロゴ**: `scripts/title_optical.mjs`（見た目の字間・かなの縮小）→ `scripts/logo_test.cjs`（16〜128px・反転・ぼかし）。比較画像は `scripts/svg_row.cjs`
 4. **測る**: `node scripts/type_metrics.cjs page.html --body "本文のセレクタ" --w 幅 --h 高さ`
    - HTMLで組んだ印刷物（A4=794×1123px）にも使える
 5. **目で見る**: 縮小（幅30mm相当）で主役が1つに見えるか、組（グループ）が見えるか、段落末が1〜2字になっていないか
@@ -33,6 +34,7 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 - `references/type-setting.md` … 本文の文字組み（JLReq、WCAG、和文と欧文の違い、ウェブ固有の落とし穴）
 - `references/hierarchy-spacing.md` … ジャンプ率・文字サイズの段差・近接の原則と、依頼者の過去の指摘との対応
 - `references/lettering-logo.md` … 題字とロゴの造形（字游工房の書体設計、光学補正、6つの改変手法、ロゴの縮小・反転検証）
+- `references/logo-making.md` … オリジナルのロゴを一から作る工程（連想20語→ラフ30→3→清書→検証→類似確認）、捨てる基準、骨格から字を作る方法
 - `examples/` … 同じ内容を「よくある組み方」と「原則どおり」で組んだ3組（チラシ・LP第一画面・本文）と自己採点
 
 ## 記録（学んで分かったこと → 対策）
