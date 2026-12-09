@@ -11,3 +11,4 @@
 1字ずつ大きさを変える／2列に割って段差をつける／字の一部を図形と重ねる・線で切る／余白ぎりぎりまで寄せる（安全余白は守る）／欧文や数字を混ぜる。
 ## 確認
 `review_sheet.py` の縮小（幅30mm）で題字が読めること。読めない崩しは不可。
+- 見た目の字間をそろえる・かなを小さくする・縮小検証は `design-basics` の `references/lettering-logo.md` と `scripts/title_optical.mjs`
