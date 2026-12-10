@@ -59,7 +59,7 @@ const MIN = { feed: 11, grid: 9 };
   for (let i = 0; i < texts.length; i++) for (let j = i + 1; j < texts.length; j++) {
     const a = texts[i], c = texts[j];
     const ox = Math.min(a.x1, c.x1) - Math.max(a.x0, c.x0), oy = Math.min(a.y1, c.y1) - Math.max(a.y0, c.y0);
-    if (ox > 2 && oy > 2) issues.push(`重なる：「${a.text}」と「${c.text}」（${Math.round(ox)}×${Math.round(oy)}px）。題字の折り返しを疑う`);
+    if (ox > 2 && oy > 2) issues.push(`重なる：「${a.text}」と「${c.text}」（${Math.round(ox)}×${Math.round(oy)}px）。題字の折り返しか、隣の要素（縦組の脇の文字など）が近すぎる。line-height:1 だと字の箱が行からはみ出す`);
   }
   // 一覧で読める文字があるか（最大の文字が一覧で何pxになるか）
   if (texts.length) {

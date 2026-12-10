@@ -2,7 +2,7 @@
 // 配色の計算と点検。根拠は references/color.md
 //   node color.cjs pair  #1d1d1b #f4efe6            … 2色のコントラスト比と判定
 //   node color.cjs matrix "#1d1d1b,#f4efe6,#b4442c"   … 全組の比・色覚3型と白黒での見分けやすさ
-//   node color.cjs make  #b4442c --scheme analog [--accent 0.72,0.15,140] [--paper-hue 70] … 基調色から5色（墨・紙・主・副・淡）を作り、点検まで
+//   node color.cjs make  #b4442c（または L,C,H 例 0.58,0.09,225） --scheme analog [--accent 0.72,0.15,140] [--paper-hue 70] … 基調色から5色（墨・紙・主・副・淡）を作り、点検まで
 //        --accent L,C,H で副を、--paper-hue H で紙の色相を上書き（上書き後の表で文字の組を見直す）
 //        scheme: mono（同じ色相）/ analog（±30°）/ comp（反対）/ split（反対±30°）
 //   node color.cjs page  page.html [--w 390 --h 844]    … HTMLの全文字の比を測り、基準未満と色数を出す
@@ -76,6 +76,7 @@ function matrix(list, names) {
 }
 
 function make(seed, scheme = 'analog', o = {}) {
+  if (/^[\d.]+,[\d.]+,[\d.]+$/.test(seed)) seed = rgb2hex(fromLch(...seed.split(',').map(Number))); // 表の L,C,H をそのまま受け取る（例 0.58,0.09,225）
   const [Ls, Cs, Hs] = oklch(hex2rgb(seed));
   const off = { mono: 0, analog: 30, comp: 180, split: 150 }[scheme];
   if (off === undefined) throw new Error('scheme は mono/analog/comp/split');
