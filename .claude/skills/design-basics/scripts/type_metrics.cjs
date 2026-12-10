@@ -2,6 +2,7 @@
 // 使い方: node type_metrics.cjs page.html --body "p" [--w 390 --h 844] [--root "body"]
 // 出すもの: 本文の文字サイズ・行間(em)・行長(字)、ジャンプ率、使っている文字サイズの種類、
 //           縦の間隔の種類と8の倍数かどうか、紙面端からの余白（上下左右）
+// 注意: 間隔はSVGの中を数えない。紙面端からの余白は「文字・画像の端」から測る（罫や面の端ではない）ので、罫で始まる柱があると天が版面より大きく出る
 const { chromium } = require('playwright'); const path = require('path');
 const a = process.argv.slice(2); const file = a[0];
 const opt = k => { const i = a.indexOf('--' + k); return i < 0 ? null : a[i + 1]; };
@@ -15,7 +16,7 @@ const W = +(opt('w') || 390), H = +(opt('h') || 844), bodySel = opt('body') || '
     const sizes = {}; textEls.forEach(e => { const f = Math.round(parseFloat(getComputedStyle(e).fontSize)); const n = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.textContent.trim()).join('').length; sizes[f] = (sizes[f] || 0) + n; });
     const body = [...document.querySelectorAll(bodySel)].filter(vis).map(e => { const s = getComputedStyle(e); const f = parseFloat(s.fontSize); const lh = s.lineHeight === 'normal' ? f * 1.2 : parseFloat(s.lineHeight); const ls = s.letterSpacing === 'normal' ? 0 : parseFloat(s.letterSpacing); const w = e.getBoundingClientRect().width; const vert = s.writingMode.startsWith('vertical'); const len = vert ? e.getBoundingClientRect().height : w; const rg = document.createRange(); rg.selectNodeContents(e); const rs = [...rg.getClientRects()].filter(q => q.width > 1); const lastTop = Math.max(...rs.map(q => vert ? -q.left : q.top)); const last = rs.filter(q => (vert ? -q.left : q.top) >= lastTop - 2).reduce((t, q) => t + (vert ? q.height : q.width), 0) / (f + ls); return { f, gap: (lh - f) / f, chars: len / (f + ls), ls: ls / f, align: s.textAlign, last, txt: e.textContent.trim().slice(0, 8) }; });
     // 縦の間隔：同じ親の中で、隣り合うブロックの下端→上端
-    const gaps = []; [document.querySelector(root), ...document.querySelectorAll(root + ' *')].forEach(par => { const kids = [...par.children].filter(vis).filter(k => getComputedStyle(k).position !== 'absolute' && getComputedStyle(k).position !== 'fixed'); for (let i = 1; i < kids.length; i++) { const g = Math.round(kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom); if (g > 0 && g < 400) gaps.push(g); } });
+    const gaps = []; [document.querySelector(root), ...document.querySelectorAll(root + ' *')].filter(par => !par.closest('svg')).forEach(par => { const kids = [...par.children].filter(vis).filter(k => getComputedStyle(k).position !== 'absolute' && getComputedStyle(k).position !== 'fixed'); for (let i = 1; i < kids.length; i++) { const g = Math.round(kids[i].getBoundingClientRect().top - kids[i - 1].getBoundingClientRect().bottom); if (g > 0 && g < 400) gaps.push(g); } });
     const all = textEls.map(e => e.getBoundingClientRect()); const doc = document.documentElement;
     const ext = { l: Math.min(...all.map(q => q.left)), r: doc.clientWidth - Math.max(...all.map(q => q.right)), t: Math.min(...all.map(q => q.top + scrollY)), b: doc.scrollHeight - Math.max(...all.map(q => q.bottom + scrollY)) };
     return { sizes, body, gaps, ext };

@@ -3,11 +3,14 @@
 
   python3 photo.py grid  写真.jpg out.jpg                 … 10×10の座標を重ねる（主役の位置 x,y を読むため）
   python3 photo.py info  写真.jpg --mm 210x297            … その印刷サイズでの実効解像度（350/300dpiの判定）
-  python3 photo.py crop  写真.jpg --focus 0.42,0.30 --look right --ratios 4:5,16:9,1:1 --out 出力の頭
+  python3 photo.py crop  写真.jpg --focus 0.42,0.30 --look right --ratios 4:5,16:9,1:1 --out 出力の頭 [--px 1080x1350]
+        --out は拡張子なしの頭（例 --out out/c → out/c_4x5.jpg, out/c_sheet.jpg）
+        --px を付けると、その画素数に縮めて保存（SNSの原寸に合わせると、text の判定を原稿と同じ座標でできる。比率が1つのとき用）
         focus: 主役（顔・目）の位置。0〜1の割合。look: 主役が向いている方向（left/right/none）
-        --zoom 0.8: 枠を8割に寄る  --keep x0,y0,x1,y1: 切ってはいけない範囲（全身など）
+        --zoom 0.8: 枠を8割に寄る  --keep x0,y0,x1,y1: 切ってはいけない範囲（全身など）。警告を出すだけで枠は動かさない → 警告が出たら focus・look・zoom・比率を変える
         → 向いている側に空きを残し、主役を三分割線に置く。各比率の画像と一覧（三分割線入り）を出す
   python3 photo.py text  写真.jpg --box 0.05,0.70,0.9,0.25 --color #ffffff [--large] --out 確認.jpg
+        --box は 左,上,幅,高さ の割合（0〜1）。--large は24px以上か太字18.66px以上の文字（基準3:1）
         → 文字を置く範囲の最悪の明るさで比を測り、必要な暗幕（スクリム）の濃さを出す
   python3 photo.py duo   写真.jpg --dark #1c2025 --light #f1f4f7 --out 出力.jpg
         → 明るさを整えて2色（墨と紙など、配色の色）に置き換える
@@ -78,6 +81,10 @@ def cmd_crop(a):
         p, q = map(float, rs.split(':')); r = p / q
         (x, y, w, h), (px, py) = best_crop(W, H, r, fx, fy, a.look, a.zoom)
         c = im.crop((round(x), round(y), round(x + w), round(y + h)))
+        if a.px:
+            pw, ph = map(int, a.px.lower().split('x'))
+            if c.width < pw: print(f'  ※ 切り抜きが{c.width}px幅で、{pw}pxに拡大になる（画質が落ちる）')
+            c = c.resize((pw, ph), Image.LANCZOS)
         name = f'{a.out}_{rs.replace(":", "x")}.jpg'; c.save(name, quality=90)
         want = {'right': 1 / 3, 'left': 2 / 3, 'none': 0.5}[a.look]
         warn = []
@@ -161,7 +168,7 @@ def cmd_duo(a):
 ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest='cmd', required=True)
 g = sp.add_parser('grid'); g.add_argument('img'); g.add_argument('out')
 g = sp.add_parser('info'); g.add_argument('img'); g.add_argument('--mm'); g.add_argument('--web', type=int)
-g = sp.add_parser('crop'); g.add_argument('img'); g.add_argument('--focus', required=True); g.add_argument('--look', default='none', choices=['left', 'right', 'none']); g.add_argument('--ratios', default='4:5,16:9,1:1'); g.add_argument('--zoom', type=float, default=1.0); g.add_argument('--keep', help='切ってはいけない範囲 x0,y0,x1,y1（割合）'); g.add_argument('--out', required=True)
-g = sp.add_parser('text'); g.add_argument('img'); g.add_argument('--box', required=True); g.add_argument('--color', default='#ffffff'); g.add_argument('--large', action='store_true'); g.add_argument('--out')
+g = sp.add_parser('crop'); g.add_argument('img'); g.add_argument('--focus', required=True); g.add_argument('--look', default='none', choices=['left', 'right', 'none']); g.add_argument('--ratios', default='4:5,16:9,1:1'); g.add_argument('--zoom', type=float, default=1.0); g.add_argument('--keep', help='切ってはいけない範囲 x0,y0,x1,y1（割合）。警告のみ'); g.add_argument('--px', help='保存する画素数 例 1080x1920'); g.add_argument('--out', required=True, help='拡張子なしの頭')
+g = sp.add_parser('text'); g.add_argument('img'); g.add_argument('--box', required=True, help='左,上,幅,高さ（割合0〜1）'); g.add_argument('--color', default='#ffffff'); g.add_argument('--large', action='store_true'); g.add_argument('--out')
 g = sp.add_parser('duo'); g.add_argument('img'); g.add_argument('--dark', default='#1d1d1b'); g.add_argument('--light', default='#f4f1ea'); g.add_argument('--clip', type=float, default=0.5); g.add_argument('--gamma', type=float, default=1.0); g.add_argument('--out', required=True)
 a = ap.parse_args(); globals()['cmd_' + a.cmd](a)

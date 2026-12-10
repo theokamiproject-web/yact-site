@@ -2,7 +2,8 @@
 // 配色の計算と点検。根拠は references/color.md
 //   node color.cjs pair  #1d1d1b #f4efe6            … 2色のコントラスト比と判定
 //   node color.cjs matrix "#1d1d1b,#f4efe6,#b4442c"   … 全組の比・色覚3型と白黒での見分けやすさ
-//   node color.cjs make  #b4442c --scheme analog       … 基調色から5色（墨・紙・主・副・淡）を作り、点検まで
+//   node color.cjs make  #b4442c --scheme analog [--accent 0.72,0.15,140] [--paper-hue 70] … 基調色から5色（墨・紙・主・副・淡）を作り、点検まで
+//        --accent L,C,H で副を、--paper-hue H で紙の色相を上書き（上書き後の表で文字の組を見直す）
 //        scheme: mono（同じ色相）/ analog（±30°）/ comp（反対）/ split（反対±30°）
 //   node color.cjs page  page.html [--w 390 --h 844]    … HTMLの全文字の比を測り、基準未満と色数を出す
 //   node color.cjs sim   page.html|image.png out.png    … 通常・P型・D型・T型・白黒の5面を1枚に
@@ -74,7 +75,7 @@ function matrix(list, names) {
   return rows;
 }
 
-function make(seed, scheme = 'analog') {
+function make(seed, scheme = 'analog', o = {}) {
   const [Ls, Cs, Hs] = oklch(hex2rgb(seed));
   const off = { mono: 0, analog: 30, comp: 180, split: 150 }[scheme];
   if (off === undefined) throw new Error('scheme は mono/analog/comp/split');
@@ -85,6 +86,8 @@ function make(seed, scheme = 'analog') {
     '副': fromLch(Ls < 0.55 ? Ls + 0.2 : Ls - 0.2, Cs * (scheme === 'mono' ? 0.45 : 0.7), (Hs + off) % 360), // 小さな面積だけ。主と明るさを0.2離し、白黒でも分かれるように
     '淡': fromLch(0.88, Cs * 0.25, Hs),                       // 区切りの面・罫
   };
+  if (o.paperHue !== undefined) pal['紙'] = fromLch(0.965, 0.012, +o.paperHue);   // 懐かしい・温かい → 60〜80（生成り）
+  if (o.accent) { const [L, C, H] = o.accent.split(',').map(Number); pal['副'] = fromLch(L, C, H); }
   // 主が紙の上で4.5に届かないとき、同じ色相・彩度で明度だけ下げた「主字」（小さい文字用）を足す
   if (ratio(pal['主'], pal['紙']) < 4.5) {
     let L = Ls; while (L > 0.2 && ratio(fromLch(L, Cs, Hs), pal['紙']) < 4.5) L -= 0.01;
@@ -268,7 +271,7 @@ if (require.main === module) {
   (async () => {
     if (cmd === 'pair') { const r = ratio(hex2rgb(a[0]), hex2rgb(a[1])); console.log(`${a[0]} / ${a[1]} = ${r.toFixed(2)} : 1 → ${judge(r)}（本文4.5以上、24px・太字18.66px以上は3以上）`); }
     else if (cmd === 'matrix') matrix(a[0].split(','));
-    else if (cmd === 'make') make(a[0], opt('scheme'));
+    else if (cmd === 'make') make(a[0], opt('scheme'), { accent: opt('accent'), paperHue: opt('paper-hue') });
     else if (cmd === 'page') await page(a[0], opt('w'), opt('h'));
     else if (cmd === 'sim') await simImage(a[0], a[1]);
     else console.log('使い方は先頭のコメントを参照');

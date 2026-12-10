@@ -11,16 +11,20 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 1. **組む前に「版面表」を5行で書く**（作例の冒頭コメントと同じ形）
    - 判型と余白（天・地・左右）／段（列数・段間）／本文（サイズ・行間・行長）／文字サイズの段階（4〜5種類）／余白の段階（3〜4種類）
    - 数値の根拠は references の3つ。迷ったら下の「既定値」
-2. **組む**。例外（はみ出し・巨大化・崩し）は1か所だけ、意図して入れる
+2. **組む**。例外（グリッドからはみ出す・極端に大きい要素）は1か所だけ、意図して入れる。グリッドの中に収まる装飾（罫・模様・小さな絵）は例外に数えない
+   - 書体は作例と同じ Google Fonts（しっぽり明朝・Zen Kaku Gothic New など）。読めない環境ではローカルの Noto Serif/Sans CJK JP で代え、その旨を記録（字幅が変わるので本番の書体で測り直す）
 3. **ロゴを一から**: `scripts/skeleton.mjs`（骨格から字・線）→ `scripts/rough_sheet.cjs`（ラフ一覧と類似度）→ 清書 → `logo_test.cjs`。工程は references/logo-making.md
    **題字・ロゴ**: `scripts/title_optical.mjs`（見た目の字間・かなの縮小）→ `scripts/logo_test.cjs`（16〜128px・反転・ぼかし）。比較画像は `scripts/svg_row.cjs`
 4. **色・写真・SNS**（該当するときだけ）
-   - 配色: `node scripts/color.cjs make #基調 --scheme mono|analog|comp|split` → 役割（墨・紙・主・副・淡）と面積で当てる。工程は references/color.md
-   - 写真: `python3 scripts/photo.py info|grid|crop|text|duo`。工程は references/photo.md
+   - 配色: `node scripts/color.cjs make #基調 --scheme mono|analog|comp|split [--accent L,C,H] [--paper-hue H]` → 役割（墨・紙・主・副・淡、必要なら主字）と面積で当てる。雰囲気の言葉が表の複数行にまたがるときの決め方、副・紙の上書きは references/color.md
+   - 写真: `python3 scripts/photo.py info|grid|crop|text|duo`（`-h` で各引数）。工程は references/photo.md
    - SNS画像: 形式ごとに組み、`node scripts/sns_preview.cjs 原稿.html --fmt ig_feed|ig_story|reel|x 確認.png`。references/sns.md
 5. **測る**: `node scripts/type_metrics.cjs page.html --body "本文のセレクタ" --w 幅 --h 高さ` と `node scripts/color.cjs page page.html --w 幅 --h 高さ`
+   - `--body` は複数行の本文の段落だけに向ける（行間・行長・最終行の判定は本文用。1行の要素に向けると行間の警告が出る）
+   - 間隔は要素の箱どうしの差なので、行の上下の半行間（例 15・18・21px）が混ざる。「間隔の段階」で見て、CSSで決めた値（8/24/64）と照らす
+   - 紙面端からの余白は文字・画像の端から測る（罫や色面の端ではない）
    - HTMLで組んだ印刷物（A4=794×1123px）にも使える。色の判定は画面の画素で行う（写真・模様の上も測れる）
-6. **目で見る**: 縮小（幅30mm相当）で主役が1つに見えるか、組（グループ）が見えるか、段落末が1〜2字になっていないか。`color.cjs sim` で色覚3型と白黒でも区別がつくか
+6. **目で見る**: `node scripts/shot.cjs page.html 確認.png --w 794 --h 1123`（原寸と幅30mm相当の縮小を並べる。SNS画像は sns_preview の確認画像で代える）で、縮小で主役が1つに見えるか、組（グループ）が見えるか、段落末が1〜2字になっていないか。`color.cjs sim` で色覚3型と白黒でも区別がつくか
 
 ## 既定値（迷ったらここから。根拠は references）
 | 項目 | 印刷（A4チラシ） | ウェブ（スマホLP） |
@@ -29,12 +33,12 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 | 行間 | 0.5〜1em（行送り1.5〜2.0）。35字超は1em近く | 行送り1.7〜1.9 |
 | 行長 | 横組35字程度・最大40字、最短10字前後 | 端末任せ（390pxで約19字）。PCは35字以下に制限 |
 | 文字サイズ | 4〜5種類。隣り合う比は1.33倍以上が目安 | 見た目の段階（1.15倍未満をまとめる）で6段階まで。種類の数は一度きりの要素で増えるので見ない（calibration.md） |
-| ジャンプ率 | 主役を立てるなら本文の6〜10倍 | 4〜6倍 |
+| ジャンプ率 | 主役を立てるなら本文の6〜10倍 | 4〜6倍（SNS画像：フィード4〜6倍、Xは2〜3倍でよい） |
 | 余白の段階 | 3段階（例 2/6/16mm） | 8の倍数で3段階（8/24/64px）を目標に。実作品は7〜10段階でも指摘なし＝参考値 |
 | 文字の色 | 地とのコントラスト4.5以上（大きい文字3以上）。小さい文字はK100 | 同じ。紙（ほぼ白）の上の色文字は OKLCH の L≤0.54 |
 | 色の数 | 5色（墨・紙・主・副・淡）。面積 紙60〜75%／主10〜25%／副5%以下 | 同じ |
 | 写真 | 実際の印刷サイズで350dpi（300で可） | 表示幅の2倍の画素 |
-| SNS画像 | — | 表示して11px以上＝原寸 Instagram 30px／X 44px以上。画像には題名・日付・会場だけ |
+| SNS画像 | — | 表示して11px以上＝原寸 Instagram 32px／X 44px以上。載せる情報はXが3項目、Instagramは＋1〜2項目（sns.md） |
 | 紙面の余白 | 左右同じ・地を天より広く（約1.3倍） | 左右24px（320pxでは16px以上） |
 
 ## references

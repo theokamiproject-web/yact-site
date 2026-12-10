@@ -31,7 +31,10 @@ const MIN = { feed: 11, grid: 9 };
       while (w.nextNode()) {
         const t = w.currentNode; if (!t.textContent.trim()) continue; const el = t.parentElement; if (seen.has(el)) continue; seen.add(el);
         const rg = document.createRange(); rg.selectNodeContents(t); const bb = rg.getBoundingClientRect(); if (!bb.width) continue;
-        r.push({ text: t.textContent.trim().slice(0, 14), px: parseFloat(getComputedStyle(el).fontSize), x0: bb.left, y0: bb.top, x1: bb.right, y1: bb.bottom });
+        // 行の箱には上下（縦組は左右）に半行間が含まれる。字面に近い箱にするため半行間を除く
+        const cs = getComputedStyle(el), fs = parseFloat(cs.fontSize), lh = cs.lineHeight === 'normal' ? fs * 1.2 : parseFloat(cs.lineHeight);
+        const half = Math.max(0, (lh - fs) / 2), vert = cs.writingMode.startsWith('vertical');
+        r.push({ text: t.textContent.trim().slice(0, 14), px: fs, x0: bb.left + (vert ? half : 0), y0: bb.top + (vert ? 0 : half), x1: bb.right - (vert ? half : 0), y1: bb.bottom - (vert ? 0 : half) });
       }
       return r;
     });
