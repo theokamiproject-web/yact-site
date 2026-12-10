@@ -26,6 +26,9 @@ const W = +(opt('w') || 390), H = +(opt('h') || 844), bodySel = opt('body') || '
   const avg = k => r.body.reduce((s, x) => s + x[k], 0) / Math.max(1, r.body.length);
   const out = [];
   out.push(`文字サイズの種類: ${sz.length}（${sz.join(' / ')}px）` + (sz.length > 5 ? '  ← 5種類を超えると散らかる。役割ごとに4〜5種類へ' : ''));
+  // 見た目の段階：小さい方から、1.15倍未満の差を同じ段階にまとめる（ウェブは一度きりの要素で種類が増えるため、段階で見る）
+  const lv = []; for (const x of sz) { const L = lv[lv.length - 1]; if (L && x < L[0] * 1.15) L.push(x); else lv.push([x]); }
+  out.push(`見た目の段階: ${lv.length}（${lv.map(L => L.length > 1 ? L[0] + '–' + L[L.length - 1] : L[0]).join(' / ')}px）` + (lv.length > 6 ? '  ← 6段階超。役割を整理する' : lv.length > 5 ? '  ← 6段階：ウェブなら許容、印刷なら5以内に' : ''));
   out.push(`ジャンプ率（最大÷本文）: ${(sz[sz.length - 1] / bf).toFixed(1)}倍` + ((sz[sz.length - 1] / bf) < 2.5 ? '  ← 低い（落ち着く／平板）。主役を立てたいなら4倍以上' : ''));
   const steps = sz.map((s, i) => i ? (s / sz[i - 1]).toFixed(2) : null).filter(Boolean);
   out.push(`隣り合うサイズの比: ${steps.join(', ')}` + (steps.some(s => s < 1.15) ? '  ← 1.15未満の差は「違う大きさ」に見えず誤差に見える' : ''));
@@ -40,6 +43,8 @@ const W = +(opt('w') || 390), H = +(opt('h') || 844), bodySel = opt('body') || '
   const gs = [...new Set(r.gaps)].sort((x, y) => x - y);
   const off8 = gs.filter(g => g % 4);
   out.push(`縦の間隔の種類: ${gs.length}（${gs.join(', ')}px）` + (off8.length ? `  ← 4の倍数でない: ${off8.join(', ')}` : '') + (gs.length > 6 ? '  ← 段階が多い。3〜4段階（例 8/24/64）に' : '') + (gs.length && gs.length < 3 ? '  ← 間隔が1〜2種類だけ＝等間隔の疑い。グループが見えないかを目で確認（このスクリプトは隣り合う要素の間しか測らない）' : ''));
+  const gl = []; for (const x of gs.filter(g => g >= 4)) { const L = gl[gl.length - 1]; if (L && x < L[0] * 1.3) L.push(x); else gl.push([x]); }
+  out.push(`間隔の段階（4px未満を除き、1.3倍未満の差をまとめる）: ${gl.length}（${gl.map(L => L.length > 1 ? L[0] + '–' + L[L.length - 1] : L[0]).join(' / ')}px）` + (gl.length > 6 ? '  ← 段階が多い' : ''));
   out.push(`紙面端からの余白 上${Math.round(r.ext.t)} 右${Math.round(r.ext.r)} 下${Math.round(r.ext.b)} 左${Math.round(r.ext.l)}px`);
   console.log(out.join('\n'));
 })();
