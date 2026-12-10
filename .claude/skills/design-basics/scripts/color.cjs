@@ -6,7 +6,7 @@
 //        --accent L,C,H で副を、--paper-hue H で紙の色相を上書き（上書き後の表で文字の組を見直す）
 //        scheme: mono（同じ色相）/ analog（±30°）/ comp（反対）/ split（反対±30°）
 //   node color.cjs page  page.html [--w 390 --h 844]    … HTMLの全文字の比を測り、基準未満と色数を出す
-//   node color.cjs sim   page.html|image.png out.png    … 通常・P型・D型・T型・白黒の5面を1枚に
+//   node color.cjs sim   page.html|image.png out.png [--w 1080 --h 1350] … 通常・P型・D型・T型・白黒の5面を1枚に（HTMLは --w/--h の原寸で撮る。既定 390×844 の全体）
 'use strict';
 const path = require('path');
 
@@ -223,12 +223,12 @@ async function page(file, w = 390, h = 844) {
   console.log(`基準未満 ${fail} 件・要目視 ${look.length} 件・画面外で測れない ${skipped} 件（画面の画素で判定。CSSで背景画像を持つ要素の上：${onImg} 件）`);
 }
 
-async function simImage(src, out) {
+async function simImage(src, out, W, H) {
   const { chromium } = require('playwright');
   const fs = require('fs');
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: +W || 390, height: +H || 844 }, deviceScaleFactor: 1 });
   let png;
-  if (/\.html?$/.test(src)) { await p.goto('file://' + path.resolve(src)); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(300); png = await p.screenshot({ fullPage: true }); }
+  if (/\.html?$/.test(src)) { await p.goto('file://' + path.resolve(src)); await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' }); await p.waitForTimeout(300); png = await p.screenshot({ fullPage: !W }); }
   else png = fs.readFileSync(src);
   const data = 'data:image/png;base64,' + png.toString('base64');
   await p.setViewportSize({ width: 2000, height: 1000 });
@@ -273,7 +273,7 @@ if (require.main === module) {
     else if (cmd === 'matrix') matrix(a[0].split(','));
     else if (cmd === 'make') make(a[0], opt('scheme'), { accent: opt('accent'), paperHue: opt('paper-hue') });
     else if (cmd === 'page') await page(a[0], opt('w'), opt('h'));
-    else if (cmd === 'sim') await simImage(a[0], a[1]);
+    else if (cmd === 'sim') await simImage(a[0], a[1], opt('w'), opt('h'));
     else console.log('使い方は先頭のコメントを参照');
   })();
 }
