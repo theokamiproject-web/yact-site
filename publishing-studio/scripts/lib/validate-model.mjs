@@ -44,6 +44,10 @@ export async function validateModel(model, { probe } = {}) {
     const [w, h] = FORMATS[issue.format];
     if (issue.width !== w || issue.height !== h) add('warning', 'FORMAT_SIZE_MISMATCH', `format ${issue.format} is ${w}x${h}mm but issue.yaml says ${issue.width}x${issue.height}`, 'issue.yaml');
   }
+  if (issue.theme === 'two-color' && !issue.inks?.spot) add('error', 'INKS_SPOT_MISSING', 'theme two-color needs inks.spot (#rrggbb proof colour of the spot ink) and preferably inks.spot_name (the printer\'s ink number)', 'issue.yaml');
+  const inkOverrides = Object.keys(issue.theme_overrides ?? {}).filter((k) => /^--(color|ink)-/.test(k));
+  if (issue.theme === 'two-color' && inkOverrides.length) add('warning', 'INKS_OVERRIDE', `theme_overrides ${inkOverrides.join(', ')} replace the two-colour tints with other colours (P36 will fail). Change inks.spot instead, or write the colour as color-mix() of var(--ink-spot) / var(--ink-k)`, 'issue.yaml');
+  if (issue.inks?.spot && issue.theme !== 'two-color') add('warning', 'INKS_THEME_MISMATCH', `inks are declared (2-colour print) but the theme is "${issue.theme}": full-colour pages will fail P36. Use theme: two-color`, 'issue.yaml');
   if (issue.binding === 'saddle-stitch' && issue.pages % 4 !== 0) add('error', 'PAGES_NOT_MULTIPLE_OF_4', `saddle-stitch needs a multiple of 4 pages, got ${issue.pages}`, 'issue.yaml');
   if (issue.binding === 'perfect' && issue.pages % 2 !== 0) add('error', 'PAGES_ODD', `perfect binding needs an even page count, got ${issue.pages}`, 'issue.yaml');
 
@@ -85,6 +89,12 @@ export async function validateModel(model, { probe } = {}) {
       if (minImg && (inputs.images?.length ?? 0) < minImg) add('error', 'MISSING_INPUT', `${e.layout}/${variant} needs at least ${minImg} images, got ${inputs.images?.length ?? 0}`, where);
       const maxImg = c.maxImages?.[variant];
       if (maxImg && (inputs.images?.length ?? 0) > maxImg) add('error', 'TOO_MANY_IMAGES', `${e.layout}/${variant} takes at most ${maxImg} images, got ${inputs.images.length}; move the rest to another page (photos are never dropped silently)`, where);
+      for (const [k, [min, max]] of Object.entries(c.counts?.[variant] ?? {})) {
+        const n = inputs[k]?.length ?? 0;
+        if (n && n < min) add('error', 'MISSING_INPUT', `${e.layout}/${variant} needs at least ${min} ${k}, got ${n}`, where);
+        if (n > max) add('error', 'TOO_MANY_ITEMS', `${e.layout}/${variant} takes at most ${max} ${k}, got ${n}; split them over another page (nothing is dropped silently)`, where);
+      }
+      for (const f of c.validate?.(inputs, variant) ?? []) add(f.level, f.code, `${e.layout}/${variant}: ${f.message}`, where);
       for (const f of imageRefs(inputs)) {
         usedImages.add(f);
         if (!model.images[f]) add('error', 'MISSING_ASSET', `image "${f}" not found in images/`, where);

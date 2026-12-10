@@ -16,6 +16,7 @@ description: 号のvisual conceptとDesign Systemを決める。テーマ（them
 - 要素: `--folio-offset` `--runhead-offset`（ノンブル・柱）
 
 ## 号のアイデンティティ
+- 2色刷り（墨＋特色1色）は `theme: two-color` と `issue.yaml: inks: {spot: '#rrggbb', spot_name: 印刷所のインキ番号}`。色は墨か特色の網だけ、写真はグレー、紙は白。色の `theme_overrides` は使わない（INKS_OVERRIDE 警告、P36 FAIL）。版分けデータは作らないので、入稿形式は印刷所に確認
 - 新しい号は `theme_overrides` で色（accent）から変える。書体変更は印刷用フォントの埋め込み可否を確認してから
 - 反復するモチーフを1つ決め（例: 茜色の短い罫線）、全記事で出す。`fingerprint_target.motif` に書く（Criticが目視で確認）
 - 数値目標: `max_same_layout_run` `max_consecutive_image_heavy` `min_intensity_range` `max_opener_repeat` `min_quiet_pages`

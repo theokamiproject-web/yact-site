@@ -35,7 +35,7 @@ export function typeScale(widthMm) {
 
 export function pageSetupCss(issue, { marks }) {
   return `/* generated from issue.yaml — do not edit */
-:root { --page-w: ${issue.width}mm; --page-h: ${issue.height}mm; --bleed: ${issue.bleed}mm; --type-scale: ${typeScale(issue.width)}; }
+:root { --page-w: ${issue.width}mm; --page-h: ${issue.height}mm; --bleed: ${issue.bleed}mm; --type-scale: ${typeScale(issue.width)};${issue.inks?.spot ? ` --ink-spot: ${issue.inks.spot};` : ''} }
 @page {
   size: ${issue.width}mm ${issue.height}mm;
   margin: 0;

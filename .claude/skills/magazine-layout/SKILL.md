@@ -22,6 +22,7 @@ description: 誌面のlayout componentを選び、組む。component一覧と入
 | divider | ink / paper / accent (1) | title | |
 | column | box / plain (1) | title | |
 | profile | card / wide (1) | title | `facts: [{label,value}]` slot |
+| voices | cards (1) | voices(2〜4人) | 複数人の一問一答（出演者のことば等）。front matter `voices: [{name, role, image, text}]`。1人60〜100字目安、150字超で警告。写真は全員あり／全員なしにそろえる |
 | credits | columns (1) | – | `credits.yaml` |
 | colophon | standard / with-credits (1) | – | `credits.yaml` |
 入力は記事の front matter（`title` `deck` `intro` `author` `assets` `pull_quotes` …）とflatplanの `slots` から作られる。画像は `assets` の role（hero/portrait/inline/…）で自動解決され、`slots` で上書きできる。

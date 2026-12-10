@@ -27,6 +27,13 @@
     "bleed": { "type": "number", "minimum": 0, "maximum": 10, "description": "mm" },
     "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$" },
     "running_header": { "type": "string", "description": "text for running header; defaults to title" },
+    "inks": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["spot"],
+      "description": "two-colour print: black + one spot ink. Use with theme two-color; preflight P36 checks every rendered page",
+      "properties": { "spot": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "description": "screen/proof colour of the spot ink" }, "spot_name": { "type": "string", "description": "the printer's ink name, e.g. a DIC / PANTONE number" } }
+    },
     "folio_offset": { "type": "integer", "minimum": 0, "description": "reader page numbering: printed folio = page - folio_offset (e.g. 2 when cover and contents are unnumbered and the first body page shows 01). Default 0" }
   }
 }

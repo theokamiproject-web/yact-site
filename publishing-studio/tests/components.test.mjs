@@ -2,13 +2,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadRegistry, variantPages } from '../scripts/lib/registry.mjs';
 
-const REQUIRED = ['cover', 'contents', 'feature-opener', 'feature-body', 'interview-opener', 'interview-body', 'essay', 'photo-essay', 'full-bleed-photo', 'quote-page', 'divider', 'column', 'profile', 'credits', 'colophon'];
+const REQUIRED = ['voices', 'cover', 'contents', 'feature-opener', 'feature-body', 'interview-opener', 'interview-body', 'essay', 'photo-essay', 'full-bleed-photo', 'quote-page', 'divider', 'column', 'profile', 'credits', 'colophon'];
 
 function fixture() {
   const issue = { id: 't', title: 'T', subtitle: 'S', issue_number: 1, date: '2026', publisher: 'P', width: 148, height: 210, bleed: 3, pages: 16 };
   const model = { issue, credits: { credits: [{ role: '編集', names: ['A'] }], colophon: { publisher: 'P', copyright: 'c' } }, imageMeta: {}, captions: { 'a.jpg': { caption: 'cap', credit: 'cr' } } };
   const text = [{ type: 'h', md: '見出し' }, { type: 'p', md: '本文です。' }, { type: 'q', md: '質問' }, { type: 'a', md: '回答' }];
-  const inputs = { issue, title: 'タイトル', kicker: 'K', deck: 'デッキ', intro: 'リード', author: '著者', author_role: '役', interviewee: '話者', interviewee_role: '役', hero_image: 'a.jpg', portrait: 'a.jpg', image: 'a.jpg', images: ['a.jpg', 'a.jpg', 'a.jpg', 'a.jpg'], pull_quote: '一文', pull_quotes: ['一文'], cover_lines: ['one'], toc: [{ page: 3, title: 'T', deck: 'D', kicker: 'K' }], facts: [{ label: 'l', value: 'v' }] };
+  const inputs = { issue, title: 'タイトル', kicker: 'K', deck: 'デッキ', intro: 'リード', author: '著者', author_role: '役', interviewee: '話者', interviewee_role: '役', hero_image: 'a.jpg', portrait: 'a.jpg', image: 'a.jpg', images: ['a.jpg', 'a.jpg', 'a.jpg', 'a.jpg'], pull_quote: '一文', pull_quotes: ['一文'], cover_lines: ['one'], toc: [{ page: 3, title: 'T', deck: 'D', kicker: 'K' }], facts: [{ label: 'l', value: 'v' }], voices: [{ name: 'A', role: 'r', image: 'a.jpg', text: 't' }, { name: 'B', text: 'u' }] };
   return { model, inputs, text };
 }
 

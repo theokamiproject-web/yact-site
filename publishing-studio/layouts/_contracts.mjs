@@ -24,6 +24,7 @@ export const DENSITY = {
   divider: { sparse_allowed: true },
   column: { sparse_allowed: true },
   profile: { sparse_allowed: true },
+  voices: { sparse_allowed: true },
   credits: { sparse_allowed: true },
   colophon: { sparse_allowed: true },
 };

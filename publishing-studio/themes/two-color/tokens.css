@@ -1,0 +1,25 @@
+/*
+ * two-color: black (K) + ONE spot ink on white paper. Every colour is a tint of K or of the spot (--ink-spot, from issue.yaml inks.spot).
+ * Preflight P36 measures the rendered pages and fails on any third colour.
+ */
+:root {
+  --ink-k: #000000;
+  --color-paper: #ffffff;                                            /* unprinted paper: no all-over tint plate */
+  --color-ink: var(--ink-k);
+  --color-sub: color-mix(in srgb, var(--ink-k) 68%, #ffffff);        /* K 68% */
+  --color-accent: var(--ink-spot);                                   /* spot 100% */
+  --color-accent-2: color-mix(in srgb, var(--ink-spot) 65%, #ffffff);/* spot 65% */
+  --color-tint: color-mix(in srgb, var(--ink-spot) 14%, #ffffff);    /* spot 14% */
+  --color-on-dark: #ffffff;                                          /* knocked out to paper */
+  --color-rule: var(--ink-k);
+  --color-snap: #ffffff;
+  --color-snap-edge: color-mix(in srgb, var(--ink-k) 25%, #ffffff);
+}
+
+/* review fixes (Blind): */
+:root {
+  --color-accent-2: color-mix(in srgb, var(--ink-spot) 60%, var(--ink-k));  /* spot + black overprint: white type on it survives printing (a 65% tint did not) */
+}
+.page[data-bg="ink"] { --page-bg: color-mix(in srgb, var(--ink-k) 88%, var(--ink-spot)); }  /* a K-only solid prints flat: lay spot under it */
+.label { color: var(--color-accent); }                                     /* one rule: labels and kickers in the spot */
+.page[data-bg] .folio, .page[data-bg] .runhead, .page[data-bg] .qp-who { font-weight: 600; }  /* small reversed type: thin strokes break up in the screen */

@@ -67,6 +67,8 @@
   --snap-r-top: calc(var(--content-h) * 0.09);    /* ≈ head height: right page photos start level with the left page's first photo */
   --snap-cap-gap: var(--space-1);                 /* caption sits clear of the tilted frame's low corner */
   --snap-min-h: calc(var(--content-h) * 0.2);     /* a snap never shrinks below this: long captions overflow (P19) instead of shrinking photos to thumbnails */
+  --voice-ph-w: calc(var(--content-w) * 0.2);    /* voices/cards: one photo slot size for everyone (portraits line up) */
+  --voice-ph-h: calc(var(--content-h) * 0.13);    /* cards are content-sized: spare space collects at the page foot */
   --num-col: calc(var(--page-w) * 0.1081);        /* contents page-number column */
   --label-col: calc(var(--page-w) * 0.1622);      /* colophon label column */
   --fact-col: calc(var(--page-w) * 0.1486);       /* profile fact label column */

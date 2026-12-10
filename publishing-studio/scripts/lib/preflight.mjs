@@ -14,6 +14,7 @@ import { issueBoundary, overrideRequested } from './boundary.mjs';
 import { loadRegistry } from './registry.mjs';
 import { densityFindings, entryForPage } from './density.mjs';
 import { imageSignature, similarOnSpreads } from './similar.mjs';
+import { pageInks, OFF_PAGE_SHARE } from './inks.mjs';
 
 const exec = promisify(execFile);
 const MM = 25.4 / 72;
@@ -175,6 +176,19 @@ export async function runPreflight(id) {
   }
 
   // ---- colour
+  if (model.issue.inks?.spot) {
+    const dir = path.join(out, 'pages');
+    const pngs = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^page-\d+\.png$/.test(f)).sort() : [];
+    if (!pngs.length) add('P36', 'two-colour print (black + spot)', 'MANUAL CHECK', `no page PNGs to measure. Run: npm run publication:render -- ${id}`);
+    else {
+      const bad = [];
+      for (const f of pngs) { const r = await pageInks(path.join(dir, f), model.issue.inks.spot); if (r.off > OFF_PAGE_SHARE) bad.push({ n: Number(f.match(/\d+/)[0]), off: r.off }); }
+      const ink = `black + ${model.issue.inks.spot_name ?? model.issue.inks.spot}`;
+      add('P36', 'two-colour print (black + spot)', bad.length ? 'FAIL' : 'PASS', bad.length
+        ? `third colours on ${bad.map((b) => `p${b.n} (${(b.off * 100).toFixed(1)}% of the page)`).join(', ')}: ${ink} cannot print them. Use theme two-color, greyscale photos, and colours only as tints of black or the spot`
+        : `all ${pngs.length} rendered pages are printable with ${ink} (measured per pixel). Separating the two plates for the printer is NOT done here; confirm the printer's 2-colour data spec`, bad.map((b) => b.n));
+    }
+  }
   const spaces = {};
   for (const [f, p] of Object.entries(model.images)) {
     try { const md = await sharp(p).metadata(); (spaces[md.space ?? 'unknown'] ??= []).push(f); } catch { (spaces.undecodable ??= []).push(f); }

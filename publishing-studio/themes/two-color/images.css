@@ -1,0 +1,3 @@
+/* photos print on the black plate (greyscale). Shadows are lifted (darkest ≈ 92% K) so night scenes do not fill in on press.
+   A duotone (K + spot) is a separate decision, not a default. */
+.page img { filter: grayscale(1) contrast(0.86) brightness(1.06); }

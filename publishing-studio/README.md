@@ -147,6 +147,7 @@ pages:
 | `divider` | `ink` `paper` `accent`（1） | `title` |
 | `column` | `box` `plain`（1） | `title` |
 | `profile` | `card` `wide`（1） | `title`（`facts` slot 任意） |
+| `voices` | `cards`（1） | `voices`（2〜4人。記事の front matter に `name`/`role`/`image`/`text`。写真はトリミングせず、名前行の下で改行して本文） |
 | `credits` / `colophon` | `columns` / `standard` `with-credits`（1） | `credits.yaml` |
 
 各 component には**密度の契約**（`layouts/_contracts.mjs`）があり、本文頁は記事内の位置（最初/中/最後/単独）ごとに期待される本文量と内容の到達度を持ちます。全頁共通の「充填率◯%」のような単一閾値はありません。

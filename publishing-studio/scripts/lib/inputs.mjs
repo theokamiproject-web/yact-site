@@ -2,7 +2,7 @@
 import { allocate, frameLines } from './text.mjs';
 import { variantPages } from './registry.mjs';
 
-export const CONTENT_TYPES = ['feature', 'interview', 'essay', 'photo-essay', 'column', 'profile'];
+export const CONTENT_TYPES = ['feature', 'interview', 'essay', 'photo-essay', 'column', 'profile', 'voices'];
 
 export function buildInputs(model, entry) {
   const a = model.articles[entry.article]?.meta ?? {};
@@ -25,6 +25,7 @@ export function buildInputs(model, entry) {
     section: a.section,
     pull_quotes: a.pull_quotes ?? [],
     cover_lines: a.cover_lines ?? [],
+    voices: (a.voices ?? []).map((v) => (v?.image ? { ...v, image: String(v.image).normalize('NFC') } : v)),
     hero_image: byRole('hero')[0],
     portrait: byRole('portrait')[0],
     images: byRole('inline', 'sequence', 'transition'),
@@ -46,6 +47,7 @@ export function imageRefs(inputs) {
   const refs = [];
   for (const k of ['hero_image', 'portrait', 'image']) if (inputs[k]) refs.push(inputs[k]);
   for (const f of inputs.images ?? []) refs.push(f);
+  for (const v of inputs.voices ?? []) if (v?.image) refs.push(v.image);
   return [...new Set(refs)];
 }
 

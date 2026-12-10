@@ -11,7 +11,7 @@
     "kicker": { "type": "string" },
     "deck": { "type": "string" },
     "intro": { "type": "string" },
-    "type": { "enum": ["cover", "back-cover", "contents", "feature", "interview", "essay", "photo-essay", "column", "profile", "quote", "divider", "credits", "colophon"] },
+    "type": { "enum": ["cover", "back-cover", "contents", "feature", "interview", "essay", "photo-essay", "column", "profile", "voices", "quote", "divider", "credits", "colophon"] },
     "status": { "enum": ["draft", "ready", "spiked"] },
     "priority": { "type": "integer", "minimum": 1, "maximum": 3, "description": "1 = lead, 3 = filler" },
     "target_pages": { "type": "integer", "minimum": 1 },
@@ -35,6 +35,16 @@
       }
     },
     "pull_quotes": { "type": "array", "items": { "type": "string" } },
-    "cover_lines": { "type": "array", "items": { "type": "string" } }
+    "cover_lines": { "type": "array", "items": { "type": "string" } },
+    "voices": {
+      "type": "array",
+      "description": "voices/cards: several people answering the same prompt",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name"],
+        "properties": { "name": { "type": "string", "minLength": 1 }, "role": { "type": "string" }, "image": { "type": "string" }, "text": { "type": "string" } }
+      }
+    }
   }
 }
