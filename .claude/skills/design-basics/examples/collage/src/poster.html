@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表
+  判型 1080×1528（A判比 1.414）／枠：左右72・天64・地104（地を広く、日付が枠にかかる）
+  段：写真の面 936×1360 を12等分（78px）。切片も78pxの格子
+  文字サイズ：題名（欧文）230／副題（欧文）64／日付 112／会場 64／クレジット 26。和文の題字は手描き風の画像
+  余白の段階：16／40／72（枠の幅）
+  例外：題名の欧文の頭が枠に12pxかかる1か所。枠の上の黒文字は比が足りないので、かけるのは字の端だけ（日付は白で枠の帯の中）
+  配色：枠＝海の色 #1f4a4c（1色）／面＝灰 #a2a2a2（写真の上端を溶かす）／写真＝白黒／文字＝墨 #111（灰の上）と白（写真の上）
+-->
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap");
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1528px;background:#1f4a4c;position:relative;overflow:hidden;font-family:Oswald,sans-serif}
+.panel{position:absolute;left:72px;top:64px;width:936px;height:1360px;background:#a2a2a2}
+.photo{position:absolute;left:72px;top:330px;width:936px;height:1094px;background:url(photo_v2.jpg) top/936px auto no-repeat;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 150px);mask-image:linear-gradient(to bottom,transparent 0,#000 150px)}
+.en{position:absolute;font-family:Anton,sans-serif;color:#111;line-height:.86;letter-spacing:.005em;text-transform:uppercase}
+.en.sub{left:100px;top:92px;font-size:58px}
+.en.main{left:60px;top:150px;font-size:224px}
+.ja{position:absolute;left:120px;top:262px;width:470px;transform:rotate(-6deg)}
+.credit{position:absolute;right:96px;top:452px;text-align:right;color:#fff;font-size:26px;line-height:1.35;letter-spacing:.01em}
+.pres{position:absolute;right:96px;top:1000px;text-align:right;color:#fff;line-height:1.02}
+.pres small{display:block;font-size:26px}
+.pres b{display:block;font-family:Anton,sans-serif;font-weight:400;font-size:64px;text-transform:uppercase;letter-spacing:.01em}
+.foot{position:absolute;left:62px;right:72px;bottom:44px;display:flex;align-items:baseline;justify-content:space-between;color:#fff;font-family:Anton,sans-serif;line-height:1;white-space:nowrap}
+.date{font-size:108px}
+.date small{font-family:Oswald;font-size:24px;margin:0 6px 0 2px;vertical-align:baseline}
+.venue{font-size:64px}
+.venue small{font-family:Oswald;font-size:30px;margin-right:8px}
+</style></head><body>
+<div class="panel"></div><div class="photo"></div>
+<p class="en sub">The Man Left on the Island</p>
+<p class="en main">Shunkan</p>
+<img class="ja" src="title_w.png" alt="俊寛">
+<p class="credit">Based on the Noh play “Shunkan”<br>Adapted &amp; Directed by Ren Aoi<br>Music by Tomo Kiri</p>
+<p class="pres"><small>Presented by</small><b>Theatre<br>Driftwood</b></p>
+<div class="foot"><p class="date">2027.08.20<small>Fri</small>–22<small>Sun</small></p><p class="venue"><small>at</small>TIDE HALL</p></div>
+</body></html>
