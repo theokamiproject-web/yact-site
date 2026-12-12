@@ -8,6 +8,8 @@
   python3 texture.py copy 写真.jpg out.png [--level 0.45] [--color #111111] [--noise 1] [--seed 1]
       コピー機で刷ったような白黒2値（インクだけ透過PNG）。--color で赤刷りなど
   python3 texture.py halftone 写真.jpg out.png [--cell 10] [--angle 45] [--color #111111]
+  python3 texture.py line 写真.jpg out.png [--detail 1] [--fill 0] [--color #111111]
+      写真をペン画風の線にする（XDoG）。--fill 0.3 で暗い所を少しべたで残す。イラストを頼めないときの代わり
       網点（インクだけ透過PNG）。cell は網点の間隔px。表示で 4px 未満になると灰色に見える
 
 道具の判断基準（references/poster-methods.md）
@@ -109,6 +111,23 @@ def halftone(a):
     mask = np.clip((r - dist) * c, 0, 1)
     ink_png(mask, a.color, a.out)
 
+def line(a):
+    g = ImageOps.autocontrast(Image.open(a.src).convert('L'), cutoff=1)
+    w, h = g.size
+    k = max(3, int(w / 250) | 1)
+    g = g.filter(ImageFilter.MedianFilter(k)).filter(ImageFilter.MedianFilter(k))   # 古い写真の粒子を消す
+    s = max(0.8, w / 500) / a.detail                  # 線の細かさ（大きいほど太く粗い）
+    g1 = np.asarray(g.filter(ImageFilter.GaussianBlur(s)), dtype=float) / 255
+    g2 = np.asarray(g.filter(ImageFilter.GaussianBlur(s * 1.6)), dtype=float) / 255
+    d = g1 - g2
+    ink = np.clip(-d / 0.035, 0, 1) ** 1.5 * (d < -0.008)      # 暗い側の輪郭だけ線に
+    if a.fill > 0:                                       # 暗い所をべたで
+        ink = np.maximum(ink, (g1 < np.quantile(g1, a.fill)) * 1.0)
+    m = Image.fromarray((np.clip(ink * 1.6, 0, 1) * 255).astype('uint8'))
+    m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.MaxFilter(3))   # 小さな点を消す
+    m = m.filter(ImageFilter.GaussianBlur(0.6))
+    ink_png(np.asarray(m, dtype=float) / 255, a.color, a.out)
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
@@ -116,6 +135,7 @@ def main():
     p = sp.add_parser('paper'); p.add_argument('size'); p.add_argument('out'); p.add_argument('--tone', default='#efede6'); p.add_argument('--dirt', type=float, default=1); p.add_argument('--edge', type=float, default=1); p.add_argument('--seed', type=int, default=1); p.set_defaults(f=paper)
     p = sp.add_parser('copy'); p.add_argument('src'); p.add_argument('out'); p.add_argument('--level', type=float, default=0.45); p.add_argument('--color', default='#111111'); p.add_argument('--noise', type=float, default=1); p.add_argument('--seed', type=int, default=1); p.set_defaults(f=copy)
     p = sp.add_parser('halftone'); p.add_argument('src'); p.add_argument('out'); p.add_argument('--cell', type=float, default=10); p.add_argument('--angle', type=float, default=45); p.add_argument('--color', default='#111111'); p.set_defaults(f=halftone)
+    p = sp.add_parser('line'); p.add_argument('src'); p.add_argument('out'); p.add_argument('--detail', type=float, default=1); p.add_argument('--fill', type=float, default=0); p.add_argument('--color', default='#111111'); p.set_defaults(f=line)
     a = ap.parse_args(); a.f(a)
 
 if __name__ == '__main__':

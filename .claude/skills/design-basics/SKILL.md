@@ -21,7 +21,7 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
    - 配色: `node scripts/color.cjs make #基調 --scheme mono|analog|comp|split [--accent L,C,H] [--paper-hue H]` → 役割（墨・紙・主・副・淡、必要なら主字）と面積で当てる。雰囲気の言葉が表の複数行にまたがるときの決め方、副・紙の上書きは references/color.md
    - 写真: `python3 scripts/photo.py info|grid|crop|text|duo`（`-h` で各引数）。工程は references/photo.md
    - SNS画像: 形式ごとに組み、`node scripts/sns_preview.cjs 原稿.html --fmt ig_feed|ig_story|reel|x 確認.png`。references/sns.md
-   - 質感（かすれ文字・汚れた紙・コピー刷り・網点）: `python3 scripts/texture.py distress|paper|copy|halftone`。どの手法をどう使うかは references/poster-methods.md（7作の分解と手法の表）
+   - 質感（かすれ文字・汚れた紙・コピー刷り・網点）: `python3 scripts/texture.py distress|paper|copy|halftone|line`（line＝写真から線画）。どの手法をどう使うかは references/poster-methods.md（18作の分解と手法の表）
    - 切片コラージュ: `python3 scripts/collage.py`（写真を四角い切片で組み替え）＋ `scripts/scratch_title.py`（手描き風の題字）。素材・文字の場所・工程は references/collage.md
 5. **測る**: `node scripts/type_metrics.cjs page.html --body "本文のセレクタ" --w 幅 --h 高さ` と `node scripts/color.cjs page page.html --w 幅 --h 高さ`
    - `--body` は複数行の本文の段落だけに向ける（行間・行長・最終行の判定は本文用。1行の要素に向けると行間の警告が出る）。複数行の本文がないSNS画像などは、本文の行の警告を見なくてよい
@@ -60,10 +60,10 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 - `references/photo.md` … 写真（解像度、三分割と視線の空き、文字の重ねとスクリム、2色化）
 - `references/sns.md` … SNS画像（Instagram・X・ストーリーズ・リールのサイズ、隠れる範囲、文字の大きさの逆算）
 - `references/collage.md` … 切片コラージュ（参考チラシの分解数値、素材の条件、collage.py・scratch_title.py の工程、練習の失敗）
-- `references/poster-methods.md` … 演劇ポスター7作の分解（色3〜4色、題名の1字は幅の10〜25%、骨格は1つ）と、手法ごとの作り方・判断基準
+- `references/poster-methods.md` … 演劇ポスター18作の分解（色3〜4色、題名の1字は幅の10〜25%、骨格は1つ、縦横比はほぼ1.41、出演者の見せ方3型、情報の多いチラシは箱と表）と、手法ごとの作り方・判断基準
 - `references/originality.md` … 参考から学んで写さない点検（設計の表10項目、7つ以上を変える、並べて見る）。画素の比較では構図の写しを見抜けなかった実測
 - `references/calibration.md` … 過去の成果物で基準値を測った結果と、基準・道具の直し
-- `examples/` … 同じ内容を「よくある組み方」と「原則どおり」で組んだ3組（チラシ・LP第一画面・本文）と自己採点。`examples/color`（3配色＋失敗例）、`examples/photo`、`examples/sns`（1回目と2回目）、`examples/logo-making`、`examples/collage`（参考を写した1回目と、構図を変えた最終版）、`examples/poster-methods`（7作の手法で組んだ架空公演3枚と設計の表、texture.py の見本）
+- `examples/` … 同じ内容を「よくある組み方」と「原則どおり」で組んだ3組（チラシ・LP第一画面・本文）と自己採点。`examples/color`（3配色＋失敗例）、`examples/photo`、`examples/sns`（1回目と2回目）、`examples/logo-making`、`examples/collage`（参考を写した1回目と、構図を変えた最終版）、`examples/poster-methods`（手法で組んだ架空公演4枚＋ワークショップのA4チラシ1枚と設計の表、texture.py の見本）
 
 ## 記録（学んで分かったこと → 対策）
 - 両端揃えの本文に `word-break:auto-phrase` を併用すると、文節の単位でしか改行できず、字間が不揃いに伸びる（ノアLPのあらすじで発生）→ 文節改行は見出し・短文・左揃えだけに使う
@@ -76,3 +76,5 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 - 参考を分解した数値をそのまま組み方の手順にすると、構図まで写る（切片コラージュの1回目で10項目中ほぼ全部が同じ）。画素の比較では「似ていない」と出た → 設計の表で変える項目を先に決める（originality.md）
 - 写真の上の書き込み（手書きの注釈）は、写真が赤や網の柄だと読めない → 紙片に乗せる（付箋に見えて意味も合う）
 - 参考の7作はどれも「骨格は1つ」。手法を2つ以上混ぜるときも、骨格（構図の芯）は1つに決めてから質感を足す
+- 極太の書体（Dela Gothic One など）は画数の多い漢字を80px程度で使うとつぶれる → 画数の多い題名は太字（700）程度に。極太は かな・カタカナ・画数の少ない字で
+- 写真を回す・帯にするなどの操作は、題名か惹句で意味を回収しないと「ただの縦長対策」に見える

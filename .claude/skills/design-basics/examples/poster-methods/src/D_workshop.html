@@ -1,0 +1,68 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表（練習D：演劇ワークショップのA4チラシ。2色刷り＝墨＋水色）
+  判型 A4 794×1123／余白 天40・地40・左右40
+  段：6列（列 101、間 18）。上半分＝題名と絵、下半分＝情報（3回の表＋要項＋申込）
+  文字サイズ（5段階）：題名 80／リード・回の数字・申込の締切 20／見出し・日付・手書きの注 16／本文 13（行間1.7）／注記 11
+  余白の段階：8／24／48
+  例外：水色の円（径470）を右上へ裁ち落とす。線画は円の中に切り抜く
+  配色：紙 #ffffff／墨 #161616／水色 #8fd3e8（面 約22%。水色の上の文字は墨だけ）
+-->
+<style>
+@font-face{font-family:DG;src:url(DelaGothicOne.ttf)}
+@font-face{font-family:ZK;src:url(ZenKaku700.ttf);font-weight:700}
+@font-face{font-family:ZK;src:url(ZenKaku400.ttf);font-weight:400}
+@font-face{font-family:KL;src:url(KleeOne600.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:794px;height:1123px;position:relative;overflow:hidden;background:#fff;color:#161616;font-family:ZK,sans-serif;font-size:13px;line-height:1.7}
+.sun{position:absolute;right:-90px;top:-70px;width:470px;height:470px;border-radius:50%;background:#8fd3e8;overflow:hidden}
+.fig{position:absolute;left:60px;top:100px;width:310px}
+.kicker{position:absolute;left:40px;top:40px;font-size:16px;font-weight:700;letter-spacing:.04em}
+.kicker b{display:inline-block;background:#161616;color:#fff;padding:0 8px;margin-right:8px}
+.title{position:absolute;left:36px;top:76px;font-family:ZK;font-weight:700;font-size:80px;line-height:1.15;letter-spacing:.02em}
+.lead{position:absolute;left:40px;top:284px;width:380px;font-size:20px;font-weight:700;line-height:1.6}
+.note{position:absolute;left:40px;top:396px;width:380px;font-family:KL;font-size:16px;line-height:1.6;transform:rotate(-2deg)}
+.info{position:absolute;left:40px;right:40px;top:480px}
+h2{font-size:16px;font-weight:700;border-bottom:2px solid #161616;padding-bottom:4px;margin-bottom:8px;letter-spacing:.04em}
+table{width:100%;border-collapse:collapse}
+td{padding:8px 8px 8px 0;vertical-align:top;border-bottom:1px solid #161616}
+td.n{width:40px;font-family:DG;font-size:20px;line-height:1.2}
+td.d{width:180px;font-weight:700;font-size:16px;line-height:1.4}
+td.d small{display:block;font-weight:400;font-size:13px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+dl{display:grid;grid-template-columns:72px 1fr;row-gap:4px}
+dt{font-weight:700}
+.apply{background:#8fd3e8;padding:16px;align-self:start}
+.apply p.big{font-size:20px;font-weight:700;line-height:1.4;margin-bottom:8px}
+.qa p{margin-bottom:8px}
+.qa b{display:inline-block;width:20px}
+.foot{position:absolute;left:40px;right:40px;bottom:40px;font-size:11px;line-height:1.6;display:flex;justify-content:space-between}
+</style></head><body>
+<div class="sun"><img class="fig" src="fig_line.png" alt=""></div>
+<p class="kicker"><b>参加無料</b>演劇ワークショップ 全3回</p>
+<h1 class="title">からだで<br>読む戯曲</h1>
+<p class="lead">セリフを覚えなくていい。<br>声に出して、歩いて、<br>止まってみるところから。</p>
+<p class="note">はじめての人が半分以上。<br>見学だけ、も歓迎です。</p>
+<div class="info">
+  <h2>日程（土曜・各回 14:00–16:30）</h2>
+  <table>
+    <tr><td class="n">1</td><td class="d">2027年1月16日<small>港町市民会館 練習室A</small></td><td>声を出す。戯曲の一行を、10通りの言い方で。</td></tr>
+    <tr><td class="n">2</td><td class="d">2027年1月23日<small>同上</small></td><td>歩く・止まる。場面の中の「距離」を体で測る。</td></tr>
+    <tr><td class="n">3</td><td class="d">2027年1月30日<small>港町市民会館 小ホール</small></td><td>短い場面を発表。家族・友人の見学可。</td></tr>
+  </table>
+  <div class="cols">
+    <div>
+      <h2>要項</h2>
+      <dl><dt>対象</dt><dd>中学生以上。演劇経験は問いません</dd><dt>定員</dt><dd>各回 20名（先着）</dd><dt>参加費</dt><dd>無料（1回だけの参加も可）</dd><dt>持ち物</dt><dd>動きやすい服、上履き、飲み物</dd><dt>講師</dt><dd>白石 渚（俳優・演出家）</dd></dl>
+      <div class="qa" style="margin-top:16px"><h2>よくある質問</h2>
+        <p><b>Q</b>人前で話すのが苦手です。<br><b>A</b>話さない参加の仕方もあります。</p>
+        <p><b>Q</b>途中の回からでも？<br><b>A</b>はい。各回だけで完結します。</p></div>
+    </div>
+    <div class="apply">
+      <p class="big">申込は 1月9日（土）まで</p>
+      <dl><dt>電話</dt><dd>0000-00-0000<br>（平日 10:00–17:00）</dd><dt>ウェブ</dt><dd>港町市民会館のサイトの申込フォーム</dd></dl>
+      <p style="margin-top:8px">名前・年齢・参加する回をお知らせください。定員に達したら、締切前でも受付を終えます。</p>
+    </div>
+  </div>
+</div>
+<div class="foot"><p>主催　港町市民会館（指定管理者 港町文化振興会）</p><p>写真の線画：Wikimedia Commons パブリックドメインの能の写真から</p></div>
+</body></html>
