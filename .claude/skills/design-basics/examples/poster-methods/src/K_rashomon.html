@@ -1,0 +1,37 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表（練習K「羅生門」：かっこいい＝白地・墨・朱1点、巨大な一字の裁ち落としと、小さな人の写真の対比）
+  判型 1080×1528（1.41）／余白 天72・地72・左右72
+  構図：「羅」1字（1500px）を右上へ裁ち落とし、字の左下だけが紙面に入る／左下に小さな写真（160×320）／雨の細線を全面に75°
+  文字サイズ：一字 1500／題名 72（縦）／作者 22／情報 20（縦）／欧文 12
+  余白の段階：8／24／72
+  配色：紙 #f1efea／墨 #111／朱 #c8281e（落款の四角1つだけ）／雨の線 rgba(17,17,17,.12)
+-->
+<style>
+@font-face{font-family:ZOM;src:url(ZenOldMincho900.ttf)}
+@font-face{font-family:SM;src:url(ShipporiMincho600.ttf)}
+@font-face{font-family:OS;src:url(Oswald700.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1528px;position:relative;overflow:hidden;background:#f1efea;color:#111;font-family:SM,serif}
+.rain{position:absolute;inset:-200px;background:repeating-linear-gradient(75deg,rgba(17,17,17,0) 0 23px,rgba(17,17,17,.13) 23px 24px)}
+.big{position:absolute;left:150px;top:-420px;font-family:ZOM;font-size:1500px;line-height:1;color:#111}
+.fig{position:absolute;left:72px;top:1104px;width:160px;height:352px;width:160px;height:320px;object-fit:cover;filter:grayscale(1) contrast(1.15)}
+.title{position:absolute;left:290px;top:1104px;writing-mode:vertical-rl;font-size:72px;font-weight:600;letter-spacing:.36em;line-height:1}
+.seal{position:absolute;left:298px;top:1424px;width:56px;height:56px;background:#c8281e;color:#f1efea;font-size:34px;display:flex;align-items:center;justify-content:center;line-height:1}
+.auth{position:absolute;left:400px;top:1104px;writing-mode:vertical-rl;font-size:22px;letter-spacing:.3em}
+.info{position:absolute;right:72px;top:1104px;height:352px;writing-mode:vertical-rl;font-size:20px;line-height:2;letter-spacing:.1em}
+.info b{font-weight:600}
+.en{position:absolute;left:72px;top:72px;font-family:OS;font-size:12px;letter-spacing:.4em;writing-mode:vertical-rl}
+.rule{position:absolute;left:72px;top:1072px;width:936px;height:1px;background:#111}
+.no{position:absolute;left:72px;bottom:40px;font-family:OS;font-size:12px;letter-spacing:.4em}
+</style></head><body>
+<div class="rain"></div>
+<p class="big">羅</p>
+<p class="en">RASHOMON — AFTER RYUNOSUKE AKUTAGAWA</p>
+<div class="rule"></div>
+<img class="fig" src="fig.png" alt="">
+<p class="title">羅生門</p>
+<p class="seal">門</p>
+<p class="auth">原作　芥川龍之介</p>
+<p class="info"><b>十月二十二日（金）</b><br><b>　―二十四日（日）</b><br>港町市民会館 小ホール<br>前売 三千円　当日 三千五百円<br>脚色・演出　夏目 しずく<br>劇団ほしまつり 第二十二回公演</p>
+<p class="no">2027.10.22–24 / MINATOMACHI CIVIC HALL</p>
+</body></html>
