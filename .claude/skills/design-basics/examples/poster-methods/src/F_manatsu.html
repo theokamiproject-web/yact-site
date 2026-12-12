@@ -1,0 +1,73 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表（練習F「真夏の夜の夢」：華やかさを優先）
+  判型 1080×1528（1.41）／紙面端 56
+  構図：中央の円（径600）に踊る人の写真、題名の6字が円の上の弧を回る（字ごとに色の円盤）／円のまわりに小さな丸い写真5つと紙吹雪・星を散らす（20個以上）／下に日時
+  文字サイズ：題名 128（円盤 190、「の」84・円盤130。字は正立、±6°だけ揺らす）／欧文 34／日付 88／情報 26・22
+  余白の段階：16／40／56
+  配色：夜の紺 #1b1f4b（地）／桃 #ff5fa2／黄 #ffd23f／青 #4f7dff／緑 #2ec4a0／白 #fff8ee（文字は白か黄、紺の上だけ）
+-->
+<style>
+@font-face{font-family:DG;src:url(DelaGothicOne.ttf)}
+@font-face{font-family:SB;src:url(ShipporiB1_800.ttf)}
+@font-face{font-family:ZK;src:url(ZenKaku700.ttf);font-weight:700}
+@font-face{font-family:ZK;src:url(ZenKaku400.ttf);font-weight:400}
+@font-face{font-family:AB;src:url(ArchivoBlack.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1528px;position:relative;overflow:hidden;background:#1b1f4b;color:#fff8ee;font-family:ZK,sans-serif}
+.glow{position:absolute;left:540px;top:700px;width:1300px;height:1300px;margin:-650px 0 0 -650px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#252a63 0 7.5deg,#1b1f4b 7.5deg 15deg)}
+.stage{position:absolute;left:240px;top:400px;width:600px;height:600px;border-radius:50%;overflow:hidden;border:10px solid #ffd23f;background:#1b1f4b}
+.stage img{width:100%;height:100%;object-fit:cover}
+.ring{position:absolute;left:0;top:0}
+.ch{position:absolute;width:190px;height:190px;margin:-95px 0 0 -95px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:SB;font-size:128px;line-height:1;color:#1b1f4b;padding-bottom:8px;box-shadow:0 10px 0 rgba(0,0,0,.28)}
+.ch.small{width:130px;height:130px;margin:-65px 0 0 -65px;font-size:84px}
+.medal{position:absolute;border-radius:50%;overflow:hidden;border:6px solid}
+.medal img{width:100%;height:100%;object-fit:cover;display:block}
+svg.deco{position:absolute;left:0;top:0;width:1080px;height:1528px}
+.en{position:absolute;left:0;right:0;top:1040px;text-align:center;font-family:AB;font-size:34px;letter-spacing:.14em;color:#ffd23f}
+.when{position:absolute;left:56px;right:56px;top:1150px;text-align:center}
+.when .d{font-family:AB;font-size:88px;line-height:1;color:#fff8ee}
+.when .d small{font-family:ZK;font-weight:700;font-size:30px;margin:0 6px;color:#ffd23f}
+.when p.v{font-size:30px;font-weight:700;margin-top:16px}
+.kicker{position:absolute;left:56px;top:56px;font-size:26px;font-weight:700;line-height:1.5}
+.kicker span{color:#ffd23f}
+.credit{position:absolute;left:56px;right:56px;bottom:56px;display:flex;justify-content:space-between;font-size:22px;line-height:1.6}
+.credit p:last-child{text-align:right}
+</style></head><body>
+<div class="glow"></div>
+<svg class="deco" id="deco"></svg>
+<div class="stage"><img src="main_d.png" alt=""></div>
+<div id="ring"></div>
+<p class="kicker">野外劇場 星の広場<br><span>夏の夜の三日間だけ</span></p>
+<p class="en">A MIDSUMMER NIGHT'S DREAM</p>
+<div class="when"><p class="d">2027.7.23<small>金</small>–25<small>日</small></p><p class="v">開演 19:00（雨天は市民会館ホール）</p></div>
+<div class="credit"><p>作　W.シェイクスピア<br>上演台本・演出　夏目 しずく</p><p>劇団ほしまつり<br>全席自由 2,000円／高校生以下 無料</p></div>
+<script>
+// 題名：円の上の弧に6字（「の」は小さく）
+const chars=[['真',0],['夏',0],['の',1],['夜',0],['の',1],['夢',0]];
+const cols=['#ff5fa2','#ffd23f','#2ec4a0','#4f7dff','#ffd23f','#ff5fa2'];
+const cx=540,cy=700,R=400; const a0=200,a1=340;
+chars.forEach(([c,small],i)=>{
+  const a=(a0+(a1-a0)*i/(chars.length-1))*Math.PI/180;
+  const d=document.createElement('div'); d.className='ch'+(small?' small':''); d.textContent=c;
+  d.style.left=(cx+R*Math.cos(a))+'px'; d.style.top=(cy+R*Math.sin(a))+'px';
+  d.style.background=cols[i]; d.style.transform=`rotate(${((i%2)?6:-6)}deg)`;
+  document.getElementById('ring').appendChild(d);
+});
+// 小さな丸い写真
+[['m1_d.png',120,860,150,'#ffd23f'],['m2_d.png',890,880,170,'#2ec4a0'],['m3_d.png',96,990,110,'#ff5fa2'],['m4_d.png',930,330,130,'#4f7dff'],['m5_d.png',990,770,110,'#ffd23f']]
+.forEach(([src,x,y,s,c])=>{const m=document.createElement('div');m.className='medal';Object.assign(m.style,{left:x-s/2+'px',top:y-s/2+'px',width:s+'px',height:s+'px',borderColor:c});m.innerHTML=`<img src="${src}">`;document.body.appendChild(m)});
+// 紙吹雪・星：文字の場所を避けて散らす
+let seed=7; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const avoid=[[40,40,420,150],[150,1025,930,1090],[90,1135,990,1310],[40,1385,1040,1490],[230,390,850,1010],[0,1490,1080,1528]];
+const ok=(x,y)=>!avoid.some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d);
+const svg=document.getElementById('deco'); const pal=['#ff5fa2','#ffd23f','#2ec4a0','#4f7dff','#fff8ee'];
+let n=0,tries=0;
+while(n<44&&tries<3000){tries++;const x=rnd()*1080,y=40+rnd()*1450; if(!ok(x,y))continue; const c=pal[Math.floor(rnd()*5)],k=rnd(),r=(rnd()*360)|0; let e;
+  if(k<.35){const s=10+rnd()*16;e=`<rect x="${-s/2}" y="${-s/4}" width="${s}" height="${s/2}" fill="${c}"/>`;}
+  else if(k<.6){const s=14+rnd()*22,p=[];for(let i=0;i<10;i++){const rr=i%2?s*.42:s,aa=Math.PI*i/5-Math.PI/2;p.push((rr*Math.cos(aa)).toFixed(1)+','+(rr*Math.sin(aa)).toFixed(1))}e=`<polygon points="${p.join(' ')}" fill="${c}"/>`;}
+  else if(k<.8){const s=12+rnd()*18;e=`<path d="M0 ${-s} Q0 0 ${s} 0 Q0 0 0 ${s} Q0 0 ${-s} 0 Q0 0 0 ${-s}Z" fill="${c}"/>`;}
+  else {const s=30+rnd()*30;e=`<path d="M${-s} 0 q${s/4} ${-s/3} ${s/2} 0 t${s/2} 0 t${s/2} 0 t${s/2} 0" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`;}
+  svg.insertAdjacentHTML('beforeend',`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) rotate(${r})">${e}</g>`); n++;}
+</script>
+</body></html>
