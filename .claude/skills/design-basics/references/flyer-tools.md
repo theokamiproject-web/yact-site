@@ -6,6 +6,8 @@ A4両面・塗り足し3mmのひな型と、3つのコマンド。作業フォ�
 pip install pillow pypdf pypdfium2 segno opencv-python-headless   # 初回だけ
 F=.claude/skills/design-basics/scripts/flyer.py
 python3 $F new ~/work/案件名          # ひな型を写す。書体・仮の写真・QRまで用意
+python3 $F new ~/work/案件名 --blank          # 部品のない白紙（公演の表面はこちらが向く）
+python3 $F new ~/work/案件名 --size 148x210 --pages 1   # A5片面。--size を付けると白紙から
 （flyer.json と front.html・back.html・style.css を直す）
 python3 $F prep ~/work/案件名         # flyer.json を変えたら：書体・写真・QRを作り直す
 python3 $F check ~/work/案件名        # 点検。NG が1件でもあれば終了コード1
@@ -27,6 +29,11 @@ python3 $F export ~/work/案件名 -o 出力先
 | must・ban | PDFに必ずある文言（電話・日付・金額）／消したはずの文言 |
 | allow | わざと繰り返す文・わざと違えた表記（点検から外す）。知らせに出た文をそのまま写す（空白と記号の違いは無視） |
 
+## 書き方の決まり（点検で引っかからないために）
+- 語の間の空白は、全角か半角のどちらか1種類にそろえる（人名・会場名・区切りも含む）
+- 開場→開演の順に書く。日付は「年」を紙面のどこかに入れる（曜日を計算できる）
+- 判型を途中で変えるときに直す所は4つ：flyer.json の size と margin、style.css の `@page` と `.page`、HTMLの中の全幅の図形、版面表の1行目。食い違うと「寸法 NG」が出る
+
 ## 部品（style.css・rough.js・front/back.html の中）
 | 部品 | 使う所 | 数値 |
 |---|---|---|
@@ -42,8 +49,8 @@ python3 $F export ~/work/案件名 -o 出力先
 `data-ok="overlap"` 重ねる／`data-ok="line"` 短い行／`data-ok="circle"` 円いっぱいの字
 
 ## 点検の試験（flyer.py・preflight.cjs を直したら必ず）
-`python3 .claude/skills/design-basics/tests/flyer_check_test.py`（約50秒）。実際にあった失敗を1つずつ入れた見本27種と、全部を1組に入れた見本22種。ひな型のままなら知らせは0件。
-2026-12の結果：27/27・22/22・誤報0。確定済みの実物2種にかけたところ、目で見落としていた不具合が2つ出た（枠の線が札の字を横切る／書体を読む前に蛍光ペンを描いて隣の字にかぶる）。
+`python3 .claude/skills/design-basics/tests/flyer_check_test.py`（約50秒）。実際にあった失敗を1つずつ入れた見本30種と、全部を1組に入れた見本24種。ひな型のままなら知らせは0件。
+2026-12の結果：30/30・24/24・誤報0。確定済みの実物2種にかけたところ、目で見落としていた不具合が2つ出た（枠の線が札の字を横切る／書体を読む前に蛍光ペンを描いて隣の字にかぶる）。
 
 ## 点検で見つけるもの・見つけられないもの
 | 見る | NG・注意の境 |
@@ -55,7 +62,8 @@ python3 $F export ~/work/案件名 -o 出力先
 | 短い行 | 文の途中で切れた6字以下の行 |
 | 空白・表記 | 全角と半角の混在、同じ言い回しで空白の有無が違う、書き方の違い17組、「先着」の単位 |
 | 重複 | 同じ面に同じ数字（単位つき）・同じ文9字以上が2か所 |
-| 数字 | 先着と有料の境、部品と全体の時間、開場と開演、曜日、同じ区分の料金 |
+| 寸法 | .page の大きさと flyer.json の食い違い |
+| 数字 | 先着と有料の境、部品と全体の時間、進行の一覧の合計、開場と開演、曜日、同じ区分の料金 |
 | 色 | 文字と地の差（color.cjs） |
 | 読込 | 読めないファイル、whenReady の外での描画 |
 | PDF | 寸法・ページ数・端の色のすき間・書体の埋め込み・指定外の書体・QRの行き先・must/ban |

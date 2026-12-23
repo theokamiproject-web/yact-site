@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """両面（片面も可）チラシの、準備 → 点検 → 書き出し。
-  python3 flyer.py new 作業フォルダ              ひな型を写す（書体の取得・仮の写真・QRまで）。作業フォルダはリポジトリの外に置く
+  python3 flyer.py new 作業フォルダ [--size 148x210] [--pages 1] [--blank]   --blank と --size は部品のない白紙から
+                                                           ひな型を写す（書体の取得・仮の写真・QRまで）。作業フォルダはリポジトリの外に置く
   python3 flyer.py prep 作業フォルダ             flyer.json を読み、書体・写真・QRを作り直す（写真は元データから切り出し、拡大しない）
   python3 flyer.py check 作業フォルダ [もう1種のフォルダ…]   点検。2つ以上渡すと、チラシどうしの表記の違いも見る
   python3 flyer.py export 作業フォルダ -o 出力先  点検 → 入稿用PDF・メール用PDF・見本画像・編集用zip・点検結果
@@ -62,11 +63,32 @@ def dummy(p, mm):
     g.ellipse([W * .52, H * .2, W * .86, H * .2 + W * .34], fill='#E8A33D'); g.rectangle([0, H * .8, W, H], fill='#2a2745')
     for x, h in ((.2, .34), (.34, .26), (.62, .42)): r = W * .035; g.ellipse([W * x - r, H * (.8 - h) - r, W * x + r, H * (.8 - h) + r], fill='#1F1D36'); g.polygon([(W * x, H * (.8 - h)), (W * x - r * 1.8, H * .82), (W * x + r * 1.8, H * .82)], fill='#1F1D36')
     im.save(p, quality=90)
-def new(d):
+BLANK = '''<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>{T}</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* 白紙。座標は塗り足し込みの紙面（{W}×{H}mm）。左右の余白は紙の端から {M}mm */
+</style></head><body>
+<div class="page" id="{I}">
+</div>
+<script src="rough.js"></script>
+<script>
+whenReady(()=>{{
+}});
+</script>
+</body></html>
+'''
+def new(d, size=None, pages=2, blank=False):
     d = Path(d)
     if d.exists() and any(d.iterdir()): die(f'{d} は空ではない')
     if subprocess.run(['git', '-C', str(d.resolve().parent), 'rev-parse'], capture_output=True).returncode == 0: print('注意: git の中のフォルダ。公開リポジトリに案件のファイルを置かない')
     shutil.copytree(TPL, d, dirs_exist_ok=True); cfg = load(d)
+    if size: cfg['size'] = size; cfg['margin'] = round(12 * size[0] / 210)
+    if pages == 1: cfg['pages'] = cfg['pages'][:1]; (d / 'back.html').unlink()
+    if blank or size:  # 部品の位置はA4用なので、別の判型は白紙から始める
+        W, H = [s + 2 * cfg['bleed'] for s in cfg['size']]; css = (d / 'style.css').read_text('utf-8'); i = css.index('/*'); j = css.index('*/') + 2
+        css = css[:i] + f'/* 版面表（ここに5行で書く）\n   判型と余白：{cfg["size"][0]}×{cfg["size"][1]}mm＋塗り足し{cfg["bleed"]}mm＝{W}×{H}mm */' + css[j:]
+        (d / 'style.css').write_text(css.replace('216mm', f'{W}mm').replace('303mm', f'{H}mm'), 'utf-8'); cfg['photos'] = []; cfg['qr'] = []
+        for p in cfg['pages']: (d / p).write_text(BLANK.format(T=p[:-5], W=W, H=H, M=cfg['margin'] + cfg['bleed'], I=p[:-5]), 'utf-8')
     for ph in cfg['photos']: dummy(d / '仮の写真.jpg', ph['mm']); ph['original'] = '仮の写真.jpg'
     (d / 'flyer.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=1), 'utf-8'); prep(d); print('作成:', d)
 
@@ -123,13 +145,23 @@ def text_checks(docs):
         if len(ns) > 1: add('数字', 'NG', '先着の数が分かれる：' + '・'.join(sorted(ns)))
         # 時間：部品の長さと全体の長さ
         tot = [(int(a), int(b), l) for l in L for a, b in re.findall(r'(\d+)[〜～~ー-](\d+)分', l['t'])] + [(int(a), int(a), l) for l in L for a in re.findall(r'(?:上演|全体|所要)(?:時間)?[^\d]{0,4}(\d+)分', l['t'])]
-        part = [(int(m.group(1)), l) for l in L if l['card'] is not None for m in re.finditer(r'(?<![〜～~ー\-\d])(\d+)分(?![〜～~])', l['t']) if not any(l is t[2] for t in tot)]
+        part = [(int(m.group(1)), l) for l in L if l['card'] is not None for m in re.finditer(r'(?<![〜～~ー\-\d時])(\d+)分(?![〜～~])', l['t']) if not any(l is t[2] for t in tot)]
         if tot and part:
             lo, hi, tl = tot[0]; s = sum(p for p, _ in part); n = len({l['card'] for l in L if l['cardp'] == part[0][1]['cardp']})
             if s > hi: add('数字', 'NG', f'内容の合計 {s}分 が、全体「{tl["t"][:18]}」を超える')
             elif n > 1 and max(p for p, _ in part) >= lo: p, l = max(part, key=lambda x: x[0]); add('数字', '注意', f'「{l["t"][:18]}」だけで {p}分。ほかに{n - 1}つの内容を組み合わせると、全体「{tl["t"][:18]}」に収まらない')
+        # 進行の一覧（行の終わりが「40分」の形で3つ以上）の合計と、全体
+        row = [(int(m.group(1)), l) for l in L if (m := re.search(r'(?<![〜～~ー\-\d時])(\d+)分$', l['t'])) and not re.search('全体|所要|上演時間|徒歩|歩いて|から', l['t'])]
+        if len(row) > 2 and tot and re.search('全体|所要|上演', tot[-1][2]['t']):
+            s, (lo, hi, tl) = sum(p for p, _ in row), tot[-1]
+            if s > hi * 1.06 or s < lo * .94: add('数字', 'NG', f'一覧の合計 {"＋".join(str(p) for p, _ in row)}＝{s}分 が、「{tl["t"][:18]}」と合わない')
         # 開場・開演の順、曜日
-        tm = lambda w: [int(h) * 60 + int(m or 0) for h, m in re.findall(rf'{w}[^\d]{{0,3}}(\d{{1,2}})[:：時](\d{{2}})?', T)] + [int(h) * 60 + int(m or 0) for h, m in re.findall(rf'(\d{{1,2}})[:：時](\d{{2}})?分?\s*{w}', T)]
+        def tm(w):  # 「14時開演」のように時刻が直前に付くなら前を、そうでなければ「開演 14:00」の後ろを読む
+            r = []
+            for m in re.finditer(w, T):
+                a = re.search(r'(\d{1,2})[:：時](?:(\d{2})分?)?\s*$', T[:m.start()]) or re.match(r'[^\d]{0,3}(\d{1,2})[:：時](\d{2})?', T[m.end():])
+                if a: r.append(int(a.group(1)) * 60 + int(a.group(2) or 0))
+            return r
         o, k = tm('開場'), tm('開演')
         if o and k and min(o) >= min(k): add('数字', 'NG', '開場が開演より遅いか同じ')
         yr = None
@@ -305,7 +337,7 @@ def export(d, out, force):
 def main():
     a = sys.argv[1:]
     if len(a) < 2 or a[0] in ('-h', '--help'): print(__doc__); return
-    if a[0] == 'new': new(a[1])
+    if a[0] == 'new': new(a[1], [int(x) for x in a[a.index('--size') + 1].split('x')] if '--size' in a else None, int(a[a.index('--pages') + 1]) if '--pages' in a else 2, '--blank' in a)
     elif a[0] == 'prep': prep(a[1])
     elif a[0] == 'check': sys.exit(1 if any(f['lv'] == 'NG' for f in check(a[1:])[0]) else 0)
     elif a[0] == 'export': export(a[1], a[a.index('-o') + 1] if '-o' in a else Path(a[1]) / '書き出し', '--force' in a)

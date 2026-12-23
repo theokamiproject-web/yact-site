@@ -1,5 +1,5 @@
 // 骨格の違う縮小図（灰色）を並べ、案どうしの違いを数える。使い方: node frames.cjs 内容.json 出力.png [--pick A,C,E]
-// 内容.json: {"title","catch","date","place","photo"(省略可)}。選び方と手順は references/frames.md
+// 内容.json: {"title","catch","date","place","photo"(省略可),"size":[148,210](省略=A4)}。箱はいつもA4のmmで書く（A5・B5は同じ比なので、題名のptだけ換算する）。選び方と手順は references/frames.md
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const [, , inp, out, ...r] = process.argv; const k = r.indexOf('--pick'); const c = JSON.parse(fs.readFileSync(inp, 'utf8'));
 // 箱は [左,上,幅,高さ]（A4のmm）。hero=主役、t=題名（v=縦組み）、s=惹句、i=日時と会場、n=そのほかの情報、at=比べる5項目
@@ -24,7 +24,7 @@ const fit = (n, w, h) => Math.max(...[1, 2, 3, 4].map(l => Math.min(w / Math.cei
 const one = p => { const f = F[p], n = [...c.title].length, z = f.t[4] ? fit(n, f.t[3], f.t[2]) : fit(n, f.t[2], f.t[3]);
   return `<figure><div class="pg">${f.hero.map(b => box(b, img ? `background:url(${img}) center/cover;filter:grayscale(1)` : 'background:#8a8a8a')).join('')}${f.dark ? box(f.dark, 'background:#222') : ''}
   ${p === 'B' ? box([0, 150, 210, 147], 'background:linear-gradient(transparent,rgba(0,0,0,.8) 30%)') : ''}${box(f.t, `font:900 ${px(z)}/1.12 'Noto Sans CJK JP','Noto Sans JP',sans-serif;word-break:break-all;color:${f.light ? '#fff' : '#111'};${f.t[4] ? 'writing-mode:vertical-rl' : ''}`, esc(c.title))}
-  ${box(f.s, `font:500 ${px(6)}/1.2 'Noto Sans CJK JP',sans-serif;white-space:nowrap;overflow:hidden;color:${(f.light && p !== 'A') ? '#fff' : '#333'}`, esc(c.catch))}${box(f.i, `font:700 ${px(6.4)}/1.35 'Noto Sans CJK JP',sans-serif;color:${p === 'B' ? '#fff' : '#111'}`, esc(c.date) + '<br>' + esc(c.place))}${f.x.map(lines).join('')}</div><figcaption>${p} ${f.n}（題名 約${Math.round(z / 0.3528)}pt）</figcaption></figure>`; };
+  ${box(f.s, `font:500 ${px(6)}/1.2 'Noto Sans CJK JP',sans-serif;white-space:nowrap;overflow:hidden;color:${(f.light && p !== 'A') ? '#fff' : '#333'}`, esc(c.catch))}${box(f.i, `font:700 ${px(6.4)}/1.35 'Noto Sans CJK JP',sans-serif;color:${p === 'B' ? '#fff' : '#111'}`, esc(c.date) + '<br>' + esc(c.place))}${f.x.map(lines).join('')}</div><figcaption>${p} ${f.n}（題名 約${Math.round(z / 0.3528 * (c.size ? c.size[0] / 210 : 1))}pt）</figcaption></figure>`; };
 (async () => {
   const b = await chromium.launch(); const pg = await b.newPage({ viewport: { width: 60 + pick.length * 429, height: 660 } });
   await pg.setContent(`<meta charset=utf-8><style>*{margin:0;box-sizing:border-box}body{background:#ddd;padding:20px;display:flex;gap:30px;font:16px sans-serif}.pg{position:relative;width:${px(210)};height:${px(297)};background:#f4f4f4;overflow:hidden}figcaption{padding-top:10px}</style>${pick.map(one).join('')}`);

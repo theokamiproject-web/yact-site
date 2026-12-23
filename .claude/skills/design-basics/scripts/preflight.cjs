@@ -122,6 +122,7 @@ function measure([W, H, PX]) {
     const a = L[i - 1].t.replace(/\s/g, ''), b = L[i].t.replace(/\s/g, ''); if (L[i].vert || /line/.test(L[i].ok)) continue;
     if (b.length <= 6 && a.length >= Math.max(10, b.length * 2) && !/[。！？!?」』）)、・]$/.test(a) && !/^[（(「]/.test(b)) add('短い行', 'NG', `「…${a.slice(-8)}／${b}」 ${b.length}字だけの行。切れ目を前にずらす`);
   }
+  if (Math.abs(mm(R0.width) - W) > .5 || Math.abs(mm(R0.height) - H) > .5) add('寸法', 'NG', `.page が ${mm(R0.width).toFixed(1)}×${mm(R0.height).toFixed(1)}mm。flyer.json の仕上がり＋塗り足しは ${W}×${H}mm`);
   // 写真の置かれた大きさ
   out.imgs = [...root.querySelectorAll('img')].map(e => { const q = e.getBoundingClientRect(); return { src: e.getAttribute('src'), w: mm(q.width), h: mm(q.height), nw: e.naturalWidth, nh: e.naturalHeight, fit: getComputedStyle(e).objectFit }; });
   out.lines.forEach(l => { delete l.el; delete l.b; });
