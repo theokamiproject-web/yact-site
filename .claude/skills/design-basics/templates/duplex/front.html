@@ -1,0 +1,86 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><title>おもて</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* おもて。骨格A（写真左＋縦組みキャッチの柱）。別の骨格にするときは references/frames.md を見て .photo .col .catch .tape の位置から決め直す */
+.photo{left:0;top:0;width:143mm;height:120mm;object-fit:cover;display:block}
+.col{left:143mm;top:0;width:73mm;height:120mm;background:var(--navy)}
+.catch{position:absolute;right:12mm;top:16mm;writing-mode:vertical-rl;font-family:Klee;font-weight:600;color:var(--paper);line-height:1}
+.catch p{line-height:1;letter-spacing:.02em}
+.catch p{font-size:14mm}
+.catch .l2{margin-right:4mm;color:var(--or)}
+.catch .l3{margin-right:4mm}
+.tape{left:8mm;top:112mm;height:15mm;padding:0 7mm;background:var(--or);color:var(--navy);font-weight:700;font-size:13pt;letter-spacing:.03em;white-space:nowrap;
+  display:flex;align-items:center;transform:rotate(-1.2deg);transform-origin:left center;box-shadow:0 .6mm 1.4mm rgba(31,29,54,.25);
+  clip-path:polygon(0 4%,1.4% 22%,0 40%,1.2% 60%,0 80%,1.3% 100%,98.6% 97%,100% 78%,98.8% 58%,100% 38%,98.7% 18%,100% 0)}
+.badge{left:11mm;top:11mm;width:42mm;height:42mm;border-radius:50%;background:var(--or);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(-8deg);
+  box-shadow:0 0 0 1.4mm var(--paper),0 1mm 2.4mm 1.4mm rgba(31,29,54,.35)}
+.badge .lab{font-size:15pt;font-weight:700;line-height:1.2}
+.badge .big{font-size:40pt;font-weight:900;line-height:1.05;letter-spacing:.04em}
+.what{left:15mm;top:134.5mm;width:186mm}
+.menu3{left:15mm;top:161.5mm;width:186mm;display:grid;grid-template-columns:repeat(3,1fr);column-gap:6mm}
+.mc{position:relative;background:#fff;padding:4.4mm 2mm 4mm;text-align:center}
+.mc .ic{width:24mm;height:24mm;border-radius:50%;background:var(--or);display:grid;place-items:center;margin:0 auto 2.6mm;position:relative}
+.mc .ic svg{width:17.5mm;height:17.5mm}
+.mc .ic b{position:absolute;left:-1.4mm;top:-.4mm;width:7mm;height:7mm;border-radius:50%;background:var(--navy);color:var(--paper);font-size:11pt;font-weight:900;display:grid;place-items:center}
+.mc h3{font-size:15pt;font-weight:700;line-height:1.3;height:2.6em;display:grid;place-content:center}
+.mc p{font-size:11pt;line-height:1.5;margin-top:1.4mm}
+.note2{left:15mm;top:0;font-size:11pt;line-height:1.6}
+.spec{left:15mm;width:186mm}
+.spec dl{display:grid;grid-template-columns:12mm 40mm 12mm 1fr;column-gap:3mm;row-gap:1.6mm}
+.spec dt{font-weight:700;font-size:11pt;color:var(--paper);background:var(--navy2);border-radius:1.2mm;text-align:center;height:6.2mm;line-height:6.2mm;margin-top:.5mm}
+.spec dd{font-size:11pt;line-height:1.6;white-space:nowrap}
+.spec dd.w{grid-column:2 / 5}
+.lines{text-align:left;white-space:nowrap}
+.band{height:40mm}
+.band .fill{height:26mm}
+.band .inner{position:absolute;left:15mm;right:15mm;bottom:14mm;display:flex;align-items:flex-end;justify-content:space-between}
+.org{font-weight:700;font-size:15pt;letter-spacing:.06em}
+.turn{margin-bottom:1mm;font-size:11pt;font-weight:700;color:var(--or);white-space:nowrap}
+</style></head><body>
+<div class="page" id="front">
+  <!-- 部品：写真。寸法と元データは flyer.json の photos に書く -->
+  <img class="abs photo" src="photo.jpg" alt="">
+  <div class="abs col">
+    <div class="catch"><p class="l1">港のまちに、</p><p class="l2">物語を運び</p><p class="l3">ます。</p></div>
+  </div>
+  <!-- 部品：紙テープの副題 -->
+  <div class="abs tape">市内の保育所・小学校への訪問を受け付けます（令和9年度）</div>
+  <!-- 部品：丸バッジ。文字は円の半径の9割以内に収める -->
+  <div class="abs badge" id="badge"><span class="lab">先着4施設</span><span class="big">無料</span></div>
+
+  <section class="abs what">
+    <h2>どんなことをするの？</h2>
+    <p class="body lines">見本市民劇団の会員が、みなさんの施設にうかがい、お芝居を届けます。<br>年齢やねらいに合わせて、次のメニューから選べます。</p>
+  </section>
+
+  <!-- 部品：同じ大きさの3枚カード -->
+  <section class="abs menu3" id="menu3">
+    <div class="mc" id="m1"><div class="ic"><b>1</b><svg viewBox="0 0 40 40" fill="none" stroke="#1F1D36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="11" r="3.6"/><circle cx="27" cy="11" r="3.6"/><path d="M13 15.6 L13.2 26 M13.1 26 L9.6 34 M13.1 26 L16.4 34 M13 18.4 L5.6 13.6 M13 18.4 L19.6 21.6"/><path d="M27 15.6 L26.8 26 M26.9 26 L23.6 34 M26.9 26 L30.4 34 M27 18.4 L34.4 13.4 M27 18.4 L20.4 21.6"/></svg></div><h3>からだの遊び</h3><p>声と動きをつかった<br>表現の体験</p></div>
+    <div class="mc" id="m2"><div class="ic"><b>2</b><svg viewBox="0 0 40 40" fill="none" stroke="#1F1D36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.6 L35 8.4"/><path d="M6 8.8 C6.4 16 8 22 12.6 26.4 C10.6 20 10.6 14 11.6 8.8"/><path d="M34 8.6 C33.6 16 32 22 27.4 26.4 C29.4 20 29.4 14 28.4 8.8"/><path d="M4.6 31.6 L35.4 31.2"/><circle cx="20" cy="19.6" r="3"/><path d="M20 22.6 L20 28.6 M16.6 25 L23.4 24.6"/></svg></div><h3>小さな上演</h3><p>目の前で演じる<br>15分ほどのお話</p></div>
+    <div class="mc" id="m3"><div class="ic"><b>3</b><svg viewBox="0 0 40 40" fill="none" stroke="#1F1D36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11 C15 8.4 10 8.4 6 9.6 L6.3 31 C10.4 29.8 15.2 30 20 32.4 C24.8 30 29.6 29.8 34 31 L33.8 9.6 C29.6 8.4 25 8.4 20 11 Z"/><path d="M20 11.2 L20 32"/></svg></div><h3>本の読み聞かせ</h3><p>みんなで声を出して<br>楽しみます</p></div>
+  </section>
+  <p class="abs note2" id="note2">（内容はご相談のうえ決めます）</p>
+
+  <!-- 部品：見出しピル付きの一覧 -->
+  <section class="abs spec" id="spec"><dl>
+    <dt>時間</dt><dd><span class="u">30〜45分</span>が目安</dd>
+    <dt>場所</dt><dd>遊戯室・教室・体育館など</dd>
+    <dt>人数</dt><dd class="w">20〜60名が目安（少人数もご相談ください）</dd>
+  </dl></section>
+
+  <!-- 部品：下の帯（稜線と灯り） -->
+  <div class="band"><svg class="ridge" id="ridge"></svg><div class="fill"></div>
+    <div class="inner"><div class="org">見本市民劇団</div><span class="turn">費用・お申し込みはうら面へ →</span></div>
+  </div>
+</div>
+<script src="rough.js"></script>
+<script>
+whenReady(()=>{
+ridge(document.getElementById('ridge'),{h:16,seed:9});
+['m1','m2','m3'].forEach((id,k)=>roughBox(document.getElementById(id),{seed:51+k}));
+const m=document.getElementById('menu3').getBoundingClientRect(),n=document.getElementById('note2');n.style.top=(m.bottom+6)+'px';
+document.getElementById('spec').style.top=(n.getBoundingClientRect().bottom+8)+'px';
+[[20,276],[44,275],[96,279],[105,274],[114,280],[124,276]].forEach(([x,y])=>{const d=document.createElement('i');d.className='light';d.style.left=x+'mm';d.style.top=y+'mm';document.getElementById('front').appendChild(d)});
+});
+</script>
+</body></html>

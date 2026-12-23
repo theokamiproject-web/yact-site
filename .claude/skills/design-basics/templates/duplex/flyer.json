@@ -1,0 +1,40 @@
+{
+ "name": "見本チラシ",
+ "size": [
+  210,
+  297
+ ],
+ "bleed": 3,
+ "safe": 5,
+ "pages": [
+  "front.html",
+  "back.html"
+ ],
+ "fonts": {
+  "ZenMaru500.ttf": "Zen Maru Gothic:500",
+  "ZenMaru700.ttf": "Zen Maru Gothic:700",
+  "ZenMaru900.ttf": "Zen Maru Gothic:900",
+  "KleeOne600.ttf": "Klee One:600"
+ },
+ "photos": [
+  {
+   "out": "photo.jpg",
+   "original": null,
+   "mm": [
+    143,
+    120
+   ],
+   "crop": null
+  }
+ ],
+ "qr": [
+  {
+   "out": "qr_site.svg",
+   "url": "https://example.com/"
+  }
+ ],
+ "mail_dpi": 150,
+ "must": [],
+ "ban": [],
+ "allow": []
+}
