@@ -109,6 +109,13 @@ function measure([W, H, PX]) {
       let e = l.el, up = false; while (e && e !== root && e !== E) { const z = parseInt(getComputedStyle(e).zIndex); if (z > 0 && bgOf(getComputedStyle(e))) up = true; e = e.parentElement; }
       if (!up) add('重なり', 'NG', `枠 ${id(E)} の線が「${l.t.slice(0, 16)}」の上を通る（文字の側に地色と z-index を付ける）`);
     } });
+  // 版面の左右の余白から出た字・小さな図（QRなど）。flyer.json の margin（仕上がり線からのmm）と比べる
+  if (window.__margin != null) {
+    const M = window.__margin + window.__bleed, seenM = new Set();
+    const over = (x0, x1) => Math.max(M - x0, x1 - (W - M));
+    for (const l of out.lines) if (!/margin/.test(l.ok) && over(l.mm[0], l.mm[2]) > 1) add('余白', '注意', `「${l.t.slice(0, 16)}」が左右の余白（${window.__margin}mm）から ${over(l.mm[0], l.mm[2]).toFixed(1)}mm 出る`);
+    for (const o of shapes) if (o.e.tagName === 'IMG' && !/margin/.test((o.e.closest('[data-ok]') || { dataset: { ok: '' } }).dataset.ok)) { const v = over(mm(o.b[0] - R0.left), mm(o.b[2] - R0.left)); if (v > 1) add('余白', '注意', `図形 ${o.e.getAttribute('src') || id(o.e)} が左右の余白（${window.__margin}mm）から ${v.toFixed(1)}mm 出る`); }
+  }
   // 文の途中で切れて、最後の行に6字以下だけ残る
   const by = {}; out.lines.forEach(l => (by[l.blk] = by[l.blk] || []).push(l));
   for (const L of Object.values(by)) for (let i = 1; i < L.length; i++) {
@@ -125,7 +132,7 @@ function measure([W, H, PX]) {
   try {
     const res = await Promise.all(cfg.pages.map(async (pg, k) => {
       const [p, miss, go] = await open(b, pg, 1);
-      if (cmd === 'measure') { await go(); await p.evaluate(([s, bl]) => { window.__safe = s; window.__bleed = bl; }, [B + (cfg.safe ?? 5), B]); const r = await p.evaluate(measure, [PW, PH, PX]); r.page = pg; r.miss = [...new Set(miss)]; if (!(await p.evaluate(() => document.documentElement.dataset.ready === '1' || !document.querySelector('svg.rough')))) r.find.push({ code: '読込', lv: 'NG', msg: '手描きの線を whenReady の外で描いている。書体を読む前に描くと、枠や蛍光ペンがずれる' }); return r; }
+      if (cmd === 'measure') { await go(); await p.evaluate(([s, bl, mg]) => { window.__safe = s; window.__bleed = bl; window.__margin = mg; }, [B + (cfg.safe ?? 5), B, cfg.margin ?? null]); const r = await p.evaluate(measure, [PW, PH, PX]); r.page = pg; r.miss = [...new Set(miss)]; if (!(await p.evaluate(() => document.documentElement.dataset.ready === '1' || !document.querySelector('svg.rough')))) r.find.push({ code: '読込', lv: 'NG', msg: '手描きの線を whenReady の外で描いている。書体を読む前に描くと、枠や蛍光ペンがずれる' }); return r; }
       await go(); // Chromeは紙の寸法を丸めるので、1mm大きく出して flyer.py で正確に切る（縮めない）
       const o = { width: (PW + 1) / 25.4 + 'in', height: (PH + 1) / 25.4 + 'in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 }, pageRanges: '1' };
       const size = { content: `@page{size:${PW + 1}mm ${PH + 1}mm!important;margin:0!important}` };

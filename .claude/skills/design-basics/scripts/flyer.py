@@ -39,13 +39,18 @@ def orig(d, ph):
 def photo(d, cfg, ph):
     from PIL import Image, ImageOps
     if not ph.get('original'): return
-    im = ImageOps.exif_transpose(Image.open(orig(d, ph))).convert('RGB'); c = im.crop(crop_px(im, ph)); w = ph['mm'][0]
+    im = ImageOps.exif_transpose(Image.open(orig(d, ph))).convert('RGB')
+    if ph.get('edited'):  # 色や端を加工した写真を使う（画素の数は、必ず original で数える）
+        e = ImageOps.exif_transpose(Image.open(d / ph['edited'])).convert('RGB')
+        if e.width > im.width * 1.02: print(f'注意: {ph["edited"]} は元データより大きい（拡大されている）')
+        im = e if e.size == im.size else e.resize(im.size, Image.LANCZOS)
+    c = im.crop(crop_px(im, ph)); w = ph['mm'][0]
     def save(dpi, name, q):
         t = round(w / 25.4 * dpi); r = c.resize((t, round(c.height * t / c.width)), Image.LANCZOS) if t < c.width else c  # 小さくするだけ。拡大はしない
         n = Image.new('RGB', r.size); n.paste(r); n.save(d / name, quality=q, subsampling=0)  # 撮影情報（位置情報を含む）は写さない
     save(ph.get('max_dpi', 600), ph['out'], 93); save(cfg.get('mail_dpi', 150), 'web_' + ph['out'], 82)
 def qr(d, q):
-    import segno; segno.make(q['url'], error='m').save(str(d / q['out']), border=2, scale=4, dark='#1F1D36')
+    import segno; segno.make(q['url'], error='m').save(str(d / q['out']), border=q.get('border', 2), scale=4, dark=q.get('dark', '#1F1D36'), light=q.get('light'))
 def prep(d):
     d = Path(d); cfg = load(d); fonts(d, cfg)
     for ph in cfg.get('photos', []): photo(d, cfg, ph)
@@ -87,7 +92,7 @@ def joined(lines, sep=''):
     return [dict(page=v[0]['page'], t=sep.join(x['t'] for x in v), l=v, card=v[0]['card'], cardp=v[0]['cardp']) for v in o.values()]
 def text_checks(docs):
     F = []; add = lambda c, lv, m: F.append(dict(code=c, lv=lv, msg=m)); lines = [l for d in docs for l in d['lines']]; many = len({d['dir'] for d in docs}) > 1
-    where = lambda l: (l['dir'] + '/' if many else '') + l['page'].replace('.html', ''); allow = [a for d in docs for a in d['cfg'].get('allow', [])]; ok = lambda s: any(a in s for a in allow)
+    where = lambda l: (l['dir'] + '/' if many else '') + l['page'].replace('.html', ''); sq = lambda s: re.sub(r'[\s、。・（）()「」:：]', '', s); allow = [sq(a) for d in docs for a in d['cfg'].get('allow', [])]; ok = lambda s: any(a and (a in sq(s) or (len(sq(s)) > 3 and sq(s) in a)) for a in allow)
     allt = '\n'.join(l['t'] for l in lines)
     # 空白の不ぞろい
     sp = collections.defaultdict(list)
@@ -154,7 +159,7 @@ def text_checks(docs):
             for i in range(len(B)):
                 for j in range(i + 1, len(B)):
                     if B[i]['cardp'] is not None and B[i]['cardp'] == B[j]['cardp'] and B[i]['card'] != B[j]['card']: continue  # 並んだカードの同じ項目
-                    a, b = [nz(re.sub(r'\S+@\S+|[\d-]{10,}', '', B[x]['t'])) for x in (i, j)]  # 連絡先は、手順と問い合わせ先の両方にあってよい
+                    a, b = [nz(re.sub(r'\S+@\S+|[\d-]{10,}|開場|開演|\d{1,2}[:：時]\d{0,2}', '', B[x]['t'])) for x in (i, j)]  # 連絡先は手順と問い合わせ先の両方に、同じ開演時刻は日ごとにあってよい
                     if (B[i]['t'], B[j]['t']) in used or min(len(a), len(b)) < 8: continue
                     s = max((a[x:x + 9] for x in range(max(1, len(a) - 8)) if a[x:x + 9] in b), key=len, default='')
                     if len(s) >= 8 and not ok(s) and not re.search('お問い合わせ|劇団|の会', s): add('重複', '注意', f'{where(dict(L[0], page=pg))} 同じ文「{s}…」が2か所')

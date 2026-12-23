@@ -12,7 +12,9 @@ const F = {
   F: { n: '横帯', hero: [[0, 92, 210, 88]], t: [12, 24, 186, 44], s: [12, 74, 186, 10], i: [12, 194, 60, 88], x: [[77, 194, 56, 88], [142, 194, 56, 88]], at: ['中央の帯', '上', '横', '3列', '上'] },
   G: { n: 'コマ', hero: [[0, 0, 105, 76], [105, 76, 105, 76], [0, 152, 105, 76]], dark: [105, 0, 105, 76], t: [111, 12, 94, 40], light: 1, s: [111, 58, 94, 10], i: [6, 86, 92, 56], x: [[112, 160, 92, 60], [12, 238, 186, 46]], at: ['コマに分ける', '上', '横', 'コマの中', 'なし'] },
 };
-const pick = (k >= 0 ? r[k + 1].split(',') : Object.keys(F)); const bad = pick.filter(p => !F[p]); if (bad.length) { console.error('骨格は A〜G: ' + bad); process.exit(1); }
+// 自分の骨格は 内容.json の frames に書く（A〜G と同じ形。例 "frames":{"H":{"n":"楔","hero":[[14,60,80,70]],"t":[70,80,130,200],"s":[..],"i":[..],"x":[[..]],"at":[5項目]}}）
+Object.assign(F, c.frames || {});
+const pick = (k >= 0 ? r[k + 1].split(',') : Object.keys(F)); const bad = pick.filter(p => !F[p]); if (bad.length) { console.error('骨格は A〜G と、内容.json の frames: ' + bad); process.exit(1); }
 const S = 1.9, px = v => (v * S).toFixed(1) + 'px', box = (b, st, h = '') => `<div style="position:absolute;left:${px(b[0])};top:${px(b[1])};width:${px(b[2])};height:${px(b[3])};${st}">${h}</div>`;
 const esc = s => String(s || '').replace(/[&<>]/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[m]));
 const img = c.photo ? 'data:image/' + (/png$/i.test(c.photo) ? 'png' : 'jpeg') + ';base64,' + fs.readFileSync(path.resolve(path.dirname(inp), c.photo)).toString('base64') : null;

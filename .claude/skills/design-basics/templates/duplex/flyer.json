@@ -6,6 +6,7 @@
  ],
  "bleed": 3,
  "safe": 5,
+ "margin": 12,
  "pages": [
   "front.html",
   "back.html"
