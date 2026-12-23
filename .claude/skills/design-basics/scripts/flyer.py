@@ -84,7 +84,7 @@ def joined(lines, sep=''):
     """塊（同じ段落）ごとにつないだ文"""
     o = collections.OrderedDict()
     for l in lines: o.setdefault((l['page'], l['blk']), []).append(l)
-    return [dict(page=v[0]['page'], t=sep.join(x['t'] for x in v), l=v) for v in o.values()]
+    return [dict(page=v[0]['page'], t=sep.join(x['t'] for x in v), l=v, card=v[0]['card'], cardp=v[0]['cardp']) for v in o.values()]
 def text_checks(docs):
     F = []; add = lambda c, lv, m: F.append(dict(code=c, lv=lv, msg=m)); lines = [l for d in docs for l in d['lines']]; many = len({d['dir'] for d in docs}) > 1
     where = lambda l: (l['dir'] + '/' if many else '') + l['page'].replace('.html', ''); allow = [a for d in docs for a in d['cfg'].get('allow', [])]; ok = lambda s: any(a in s for a in allow)
@@ -148,11 +148,13 @@ def text_checks(docs):
             for i, b in enumerate(B):
                 for m in re.finditer(rf'{NUM}(?:[〜～~ー-]{NUM})?(?:分|円|名|人|施設|団体|歳)', b['t']): q[m.group(0)].append(i)
             for v, ix in q.items():
-                if len(set(ix)) > 1 and not ok(v): a, b = [B[i]['t'] for i in sorted(set(ix))[:2]]; used.add((a, b)); add('重複', '注意', f'{where(dict(L[0], page=pg))}「{v}」が2か所：「{a[:18]}」と「{b[:18]}」。片方で足りないか')
+                ix = sorted(set(ix)); par = len({B[i]['card'] for i in ix}) == len(ix) and len({B[i]['cardp'] for i in ix}) == 1 and B[ix[0]]['cardp'] is not None
+                if len(ix) > 1 and not par and not ok(v): a, b = [B[i]['t'] for i in sorted(set(ix))[:2]]; used.add((a, b)); add('重複', '注意', f'{where(dict(L[0], page=pg))}「{v}」が2か所：「{a[:18]}」と「{b[:18]}」。片方で足りないか')
             nz = lambda s: re.sub(r'[\s、。・（）()「」]', '', s)
             for i in range(len(B)):
                 for j in range(i + 1, len(B)):
-                    a, b = nz(B[i]['t']), nz(B[j]['t'])
+                    if B[i]['cardp'] is not None and B[i]['cardp'] == B[j]['cardp'] and B[i]['card'] != B[j]['card']: continue  # 並んだカードの同じ項目
+                    a, b = [nz(re.sub(r'\S+@\S+|[\d-]{10,}', '', B[x]['t'])) for x in (i, j)]  # 連絡先は、手順と問い合わせ先の両方にあってよい
                     if (B[i]['t'], B[j]['t']) in used or min(len(a), len(b)) < 8: continue
                     s = max((a[x:x + 9] for x in range(max(1, len(a) - 8)) if a[x:x + 9] in b), key=len, default='')
                     if len(s) >= 8 and not ok(s) and not re.search('お問い合わせ|劇団|の会', s): add('重複', '注意', f'{where(dict(L[0], page=pg))} 同じ文「{s}…」が2か所')
@@ -204,13 +206,14 @@ def render(d, cfg, tmp):
     r = subprocess.run(['node', str(HERE / 'preflight.cjs'), 'render', str(d), str(tmp)], capture_output=True, text=True)
     if r.returncode: die('PDFにできない: ' + r.stderr[-400:])
 def build(d, cfg, tmp, kind, out):
-    from pypdf import PdfReader, PdfWriter
+    from pypdf import PdfReader, PdfWriter, Transformation
     from pypdf.generic import RectangleObject
     B = cfg['bleed']; k = 72 / 25.4; w, h = [(s + 2 * B) * k for s in cfg['size']]; wr = PdfWriter()
     for i in range(len(cfg['pages'])):
         r = PdfReader(tmp / f'{kind}_{i}.pdf')
         if len(r.pages) != 1: die(f'{cfg["pages"][i]} が{len(r.pages)}ページになる')
-        p = r.pages[0]; p.scale_to(w, h); full = RectangleObject([0, 0, w, h]); trim = RectangleObject([B * k, B * k, w - B * k, h - B * k])
+        # 画面の1px未満が切り捨てられて端に0.1mmのすき間ができるので、左上を基準に0.06%だけ広げる
+        p = r.pages[0]; p.add_transformation(Transformation().translate(0, -float(p.mediabox.height)).scale(1.0006).translate(0, h)); full = RectangleObject([0, 0, w, h]); trim = RectangleObject([B * k, B * k, w - B * k, h - B * k])
         p.mediabox = p.cropbox = p.bleedbox = full if kind == 'print' else trim; p.trimbox = trim; p.artbox = trim; wr.add_page(p)
     wr.add_metadata({'/Title': cfg['name'], '/Producer': 'flyer.py'}); wr.compress_identical_objects(); wr.write(str(out))
 def pdf_checks(cfg, f, kind):
@@ -235,6 +238,11 @@ def pdf_checks(cfg, f, kind):
     for s in cfg.get('ban', []):
         if nz(s) in txt: add('文言', 'NG', f'消したはずの「{s}」が残る')
     doc = pypdfium2.PdfDocument(str(f)); got = set(); det = cv2.QRCodeDetector()
+    if kind == 'print':  # 塗り足しの端に、色の届かない細いすき間がないか
+        for i, pg in enumerate(doc):
+            a = np.array(pg.render(scale=600 / 72).to_pil().convert('RGB')).astype(int); m = round(1 / 25.4 * 600)
+            for n, e, q in (('左', a[:, 1], a[:, m]), ('右', a[:, -2], a[:, -m]), ('上', a[1], a[m]), ('下', a[-2], a[-m])):
+                if (np.abs(e - q).max(1) > 25).mean() > .5: add('PDF', 'NG', f'{i + 1}ページ {n}の端に、色の届かないすき間がある')
     if cfg.get('qr'):
         need = {q['url'] for q in cfg['qr']}
         def scan(im):
@@ -249,14 +257,14 @@ def pdf_checks(cfg, f, kind):
         for q in cfg['qr']: add('QR', 'OK' if q['url'] in got else 'NG', f'{q["out"]} → ' + (q['url'] if q['url'] in got else '読み取れない、または行き先が違う' + (f'（読めたもの {"、".join(sorted(got))}）' if got else '')))
     return F
 LOOK = ['写っている人・子どもの顔の了解', '写真の中の他人の作品（絵本・ポスター・キャラクター）', '無料や申込の条件（数・回数・交通費・期間）が一通りに読めるか', '電話・メール・日付・金額を、元の資料と1字ずつ照合', '言い回しの違う重複（点検は同じ数字・同じ文だけ見つける）']
-def check(dirs, tmp=None, quiet=False):
+def check(dirs, tmp=None, quiet=False, pdf=True, color=True):
     dirs = [Path(d) for d in dirs]; cfgs = [load(d) for d in dirs]; own = tmp is None; tmp = tmp or Path(tempfile.mkdtemp()); F = []
     with ThreadPoolExecutor(6) as ex:
-        ms = [ex.submit(measure, d, c) for d, c in zip(dirs, cfgs)]; co = [ex.submit(contrast, d, c) for d, c in zip(dirs, cfgs)]
+        ms = [ex.submit(measure, d, c) for d, c in zip(dirs, cfgs)]; co = [ex.submit(contrast if color else lambda *_: [], d, c) for d, c in zip(dirs, cfgs)]
         def pdfs(i):
             t = tmp / str(i); t.mkdir(exist_ok=True); render(dirs[i], cfgs[i], t); o = t / '入稿用.pdf'; m = t / 'メール用.pdf'; build(dirs[i], cfgs[i], t, 'print', o); build(dirs[i], cfgs[i], t, 'mail', m)
             return pdf_checks(cfgs[i], o, 'print') + pdf_checks(cfgs[i], m, 'mail')
-        ps = [ex.submit(pdfs, i) for i in range(len(dirs))]; docs = [m.result() for m in ms]
+        ps = [ex.submit(pdfs if pdf else lambda _: [], i) for i in range(len(dirs))]; docs = [m.result() for m in ms]
         for i, (D, c) in enumerate(zip(docs, cfgs)):
             tag = f'[{dirs[i].resolve().name}] ' if len(dirs) > 1 else ''; G = []
             for x in D: G += [dict(f, msg=x['page'].replace('.html', '') + ' ' + f['msg']) for f in x['find']] + [dict(code='読込', lv='NG', msg=f'{x["page"]} が読めないもの: {m}') for m in x['miss']]

@@ -13,7 +13,7 @@ async function open(b, page, scale = 1) {
     await p.goto('file://' + encodeURI(path.resolve(dir, page)));
     await p.evaluate(() => document.fonts.ready);
     // whenReady を使う原稿は描き終わりの印を待つ。使わない原稿は少し待つ
-    if (await p.evaluate(() => typeof whenReady === 'function')) await p.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 15000 });
+    if (await p.evaluate(() => typeof whenReady === 'function')) await p.waitForFunction(() => document.documentElement.dataset.ready === '1', null, { timeout: 6000 }).catch(() => {});
     else await p.waitForTimeout(500);
   }];
 }
@@ -97,7 +97,7 @@ function measure([W, H, PX]) {
     if (/overlap/.test(l.ok)) continue; const y = (l.b[1] + l.b[3]) / 2;
     for (const f of [.15, .5, .85]) {
       const x = l.b[0] + (l.b[2] - l.b[0]) * f, top = document.elementsFromPoint(x, l.vert ? l.b[1] + (l.b[3] - l.b[1]) * f : y); let hit = null;
-      for (const e of top) { if (e === l.el || l.el.contains(e) || e.contains(l.el)) break; const s = getComputedStyle(e); if (!e.closest('svg') && (bgOf(s) || e.tagName === 'IMG')) { hit = e; break; } }
+      for (const e of top) { if (e === l.el || l.el.contains(e) || e.contains(l.el)) break; const s = getComputedStyle(e); if (e.closest('svg') ? s.fill !== 'none' && e.tagName !== 'svg' : (bgOf(s) || e.tagName === 'IMG')) { hit = e; break; } }
       if (hit) { add('隠れ', 'NG', `「${l.t.slice(0, 16)}」が ${id(hit)} の下に隠れる`); break; }
     }
   }
@@ -113,7 +113,7 @@ function measure([W, H, PX]) {
   const by = {}; out.lines.forEach(l => (by[l.blk] = by[l.blk] || []).push(l));
   for (const L of Object.values(by)) for (let i = 1; i < L.length; i++) {
     const a = L[i - 1].t.replace(/\s/g, ''), b = L[i].t.replace(/\s/g, ''); if (L[i].vert || /line/.test(L[i].ok)) continue;
-    if (b.length <= 6 && a.length >= b.length * 2 && !/[。！？!?」』）)、・]$/.test(a) && !/^[（(「]/.test(b)) add('短い行', 'NG', `「…${a.slice(-8)}／${b}」 ${b.length}字だけの行。切れ目を前にずらす`);
+    if (b.length <= 6 && a.length >= Math.max(10, b.length * 2) && !/[。！？!?」』）)、・]$/.test(a) && !/^[（(「]/.test(b)) add('短い行', 'NG', `「…${a.slice(-8)}／${b}」 ${b.length}字だけの行。切れ目を前にずらす`);
   }
   // 写真の置かれた大きさ
   out.imgs = [...root.querySelectorAll('img')].map(e => { const q = e.getBoundingClientRect(); return { src: e.getAttribute('src'), w: mm(q.width), h: mm(q.height), nw: e.naturalWidth, nh: e.naturalHeight, fit: getComputedStyle(e).objectFit }; });
@@ -125,12 +125,14 @@ function measure([W, H, PX]) {
   try {
     const res = await Promise.all(cfg.pages.map(async (pg, k) => {
       const [p, miss, go] = await open(b, pg, 1);
-      if (cmd === 'measure') { await go(); await p.evaluate(([s, bl]) => { window.__safe = s; window.__bleed = bl; }, [B + (cfg.safe ?? 5), B]); const r = await p.evaluate(measure, [PW, PH, PX]); r.page = pg; r.miss = [...new Set(miss)]; return r; }
-      await go(); const o = { width: PW / 25.4 + 'in', height: PH / 25.4 + 'in', printBackground: true, margin: { top: 0, right: 0, bottom: 0, left: 0 }, pageRanges: '1' };
-      await p.pdf({ ...o, path: path.join(out, `print_${k}.pdf`) });
+      if (cmd === 'measure') { await go(); await p.evaluate(([s, bl]) => { window.__safe = s; window.__bleed = bl; }, [B + (cfg.safe ?? 5), B]); const r = await p.evaluate(measure, [PW, PH, PX]); r.page = pg; r.miss = [...new Set(miss)]; if (!(await p.evaluate(() => document.documentElement.dataset.ready === '1' || !document.querySelector('svg.rough')))) r.find.push({ code: '読込', lv: 'NG', msg: '手描きの線を whenReady の外で描いている。書体を読む前に描くと、枠や蛍光ペンがずれる' }); return r; }
+      await go(); // Chromeは紙の寸法を丸めるので、1mm大きく出して flyer.py で正確に切る（縮めない）
+      const o = { width: (PW + 1) / 25.4 + 'in', height: (PH + 1) / 25.4 + 'in', printBackground: true, preferCSSPageSize: true, margin: { top: 0, right: 0, bottom: 0, left: 0 }, pageRanges: '1' };
+      const size = { content: `@page{size:${PW + 1}mm ${PH + 1}mm!important;margin:0!important}` };
+      await p.addStyleTag(size); await p.pdf({ ...o, path: path.join(out, `print_${k}.pdf`) });
       const [m, , go2] = await open(b, pg, 1); // メール用：写真だけ低解像度版（web_名前）に置き換える
       for (const ph of cfg.photos || []) { const f = path.resolve(dir, 'web_' + ph.out); if (fs.existsSync(f)) await m.route('**/' + encodeURI(ph.out), r => r.fulfill({ path: f })); }
-      await go2(); await m.pdf({ ...o, path: path.join(out, `mail_${k}.pdf`) });
+      await go2(); await m.addStyleTag(size); await m.pdf({ ...o, path: path.join(out, `mail_${k}.pdf`) });
       const [s, , go3] = await open(b, pg, 2); await go3(); const q = B * PX; await s.screenshot({ path: path.join(out, `page_${k}.png`), clip: { x: q, y: q, width: cfg.size[0] * PX, height: cfg.size[1] * PX } });
     }));
     if (cmd === 'measure') console.log(JSON.stringify(res));
