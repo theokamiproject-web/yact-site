@@ -16,6 +16,7 @@ description: 演劇・文化事業の公演特設LP（スマホ中心の静的HT
    - 進め方はR0〜R4（`brief-hearing.md` §3）。R1は骨格の違う3案のラフ（文字主役／絵主役／情報主役）、1画面目だけ。
    - 修正指示は「事実」と「好み」に仕分ける（§4）。好みの指摘はすぐ作らず、早見表で2〜3通りにして見せる。
 1. **案を作る前に**：`references/lp-survey.md`（10サイトの分析と持ち帰り5点）と `references/play-principles.md`（遊び10手）を読み、遊びを**1つの考え**で選ぶ（例：「声」＝差し色・間・時間差）。部品の足し算はしない。
+   - 流行・1画面目の速さ・借りられる手法は `references/web-2026.md`（2026年の年間ベストと25サイトの実測）。**題名は1秒で出す／仕掛けは1つ、作品名を入れ替えたら成り立たないもの**
 2. **規律を先に決める**：色（地2色＋差し色0〜1）、書体（本文明朝・情報ゴシック等）、グリッド、例外1か所。
 3. **動く図形**は `references/motion-silhouette.md` に沿って作る。時刻を受け取って描く関数（例 `window.__draw(t)`）と、自動の動きを止めるフラグを必ず用意する。
 4. **提出前チェック**（下）を全部通す。NGがあれば直してから出す。
@@ -33,6 +34,8 @@ node scripts/lp_check.cjs page.html --first "#choose .btns" --body ".story p,.da
 - title・meta description／OGP（og:title・og:image・og:description、twitter:card）／構造化データ（TheaterEvent）
 - ピンチ拡大を禁止していない／予約ボタンの高さ44px以上
 - 動きを減らす設定で動き続ける要素がない
+
+- 背景や絵がスクロールで動くページは、続けて `node scripts/scroll_contrast.cjs page.html`（`--w 1280 --h 800`、`--w 320 --h 568` も）。文字の後ろに動く物が来たときの差を測る。lp_check では見つからない
 
 ### B. 目で見る（画像を開いて必ず見る）
 ```
@@ -63,3 +66,4 @@ node scripts/motion_frames.cjs page.html --sel ".mermaid" --seek "__mermaidDraw"
 
 - 依頼の言葉を自分の解釈で作り、何度も作り直し（海の婦人で14往復）→ 目的と参考を確かめずに見た目から始めた → 手順0、practice-briefs.md
 - 両端揃えの本文に文節改行（auto-phrase）を当て、字間が不揃いに伸びた（ノアLPのあらすじ）→ 文節改行は見出し・短文だけ。本文の数値は design-basics で測る
+- 白い文字に動く太陽が重なって読めない（練習『走れメロス』。自動点検は全部OKだった）→ 途中の状態を測っていなかった → scroll_contrast.cjs
