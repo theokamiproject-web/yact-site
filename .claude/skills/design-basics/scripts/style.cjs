@@ -25,7 +25,7 @@ function palette(d) {
 const VAR = { 地: 'ground', 墨: 'ink', 主: 'main', 副: 'sub', 主字: 'main-text', 副字: 'sub-text', 主の上の字: 'on-main', 副の上の字: 'on-sub' };
 const pairs = p => [['墨', '地', 7], ['主字', '地', 4.5], ['副字', '地', 4.5], ['主の上の字', '主', 4.5], ['副の上の字', '副', 4.5]].map(([a, b, min]) => ({ a, b, min, r: C.ratio(C.hex2rgb(p[a]), C.hex2rgb(p[b])) }));
 const link = ds => 'https://fonts.googleapis.com/css2?' + [...new Set(ds.flatMap(d => [d.fe, d.fj]))].map(f => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=swap';
-const SRC = { 原: '記事の本文を読んで要約', 途: '記事の本文（途中まで）。色と書体は自分で決めた', K: 'Kittlの一覧から。色と書体は自分で決めた' };
+const SRC = { 原: '記事の本文を読んで要約', 途: '記事の本文（途中まで）。色と書体は自分で決めた', 目: '記事の一行説明とKittlの一覧から。色と書体は自分で決めた', K: 'Kittlの一覧から。色と書体は自分で決めた' };
 
 // 点数：印象の言葉は styles.json で前にあるほど強い（3・2・1.5…）。言葉そのものが「向く」「見分ける」にあれば+3、「向かない」にあれば−4
 function find(words, no, top) {
