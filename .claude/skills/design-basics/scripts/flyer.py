@@ -283,7 +283,9 @@ def pdf_checks(cfg, f, kind):
     if cfg.get('qr'):
         need = {q['url'] for q in cfg['qr']}
         def scan(im):
-            okk, t, _, _ = det.detectAndDecodeMulti(im); return {x for x in (t if okk else []) if x}
+            try: okk, t, _, _ = det.detectAndDecodeMulti(im)
+            except cv2.error: okk, t = False, []  # 水玉などを目印と取り違えると OpenCV が落ちる。分けた画像で読み直す
+            return {x for x in (t if okk else []) if x}
         for z in (300, 200):  # 紙面全体で読めないときは、70mm角に区切って読む（紙面が広いと読み取り器がQRを見落とす）
             for pg in doc:
                 if need <= got: break
