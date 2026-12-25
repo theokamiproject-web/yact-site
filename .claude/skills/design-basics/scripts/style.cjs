@@ -9,7 +9,7 @@
 'use strict';
 const path = require('path'), C = require('./color.cjs');
 const D = require('./styles.json'), by = n => D.find(d => d.n === +n || d.name === n);
-const SAME = { 怖い: '暗い', 恐怖: '暗い', 悲劇: '暗い', 夜: '暗い', 不条理: '幻想', 夢: '幻想', 不思議: '幻想', 笑える: '滑稽', 喜劇: '滑稽', 笑い: '滑稽', 昔: '懐かしい', 昭和: '懐かしい', レトロ: '懐かしい', 子ども: '楽しい', にぎやか: '楽しい', ポップ: '楽しい', 祭り: '華やか', 派手: '華やか', 豪華: '華やか', 上品: '格調', 高級: '格調', 古典: '格調', 温かい: 'やさしい', やわらかい: 'やさしい', 手づくり: '素朴', 地域: '素朴', 市民: '素朴', 反骨: '強い', 激しい: '強い', かっこいい: '強い', 実験: '強い', 機械: '未来', SF: '未来', 恋愛: '恋', 甘い: '恋', 冒険: '旅', 列車: '旅', 余白: '静か', 静謐: '静か', 整理: '知的', 社会: '冷たい', 無機質: '冷たい', 春: 'やさしい', 冬: '静か', 絵本: 'かわいい' };
+const SAME = { 怖い: '暗い', 恐怖: '暗い', 悲劇: '暗い', 夜: '暗い', 不条理: '幻想', 夢: '幻想', 不思議: '幻想', 笑える: '滑稽', 喜劇: '滑稽', 笑い: '滑稽', 昔: '懐かしい', 昭和: '懐かしい', レトロ: '懐かしい', 子ども: '楽しい', にぎやか: '楽しい', ポップ: '楽しい', 祭り: '華やか', 派手: '華やか', 豪華: '華やか', 上品: '格調', 高級: '格調', 古典: '格調', 温かい: 'やさしい', やわらかい: 'やさしい', 手づくり: '素朴', 地域: '素朴', 市民: '素朴', 反骨: '強い', 激しい: '強い', かっこいい: '強い', 実験: '強い', 機械: '未来', SF: '未来', 恋愛: '恋', 甘い: '恋', 冒険: '旅', 列車: '旅', 余白: '静か', 静謐: '静か', 整理: '知的', 社会: '冷たい', 無機質: '冷たい', 春: 'やさしい', 冬: '静か', 絵本: 'かわいい', 上質: '格調', 親しみ: 'やさしい', かわいさ: 'かわいい', 懐かしさ: '懐かしい', 手作り感: '素朴', 手作り: '素朴', 目立つ: '強い', 物語: '幻想', 幻想的: '幻想', 先進的: '未来', デジタル: '未来' };
 const WORDS = [...new Set(D.flatMap(d => d.w))], norm = w => WORDS.includes(w) ? w : SAME[w];
 const lch = a => C.fromLch(...a);
 
@@ -25,14 +25,16 @@ function palette(d) {
 const VAR = { 地: 'ground', 墨: 'ink', 主: 'main', 副: 'sub', 主字: 'main-text', 副字: 'sub-text', 主の上の字: 'on-main', 副の上の字: 'on-sub' };
 const pairs = p => [['墨', '地', 7], ['主字', '地', 4.5], ['副字', '地', 4.5], ['主の上の字', '主', 4.5], ['副の上の字', '副', 4.5]].map(([a, b, min]) => ({ a, b, min, r: C.ratio(C.hex2rgb(p[a]), C.hex2rgb(p[b])) }));
 const link = ds => 'https://fonts.googleapis.com/css2?' + [...new Set(ds.flatMap(d => [d.fe, d.fj]))].map(f => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=swap';
-const SRC = { 原: '記事の本文を読んで要約', 途: '記事の本文（途中まで）。色と書体は自分で決めた', 目: '記事の一行説明とKittlの一覧から。色と書体は自分で決めた', 旧: '記事の旧版（2025年、40種）の短い説明とKittlの一覧から。色と書体は自分で決めた' };
+const SRC = { 原: '記事の本文を読んで要約（向き不向き・作り方・色は自前）' };
 
+// 言葉ごとの代表3つ（同点のとき番号順にしないため）。幻想は記事の「印象から選ぶ」の答え、ほかは演劇向けに自前で決めた
+const BEST = { 静か: [1, 27, 52], 自然: [33, 31, 6], 知的: [3, 5, 47], 強い: [43, 53, 47], 冷たい: [43, 38, 3], 楽しい: [8, 49, 50], やさしい: [49, 33, 10], 幻想: [30, 24, 26], 懐かしい: [10, 15, 51], 未来: [38, 23, 12], 華やか: [18, 16, 8], 滑稽: [44, 13, 45], 旅: [18, 25, 12], 格調: [17, 14, 18], 暗い: [27, 28, 53], 恋: [35, 30, 20], 素朴: [49, 48, 42], かわいい: [34, 45, 35] };
 // 点数：印象の言葉は styles.json で前にあるほど強い（3・2・1.5…）。言葉そのものが「向く」「見分ける」にあれば+3、「向かない」にあれば−4
 function find(words, no, top) {
   const n = no.map(x => norm(x) || x), text = d => d.name + d.see + d.play;
   const s = D.filter(d => !n.some(y => d.w.includes(y) || text(d).includes(y))).map(d => {
     const hit = [], add = (w, v) => { hit.push(w); x.v += v; }, x = { d, hit, v: 0 };
-    for (const w of new Set(words)) { const i = d.w.indexOf(norm(w)); if (i >= 0) add(w, [3, 2, 1.5, 1][i] || 1); if (text(d).includes(w)) i >= 0 ? (x.v += 3) : add(w, 3); if (d.no.includes(w)) x.v -= 4; }
+    for (const w of new Set(words)) { const i = d.w.indexOf(norm(w)); if (i >= 0) add(w, ([3, 2, 1.5, 1][i] || 1) + (BEST[norm(w)].includes(d.n) ? 3 : 0)); if (text(d).includes(w)) i >= 0 ? (x.v += 3) : add(w, 3); if (d.no.includes(w)) x.v -= 4; }
     return x; }).filter(x => x.hit.length && x.v > 0);
   const bad = [...words, ...no].filter(w => !norm(w) && !D.some(d => (text(d) + d.no).includes(w)));
   if (bad.length) console.log(`当たる様式がない言葉: ${bad.join('・')}（使える言葉: ${WORDS.join('・')}）`);
@@ -58,7 +60,7 @@ async function tile(ds, out, title) {
   await pg.setContent(`<meta charset=utf-8><link rel=stylesheet href="${link(ds)}"><style>*{margin:0;box-sizing:border-box}body{background:#d9d9d9;padding:24px;display:flex;gap:24px;font:14px/1.7 'Noto Sans CJK JP',sans-serif;align-items:stretch}
   .c{width:${W}px;display:flex;flex-direction:column;background:#fff}.v{height:430px;padding:32px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}.t{font-size:${fs}px;line-height:1.2;white-space:nowrap}.e{font-size:30px;line-height:1.2}.p{display:flex;height:64px}.p i{flex:1;font-style:normal;font-size:11px;padding:6px 8px;line-height:1.4}.x{padding:16px 20px 20px;flex:1}.x b{font-size:17px}</style>
   ${ds.map(d => { const p = palette(d), on = c => C.ratio(C.hex2rgb('#111111'), C.hex2rgb(c)) > 4.6 ? '#111' : '#fff';
-    return `<div class=c><div class=v style="background:${p.地};color:${p.墨}"><div class=e lang=en style="font-family:'${d.fe}';color:${p.主字}">${esc(d.en.split(' / ')[0])}</div><div class=t style="font-family:'${d.fj}','Noto Serif CJK JP'">${rows.map(esc).join('<br>')}</div><div style="font-family:'${d.fj}';font-size:16px"><span style="background:${p.主};color:${p['主の上の字']};padding:4px 12px;margin-right:12px">前売</span><span style="color:${p.副字}">10月3日　19時開演</span></div></div>
+    return `<div class=c><div class=v style="background:${p.地};color:${p.墨}"><div class=e lang=en style="font-family:'${d.fe}';color:${p.主字}">${esc(d.en.split(' / ')[0])}</div><div class=t style="font-family:'${d.fj}','Noto Serif CJK JP'">${rows.map(esc).join('<br>')}</div><div style="font-size:16px"><span style="background:${p.主};color:${p['主の上の字']};padding:4px 12px;margin-right:12px">前売</span><span style="color:${p.副字}">10月3日　19時開演</span></div></div>
     <div class=p>${['地', '墨', '主', '副'].map(k => `<i style="background:${p[k]};color:${on(p[k])}">${k}<br>${p[k]}</i>`).join('')}</div><div class=x><b>${d.n}　${d.name}</b>　${d.era}<br>${d.see.split('／').map(s => '・' + esc(s)).join('<br>')}<br><b style="font-size:14px">向く</b>　${esc(d.play)}<br><b style="font-size:14px">向かない</b>　${esc(d.no)}</div></div>`; }).join('')}`);
   await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(400);
   await pg.screenshot({ path: out, fullPage: true }); await b.close(); console.log('→', out);
