@@ -1,0 +1,18 @@
+/* 版面表（A4縦・両面）『ひとつ足りない』架空公演
+   判型：A4 210×297mm＋塗り足し3mm＝216×303mm。座標は塗り足し込み。左右の余白12mm
+   おもて：題名は4列×2段（1マス46.5mm）、品物は6列×5段（1マス31×29mm）。うら：傘の列＋文章の列123mm
+   本文 Zen Kaku Gothic New 500 10pt・行送り1.8。段階 9／10／13／22／34pt。題名の字は46mm */
+@font-face{font-family:Dela;src:url(fonts/Dela400.ttf)}
+@font-face{font-family:Zen;src:url(fonts/Zen500.ttf);font-weight:500}
+@font-face{font-family:Zen;src:url(fonts/Zen700.ttf);font-weight:700}
+@page{size:216mm 303mm;margin:0}
+:root{--ink:#00281C;--g:#00685C;--p:#FF624E;--paper:#EEF1EB}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#888}
+body{font-family:Zen,sans-serif;font-weight:500;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:216mm;height:303mm;overflow:hidden;background:var(--paper);break-after:page}
+.page:last-child{break-after:auto}
+.art{position:absolute;left:0;top:0;width:216mm;height:303mm;display:block}
+.abs{position:absolute}
+.dela{font-family:Dela;line-height:1.15}
+b{font-weight:700}
