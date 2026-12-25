@@ -15,7 +15,26 @@
 | MonteCarlo | 細い飾りの筆記体 | 招待状、翻訳劇の題の添え | Shippori Mincho |
 | Praise | 太い筆の筆記体 | 祝祭、レビュー、懐かしい喜劇 | Potta One |
 
-（向き・和文との組は自前の判断。残り137書体は使用条件を確かめていない。Aspekta は記事に「オープンソース」とあるが、原文を確認できなかった）
+（向き・和文との組は自前の判断）
+
+## 147書体すべての使用条件（2026-12-25に確認。一覧は `latin-fonts-147.csv`）
+**記事の題名は「商用可」だが、無料のままで商用に使えると読めたのは65書体（44%）。69書体は個人利用のみ**（入場料を取る公演のチラシには使わない）。
+- 商用可・原文か作者の記載を確認（26。上の10書体を含む）
+  - サンセリフ：Rubik、Formera、Rinter、Stilu、Montserrat、Familjen Grotesk、Kumbh Sans、Folies Bergere font、Aspekta Sans Serif、Recursive Sans & Mono
+  - セリフ：Helgoland、Cenotaph Titling、Rosemartin、NYGHT SERIF v0.5、Nixie One Typewriter、Ade Display
+  - 筆記体：Mistral SingleLine Script、Montecarlo、Praise、Devina Garden
+  - 手描き・ブラシ：Gothic 129、Midfriend、Road Rage
+  - ディスプレイ：Stanley、Vaderlands、Limelight
+- 商用可・配布サイトの表示まで（39。同梱の条件文を読んでから使う）
+  - サンセリフ：Bounded、St. Martin、Karst、WT Karsa Mono、Murs Gothic、Peghas、Hamburg Hand Display、Current Free、Aqum、Orbital、Onder、Galgo Condensed、Memoir
+  - セリフ：Montreau Serif、Prida65、ZT Otez Serif、FT Milky、Recia、Rondal Serif Free、Cotta、Serreria Sobria
+  - 筆記体：Siderland、Luxurious Calligraphy、MILLES、Eisley Claise Handwriting
+  - 手描き・ブラシ：Fun Display、Emmeline、Wintersoul、Abuget Brush、Arkipelago
+  - ディスプレイ：Feronia、Pixelcastle、Lavoir、Neuropol Y2K、Kudri Weird Headline、Empire、SG Summer、Soffiti、Titoli Di Testa
+- Adobe Fonts の契約があれば可（3）：The Youngest、Above The Beyond、Parlare
+- 記載が食い違うので使わない（5）：Farabee、Dx Lactos、OldNewspaper、Aventine、One Day
+- 有料（4）：Zizo、Rissa、Psygen、Buffet Script（記事のリンク先は作者のページではない）／確認できず（1）：De Breeds
+- サイトごとの癖：Pixelbuddha は「Personal license」だと依頼仕事も不可、商用版も印刷5,000部まで。Pixel Surplus の無料商用は25,000部未満、動画は別料金。Free Design Resources は16書体中14が体験版
 
 ## 決まり
 - 筆記体は大文字だけで組まない（MonteCarlo・Praise の「HOME」は飾りがぶつかって読みにくかった）。先頭だけ大文字

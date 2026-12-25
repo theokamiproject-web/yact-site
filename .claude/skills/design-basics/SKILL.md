@@ -55,7 +55,7 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 - `references/margin-grid.md` … 版面・余白・グリッド（JLReq、8の倍数）／`type-setting.md` … 本文の文字組み（和文と欧文の違い、ウェブの落とし穴）／`hierarchy-spacing.md` … ジャンプ率・余白の近接と、依頼者の過去の指摘との対応
 - `references/lettering-logo.md` … 題字とロゴの造形（光学補正、改変手法、縮小・反転検証）／`logo-making.md` … ロゴを一から作る工程（連想20語→ラフ30→3→清書→検証）、捨てる基準
 - `references/color.md` … 配色（WCAG、色覚の多様性と模擬、OKLCH、5色の役割と面積、印刷の総インキ量）
-- `references/latin-fonts.md` … 欧文書体（使用条件を確かめた10書体、合わせる和文、決まり）／`references/three-d.md` … Blender で舞台セット・立体文字を作る（用意、時間、手順、つまずき。道具箱は `scripts/lib3d.py`）
+- `references/latin-fonts.md` … 欧文書体（使用条件を確かめた147書体、うち10書体は合わせる和文つき、決まり）／`references/three-d.md` … Blender で舞台セット・立体文字を作る（用意、時間、手順、つまずき。道具箱は `scripts/lib3d.py`）
 - `references/photo.md` … 写真（解像度、三分割と視線の空き、文字の重ねとスクリム、2色化）
 - `references/sns.md` … SNS画像（Instagram・X・ストーリーズ・リールのサイズ、隠れる範囲、文字の大きさの逆算）
 - `references/collage.md` … 切片コラージュ（参考チラシの分解数値、素材の条件、collage.py・scratch_title.py の工程、練習の失敗）
