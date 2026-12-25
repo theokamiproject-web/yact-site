@@ -219,7 +219,7 @@ def photo_checks(d, cfg, docs):
         src, now = real(x1 - x0, y1 - y0), real(*out.size)
         if out.width > (x1 - x0) * 1.02: add('写真', 'NG', f'{f} は {out.width}px だが、元の画素は {x1 - x0}px。拡大した画像（見かけ {now:.0f}dpi、実質 {src:.0f}dpi）')
         dpi = min(src, now)
-        if dpi < 300: add('写真', 'NG' if dpi < 200 else '注意', f'{f} の実質 {dpi:.0f}dpi（元 {x1 - x0}px ÷ 幅{size[0]:.0f}mm）。300未満。300にするには横 {round(size[0] / 25.4 * 300)}px の元データ')
+        if dpi < 299.5: add('写真', 'NG' if dpi < 200 else '注意', f'{f} の実質 {dpi:.0f}dpi（元 {x1 - x0}px ÷ 幅{size[0]:.0f}mm）。300未満。300にするには横 {round(size[0] / 25.4 * 300)}px の元データ')
         else: add('写真', 'OK', f'{f} 実質 {dpi:.0f}dpi')
     for im in {i['src'] for doc in docs for i in doc['imgs']}:
         if im and im.endswith('.svg') and im.startswith('qr') and im not in {q['out'] for q in cfg.get('qr', [])}: add('QR', '注意', f'{im} の行き先が flyer.json の qr にない')
@@ -253,6 +253,7 @@ def build(d, cfg, tmp, kind, out):
         p = r.pages[0]; p.add_transformation(Transformation().translate(0, -float(p.mediabox.height)).scale(1.0006).translate(0, h)); full = RectangleObject([0, 0, w, h]); trim = RectangleObject([B * k, B * k, w - B * k, h - B * k])
         p.mediabox = p.cropbox = p.bleedbox = full if kind == 'print' else trim; p.trimbox = trim; p.artbox = trim; wr.add_page(p)
     wr.add_metadata({'/Title': cfg['name'], '/Producer': 'flyer.py'}); wr.compress_identical_objects(); wr.write(str(out))
+ALIAS = {'mplusrounded1c': 'roundedmplus1c'}  # Google Fonts の名前と、書体の中の名前が違うもの
 def pdf_checks(cfg, f, kind):
     from pypdf import PdfReader
     import pypdfium2, cv2, numpy as np
@@ -268,7 +269,7 @@ def pdf_checks(cfg, f, kind):
             ds = q.get('/FontDescriptor'); names.add(n)
             if not ds or not any(x in ds.get_object() for x in ('/FontFile', '/FontFile2', '/FontFile3')): add('書体', 'NG', f'{n} が埋め込まれていない')
     for n in sorted(names):
-        if fam and not any(n.lower().replace('-', '').startswith(x) for x in fam): add('書体', 'NG', f'指定していない書体 {n} が混ざる（書体の読み込み失敗か、その書体にない字）')
+        if fam and not any(n.lower().replace('-', '').startswith(x) or (x in ALIAS and n.lower().replace('-', '').startswith(ALIAS[x])) for x in fam): add('書体', 'NG', f'指定していない書体 {n} が混ざる（書体の読み込み失敗か、その書体にない字）')
     txt = unicodedata.normalize('NFKC', re.sub(r'\s', '', ''.join(p.extract_text() for p in r.pages))); nz = lambda s: unicodedata.normalize('NFKC', re.sub(r'\s', '', s))
     for s in cfg.get('must', []):
         if nz(s) not in txt: add('文言', 'NG', f'「{s}」がない')
