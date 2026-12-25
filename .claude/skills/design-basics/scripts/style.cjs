@@ -9,7 +9,7 @@
 'use strict';
 const path = require('path'), C = require('./color.cjs');
 const D = require('./styles.json'), by = n => D.find(d => d.n === +n || d.name === n);
-const SAME = { 怖い: '暗い', 恐怖: '暗い', 悲劇: '暗い', 夜: '暗い', 不条理: '幻想', 夢: '幻想', 不思議: '幻想', 笑える: '滑稽', 喜劇: '滑稽', 笑い: '滑稽', 昔: '懐かしい', 昭和: '懐かしい', レトロ: '懐かしい', 子ども: '楽しい', にぎやか: '楽しい', ポップ: '楽しい', 祭り: '華やか', 派手: '華やか', 豪華: '華やか', 上品: '格調', 高級: '格調', 古典: '格調', 温かい: 'やさしい', やわらかい: 'やさしい', 手づくり: '素朴', 地域: '素朴', 市民: '素朴', 反骨: '強い', 激しい: '強い', かっこいい: '強い', 実験: '強い', 機械: '未来', SF: '未来', 恋愛: '恋', 甘い: '恋', 冒険: '旅', 列車: '旅', 余白: '静か', 静謐: '静か', 整理: '知的', 社会: '冷たい', 無機質: '冷たい', 春: 'やさしい', 冬: '静か', 絵本: 'かわいい', 上質: '格調', 親しみ: 'やさしい', かわいさ: 'かわいい', 懐かしさ: '懐かしい', 手作り感: '素朴', 手作り: '素朴', 目立つ: '強い', 物語: '幻想', 幻想的: '幻想', 先進的: '未来', デジタル: '未来' };
+const SAME = { 怖い: '暗い', 恐怖: '暗い', 悲劇: '暗い', 夜: '暗い', 不条理: '幻想', 夢: '幻想', 不思議: '幻想', 笑える: '滑稽', 喜劇: '滑稽', 笑い: '滑稽', 昔: '懐かしい', 昭和: '懐かしい', レトロ: '懐かしい', 子ども: '楽しい', にぎやか: '楽しい', ポップ: '楽しい', 祭り: '華やか', 派手: '華やか', 豪華: '華やか', 上品: '格調', 高級: '格調', 古典: '格調', 温かい: 'やさしい', やわらかい: 'やさしい', 手づくり: '素朴', 地域: '素朴', 市民: '素朴', 反骨: '強い', 激しい: '強い', かっこいい: '強い', 実験: '強い', 機械: '未来', SF: '未来', 恋愛: '恋', 甘い: '恋', 冒険: '旅', 列車: '旅', 余白: '静か', 静謐: '静か', 整理: '知的', 社会: '冷たい', 無機質: '冷たい', 春: 'やさしい', 冬: '静か', 絵本: 'かわいい', 上質: '格調', 親しみ: 'やさしい', かわいさ: 'かわいい', 懐かしさ: '懐かしい', 手作り感: '素朴', 手づくり感: '素朴', 人の気配: '素朴', 高級感: '格調', 目立たせたい: '強い', 手作り: '素朴', 目立つ: '強い', 物語: '幻想', 幻想的: '幻想', 先進的: '未来', デジタル: '未来' };
 const WORDS = [...new Set(D.flatMap(d => d.w))], norm = w => WORDS.includes(w) ? w : SAME[w];
 const lch = a => C.fromLch(...a);
 
@@ -27,14 +27,24 @@ const pairs = p => [['墨', '地', 7], ['主字', '地', 4.5], ['副字', '地',
 const link = ds => 'https://fonts.googleapis.com/css2?' + [...new Set(ds.flatMap(d => [d.fe, d.fj]))].map(f => 'family=' + f.replace(/ /g, '+')).join('&') + '&display=swap';
 const SRC = { 原: '記事の本文を読んで要約（向き不向き・作り方・色は自前）' };
 
-// 言葉ごとの代表3つ（同点のとき番号順にしないため）。幻想は記事の「印象から選ぶ」の答え、ほかは演劇向けに自前で決めた
+// 記事の「印象から選ぶ」7つ。k のどれかを入れると、記事の3つ（s）が上に来る。hint は記事の助言の要約
+const MOOD = [
+  { k: ['上質', '高級', '高級感'], s: [17, 18, 14], hint: '色は2〜3色まで、余白を広く' },
+  { k: ['親しみ', 'かわいさ'], s: [13, 34, 49], hint: 'キャラクターを1つ決め、チラシからSNSまで同じ顔で通す' },
+  { k: ['懐かしさ'], s: [10, 9, 7], hint: '届けたい世代が子どものころに見ていた年代で選ぶ' },
+  { k: ['手作り感', '手づくり感', '人の気配'], s: [48, 42, 51], hint: '線のゆがみや版のずれは残し、文字の情報だけは整える' },
+  { k: ['目立つ', '目立たせたい'], s: [43, 11, 53], hint: '白黒に1色。見出しを思いきり大きく、要素を減らす' },
+  { k: ['幻想的', '物語'], s: [30, 24, 26], hint: '明るく淡い側（24）か、暗く濃い側（30・28）かを先に決める' },
+  { k: ['先進的', 'デジタル'], s: [4, 23, 38], hint: '情報の整理は4、空気づくりは23、と役割を分ける' },
+];
+// 上の7つ以外の言葉の代表3つ（同点のとき番号順にしないため）。演劇向けに自前で決めた
 const BEST = { 静か: [1, 27, 52], 自然: [33, 31, 6], 知的: [3, 5, 47], 強い: [43, 53, 47], 冷たい: [43, 38, 3], 楽しい: [8, 49, 50], やさしい: [49, 33, 10], 幻想: [30, 24, 26], 懐かしい: [10, 15, 51], 未来: [38, 23, 12], 華やか: [18, 16, 8], 滑稽: [44, 13, 45], 旅: [18, 25, 12], 格調: [17, 14, 18], 暗い: [27, 28, 53], 恋: [35, 30, 20], 素朴: [49, 48, 42], かわいい: [34, 45, 35] };
 // 点数：印象の言葉は styles.json で前にあるほど強い（3・2・1.5…）。言葉そのものが「向く」「見分ける」にあれば+3、「向かない」にあれば−4
 function find(words, no, top) {
   const n = no.map(x => norm(x) || x), text = d => d.name + d.see + d.play;
   const s = D.filter(d => !n.some(y => d.w.includes(y) || text(d).includes(y))).map(d => {
     const hit = [], add = (w, v) => { hit.push(w); x.v += v; }, x = { d, hit, v: 0 };
-    for (const w of new Set(words)) { const i = d.w.indexOf(norm(w)); if (i >= 0) add(w, ([3, 2, 1.5, 1][i] || 1) + (BEST[norm(w)].includes(d.n) ? 3 : 0)); if (text(d).includes(w)) i >= 0 ? (x.v += 3) : add(w, 3); if (d.no.includes(w)) x.v -= 4; }
+    for (const w of new Set(words)) { if (MOOD.some(m => m.k.includes(w) && m.s.includes(d.n))) { add(w, 9); continue; } const i = d.w.indexOf(norm(w)); if (i >= 0) add(w, ([3, 2, 1.5, 1][i] || 1) + (BEST[norm(w)].includes(d.n) ? 3 : 0)); if (text(d).includes(w)) i >= 0 ? (x.v += 3) : add(w, 3); if (d.no.includes(w)) x.v -= 4; }
     return x; }).filter(x => x.hit.length && x.v > 0);
   const bad = [...words, ...no].filter(w => !norm(w) && !D.some(d => (text(d) + d.no).includes(w)));
   if (bad.length) console.log(`当たる様式がない言葉: ${bad.join('・')}（使える言葉: ${WORDS.join('・')}）`);
@@ -74,6 +84,7 @@ async function main() {
   if (cmd === 'find' && rest.length) {
     const { out, rest: more } = find(rest, opt.no ? opt.no.split(',') : [], +(opt.top || 3));
     out.forEach(x => console.log(`${x.d.n} ${x.d.name}（合う言葉: ${x.hit.join('・')}／骨格 ${x.d.f}）\n   向く: ${x.d.play}\n   向かない: ${x.d.no}`));
+    MOOD.filter(m => m.k.some(k => rest.includes(k))).forEach(m => console.log(`ヒント（${m.k[0]}）: ${m.hint}`));
     if (more.length) console.log('ほかの候補: ' + more.slice(0, 8).map(x => `${x.d.n} ${x.d.name}`).join('、'));
     if (out.length) console.log(`見比べる: node scripts/style.cjs tile ${out.map(x => x.d.n).join(',')} 見本.png --title 題名`);
     return;
@@ -84,7 +95,8 @@ async function main() {
   if (cmd === 'tile' && rest.length > 1) return tile(get([rest[0]]), rest[1], opt.title || '銀河鉄道の夜');
   if (cmd === 'check') {
     let ng = 0; for (const d of D) for (const x of pairs(palette(d))) if (x.r < x.min) { ng++; console.log(`NG ${d.n} ${d.name}: ${x.a}と${x.b} ${x.r.toFixed(2)}（${x.min}以上）`); }
-    console.log(`${D.length}様式 × 5組 = ${D.length * 5}組、基準未満 ${ng}`); process.exitCode = ng ? 1 : 0; return;
+    for (const m of MOOD) for (const k of m.k) { const g = find([k], [], 3).out.map(x => x.d.n); if (m.s.some(n => !g.includes(n))) { ng++; console.log(`NG 印象「${k}」: ${g}（記事は ${m.s}）`); } }
+    console.log(`${D.length}様式 × 5組 = ${D.length * 5}組と、印象${MOOD.length}つの答え。NG ${ng}`); process.exitCode = ng ? 1 : 0; return;
   }
   console.log(require('fs').readFileSync(__filename, 'utf8').split('\n').slice(1, 9).join('\n').replace(/^\/\/ ?/gm, ''));
 }
