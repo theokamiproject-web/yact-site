@@ -17,6 +17,25 @@
 
 （向き・和文との組は自前の判断）
 
+## 題字の見本12書体（戯曲名で組んだ。すべて書体ファイル内にOFLの記載。`examples/latin-titles.jpg`）
+| 書体 | 見本の題 | 合わせた和文 | 黒／白抜きの最小 |
+|---|---|---|---|
+| Nyght Serif Dark | Macbeth（縦に回す） | しっぽり明朝 700 | 15／29pt |
+| Road Rage | An Enemy of the People | Dela Gothic One | 12／23pt |
+| Aspekta 900 | R.U.R.（1字ずつ積む） | Zen Kaku Gothic New 900 | 8／9pt |
+| Nixie One | Three Sisters | Zen Old Mincho | 10／19pt |
+| Mistral SingleLine | The Seagull（線を足して太らせる） | Klee One 600 | 15／29pt |
+| Formera | A Doll’s House（数字が上下する。料金表は×） | Zen Kaku Gothic New 500 | 8／9pt |
+| Praise | A Midsummer Night’s Dream | Potta One | 10／19pt |
+| Rubik 900 | The Government Inspector | M PLUS Rounded 1c 900 | 8／9pt |
+| Lavoir | Twelfth Night（小文字なし。合字TH・FTは切る） | Zen Maru Gothic 700 | 8／9pt |
+| Limelight | Salome（2字×3段） | Kaisei Decol 700 | 8／16pt |
+| MonteCarlo | Cyrano de Bergerac | しっぽり明朝 500 | 19／38pt |
+| Prida65 | The Cherry Orchard（小文字なし） | Zen Old Mincho 600 | 29／57pt |
+
+- 最小は `python3 scripts/thin_stroke.py 書体.ttf` で測る（細い線が黒0.1mm・白抜き0.2mmになる大きさ。自前の目安で、刷って確かめてはいない）
+- 外した2つ：Recia（配布元の規約の頁を読めなかった）、Serreria Sobria（¥・–・’がない）
+
 ## 147書体すべての使用条件（2026-12-25に確認。一覧は `latin-fonts-147.csv`）
 **記事の題名は「商用可」だが、無料のままで商用に使えると読めたのは65書体（44%）。69書体は個人利用のみ**（入場料を取る公演のチラシには使わない）。
 - 商用可・原文か作者の記載を確認（26。上の10書体を含む）
