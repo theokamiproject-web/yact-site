@@ -49,4 +49,5 @@
 | navbar.gallery | 複数ページのサイトを作るときだけ | 同上 |
 | [3dicons.co](https://3dicons.co/about) | 立体アイコン | 最初の版は CC0（商用可）。Pro版は別条件。既製品に見えやすいので公演の主役には使わない |
 | recordmee.com ほか2つ | 使わない | `design-basics/references/reel.md` の表を参照 |
-| inspora.design・design.recordmee.com | 未確認 | 自動アクセスを断る設定のため開いていない |
+| inspora.design | 見本を眺める。印刷物の欄がある | 2026-12-26に表紙だけ閲覧できた。中の一覧は自動閲覧を断る |
+| design.recordmee.com | 未確認 | 自動アクセスを断る設定のため開いていない |
