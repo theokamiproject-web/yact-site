@@ -59,6 +59,7 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 - `references/photo.md` … 写真（解像度、三分割と視線の空き、文字の重ねとスクリム、2色化）
 - `references/reel.md` … **告知動画15〜30秒**（長さ・カット・文字の秒数の基準、作る順、点検 `scripts/reel_check.py`、見本 `examples/reel/`、素材サイトの使用条件）
 - `references/sns.md` … SNS画像（Instagram・X・ストーリーズ・リールのサイズ、隠れる範囲、文字の大きさの逆算）
+- `references/texture-filter.md` … 絵に質感をかける6種（水・紙・縦溝ガラス・網点・CMYK網点・ディザ）の値と失敗。道具 `scripts/texture_filter.cjs`、練習 `examples/texture/`
 - `references/collage.md` … 切片コラージュ（参考チラシの分解数値、素材の条件、collage.py・scratch_title.py の工程、練習の失敗）
 - `references/poster-methods.md` … 演劇ポスター18作の分解（色3〜4色、題名の1字は幅の10〜25%、骨格は1つ、縦横比はほぼ1.41、出演者の見せ方3型、情報の多いチラシは箱と表）と、手法ごとの作り方・判断基準
 - `references/originality.md` … 参考から学んで写さない点検（設計の表10項目、7つ以上を変える、並べて見る）。画素の比較では構図の写しを見抜けなかった実測
