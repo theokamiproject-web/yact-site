@@ -1,0 +1,35 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><title>銀河鉄道の夜｜03 ユーティリタリアン（架空公演）</title>
+<!-- 版面表
+ 判型 A4（794×1123）、左右56・天56・地56／左の列 56〜430、右の列に2本の線路と停車駅
+ 文字 12/16/32/176（4段階）、ジャンプ率 176÷12＝14.7倍　余白 8/24/64
+ 骨格 2本の縦線（線路＝二人の乗客）。右の1本だけ「石炭袋」で終わる。主役は線、題名は左
+ 色 地・墨＋注意色1か所（終わる点と欄の「—」）。時刻は原作の記述：白鳥の停車場11時・20分停車、小さな停車場2時、サウザンクロス3時ころ -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=BIZ+UDGothic:wght@400;700&display=swap">
+<style>
+:root{--ground:#efeeeb;--ink:#211f1b;--sub:#eb6202;--sub-text:#b44901}
+*{margin:0;box-sizing:border-box}body{width:794px;height:1123px;position:relative;overflow:hidden;background:var(--ground);color:var(--ink);font:400 12px/1.8 'IBM Plex Mono','BIZ UDGothic',monospace}
+.a{position:absolute}h1{left:48px;top:150px;font:700 176px/1.04 'BIZ UDGothic';letter-spacing:-.02em}
+.l{left:56px;width:374px;border-top:1px solid var(--ink);padding-top:8px;display:grid;grid-template-columns:88px 1fr}
+.b{font:700 16px/1.6 'BIZ UDGothic'}.d{font:600 32px/1.2 'IBM Plex Mono'}
+svg{left:0;top:0}.s{left:600px;width:150px;line-height:1.5}.s b{font:700 16px/1.5 'BIZ UDGothic';display:block}
+</style>
+<div class="a" style="left:56px;top:56px;width:374px;display:flex;justify-content:space-between"><span>夜行 時刻表</span><span>作 宮沢賢治</span></div>
+<h1 class="a">銀河<br>鉄道<br>の夜</h1>
+<div class="a b" style="left:56px;top:740px">二人で乗って、一人が消えた。</div>
+<div class="a l" style="top:804px"><span>発車</span><span class="d">10.01–03</span><span></span><span>2027年 金19:00／土14:00・19:00／日14:00</span></div>
+<div class="a l" style="top:904px"><span>乗り場</span><span class="b">架空小劇場</span></div>
+<div class="a l" style="top:956px"><span>運賃</span><span>一般 3,500円／25歳以下 2,000円</span></div>
+<div class="a l" style="top:1000px"><span>乗務</span><span>劇団よるのまど（架空）</span></div>
+<svg class="a" width="794" height="1123" fill="none" stroke="#211f1b">
+ <path d="M500 0V1123" stroke-width="10"/><path d="M560 0V930" stroke-width="10"/>
+ <g id="t" stroke-width="2"></g>
+ <circle cx="560" cy="930" r="17" fill="#eb6202" stroke="none"/>
+</svg>
+<div id="s"></div>
+<script>
+// 停車駅。t は原作に時刻の記述があるものだけ数字にする
+const S=[[96,'乗車','銀河ステーション',''],[236,'通過','北十字',''],[376,'23:00','白鳥の停車場','20分停車'],[516,'—','鷲の停車場',''],[640,'02:00','小さな停車場',''],[780,'03:00ころ','サウザンクロス','ほとんどの客が下車'],[930,'','石炭袋','カムパネルラ 記録なし']];
+let g='',h='';for(const[y,t,n,m]of S){const e=n==='石炭袋';if(!e)g+=`<path d="M484 ${y}H576"/>`;h+=`<div class="a s" style="top:${y-12}px"><b>${n}</b>${t?`<div>${t}</div>`:''}${m?`<div style="${e?'color:var(--sub-text);font-weight:600':''}">${m}</div>`:''}</div>`}
+document.getElementById('t').innerHTML=g;document.getElementById('s').innerHTML=h;
+</script>
+</html>

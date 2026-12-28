@@ -1,0 +1,51 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表（練習B「どん底」：コピー刷りの写真の帯＋稽古場の書き込み＋あらすじの模様）
+  判型 1080×1528（1.41）／紙の地。紙面端 56
+  構図：赤刷りの写真を全幅の横帯（y380–1000）に／題名は左の縦組み、帯にかかる／上に日時、下にあらすじを段で敷く
+  文字サイズ：題名 220／欧文 52／日付 60／会場 26／クレジット 24・20／あらすじ（模様） 17
+  余白の段階：16／40／56
+  例外：書き込み（演出ノート）が帯の上に乗る
+  配色：紙 #f3f1ec／墨 #151311／赤 #c0201c（写真の帯だけ、面積 約28%）
+-->
+<style>
+@font-face{font-family:DG;src:url(DelaGothicOne.ttf)}
+@font-face{font-family:ZK;src:url(ZenKaku700.ttf);font-weight:700}
+@font-face{font-family:ZK;src:url(ZenKaku400.ttf);font-weight:400}
+@font-face{font-family:KL;src:url(KleeOne600.ttf)}
+@font-face{font-family:AB;src:url(ArchivoBlack.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1528px;position:relative;overflow:hidden;background:url(paper.png);color:#151311;font-family:ZK,sans-serif}
+.band{position:absolute;left:0;top:380px;width:1080px;height:620px;background:url(band.png) center/1080px 620px}
+.title{position:absolute;left:44px;top:250px;font-family:DG;font-size:220px;line-height:1;writing-mode:vertical-rl;letter-spacing:-.02em}
+.en{position:absolute;right:56px;top:72px;font-family:AB;font-size:52px;line-height:1;text-align:right}
+.when{position:absolute;right:56px;top:160px;text-align:right}
+.when .d{font-family:AB;font-size:60px;line-height:1}
+.when .d small{font-family:ZK;font-weight:700;font-size:24px;margin:0 4px}
+.when p{font-size:26px;font-weight:700;margin-top:16px}
+.note{position:absolute;font-family:KL;color:#151311;font-size:30px;line-height:1.3;white-space:nowrap;background:#f3f1ec;padding:4px 14px 6px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.n1{left:470px;top:430px;transform:rotate(-6deg)}
+.n2{left:640px;top:880px;transform:rotate(4deg)}
+.n3{left:800px;top:600px;transform:rotate(-3deg);font-size:28px}
+svg.marks{position:absolute;left:0;top:0;width:1080px;height:1528px}
+.syn{position:absolute;left:380px;right:56px;top:1056px;height:400px;writing-mode:vertical-rl;font-size:17px;line-height:1.75;color:#151311;text-align:justify;column-count:2;column-gap:24px}
+.credit{position:absolute;left:56px;top:1056px;width:300px;font-size:20px;line-height:1.8}
+.credit b{display:block;font-size:24px;line-height:1.5;margin-bottom:16px}
+.foot{position:absolute;left:56px;bottom:60px;font-size:20px;line-height:1.7}
+</style></head><body>
+<div class="band"></div>
+<svg class="marks" fill="none" stroke="#151311" stroke-width="3.5" stroke-linecap="round">
+  <path d="M520 480 C 540 560, 520 620, 470 660"/><path d="M462 646 l8 16 l14 -12"/>
+  <ellipse cx="400" cy="790" rx="70" ry="88" transform="rotate(-8 400 790)"/>
+  <path d="M630 900 C 560 880, 520 840, 470 800"/>
+  <path d="M640 960 L 1000 948" stroke-width="3"/>
+</svg>
+<p class="note n1">ここで灯りが落ちる</p>
+<p class="note n2">全員、黙る。三つ数える</p>
+<p class="note n3">サーチン<br>は立つ</p>
+<p class="title">どん底</p>
+<p class="en">THE LOWER<br>DEPTHS</p>
+<div class="when"><p class="d">2027.2.5<small>金</small>–7<small>日</small></p><p>北の町 倉庫劇場</p></div>
+<p class="credit"><b>地下室企画<br>第3回公演</b>作　マクシム・ゴーリキー<br>上演台本・演出　黒木 灯<br>出演　大橋 港　灰谷 ゆう<br>　　　森 一枝　ほか</p>
+<p class="syn">町はずれの半地下の木賃宿。家賃も払えない人びとが、薄い仕切りのこちら側で眠り、酒を飲み、言い争う。錠前屋は病の妻を見捨てられず、帽子屋は昔の名をもう名乗らない。そこへ巡礼の老人ルカがやって来る。老人は誰にでも、やさしい嘘をひとつずつ配って歩く。酒に溺れた役者には、酒の病を治す病院があると言う。死にかけた女には、あの世では楽になれると言う。嘘を信じた者から、少しずつ顔つきが変わっていく。けれど宿の主人の妻をめぐる喧嘩が人を殺し、老人は姿を消す。残された者たちは、真実と嘘のどちらで生きるのかを語り合う。人間、それは誇らしく響く――賭博師サーチンの声が、半地下の天井にぶつかる。</p>
+<p class="foot">一般 3,000円／学生 1,500円<br>予約　地下室企画のウェブサイトから</p>
+</body></html>

@@ -1,0 +1,93 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表（練習H「じゃじゃ馬ならし」：派手さを最大に）
+  判型 1080×1528（1.41）／紙面端 48
+  構図：全面の放射（桃×橙）／網点写真を星形・丸・斜めの写真枠に切り抜き3つ／中央に立体の題名2行（-6°）、その下を水色のリボン（団体名と英題）が横切る／爆発の吹き出し1つ／下に市松模様の帯と黒い情報の箱
+  文字サイズ：題名 200・240／リボン 36／吹き出し 54／日付 96／情報 30・20
+  余白の段階：16／32／48
+  配色：桃 #ff2e88／橙 #ff7a00／黄 #ffe600／水色 #00c8ff／墨 #111111／白 #ffffff（情報は黒地に黄と白だけ）
+-->
+<style>
+@font-face{font-family:DG;src:url(DelaGothicOne.ttf)}
+@font-face{font-family:ZK;src:url(ZenKaku700.ttf);font-weight:700}
+@font-face{font-family:ZK;src:url(ZenKaku400.ttf);font-weight:400}
+@font-face{font-family:AB;src:url(ArchivoBlack.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1528px;position:relative;overflow:hidden;background:#ff7a00;font-family:ZK,sans-serif;color:#111}
+.burst{position:absolute;left:540px;top:640px;width:2600px;height:2600px;margin:-1300px 0 0 -1300px;
+  background:repeating-conic-gradient(#ff2e88 0 9deg,#ff7a00 9deg 18deg)}
+.halo{position:absolute;left:540px;top:640px;width:900px;height:900px;margin:-450px 0 0 -450px;border-radius:50%;
+  background:radial-gradient(#ffe600 0 30%,rgba(255,230,0,0) 70%)}
+.checker{position:absolute;left:0;right:0;bottom:0;height:300px;
+  background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/60px 60px}
+/* 写真 */
+.ph{position:absolute;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.star{left:-30px;top:40px;width:520px;height:520px;background:#00c8ff;filter:drop-shadow(10px 12px 0 #111);
+  clip-path:polygon(50% 0%,61% 33%,96% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,4% 35%,39% 33%)}
+.starline{position:absolute;left:-30px;top:40px;width:520px;height:520px;background:#111;
+  clip-path:polygon(50% 0%,61% 33%,96% 35%,68% 56%,79% 91%,50% 70%,21% 91%,32% 56%,4% 35%,39% 33%);transform:translate(12px,14px)}
+.circ{left:700px;top:330px;width:330px;height:330px;border-radius:50%;background:#ffe600;border:12px solid #111;box-shadow:12px 14px 0 #111}
+.snap{left:50px;top:890px;width:270px;height:270px;width:300px;height:300px;background:#fff;border:12px solid #fff;outline:6px solid #111;box-shadow:14px 14px 0 #111;transform:rotate(8deg)}
+.snap .in{position:absolute;inset:0;background:#ff2e88;overflow:hidden}
+.tape{position:absolute;width:150px;height:44px;background:rgba(255,255,255,.75);border:3px solid #111}
+/* 題名：立体（墨の段を重ねる）＋白の字＋墨の縁 */
+.t{position:absolute;font-family:DG;line-height:1;white-space:nowrap;transform:rotate(-6deg);transform-origin:0 0}
+.t span{position:absolute;left:0;top:0}
+.t .back{color:#111;-webkit-text-stroke:26px #111}
+.t .front{color:#fff;-webkit-text-stroke:0}
+.t1{left:40px;top:640px;font-size:206px}
+.t2{left:340px;top:860px;font-size:246px}
+.ribbon{position:absolute;left:-40px;top:1150px;width:1200px;height:74px;background:#00c8ff;border-top:6px solid #111;border-bottom:6px solid #111;transform:rotate(-6deg);
+  font-family:AB,ZK;font-weight:700;font-size:32px;line-height:62px;letter-spacing:.06em;text-align:center;color:#111;white-space:nowrap}
+/* 爆発の吹き出し */
+.boom{position:absolute;left:640px;top:40px;width:420px;height:300px;background:#ffe600;filter:drop-shadow(10px 12px 0 #111);
+  clip-path:polygon(50% 0,58% 20%,75% 4%,74% 26%,98% 18%,84% 40%,100% 56%,80% 62%,92% 86%,68% 76%,60% 100%,49% 80%,34% 98%,32% 76%,8% 88%,18% 64%,0 52%,18% 40%,4% 16%,28% 24%,30% 2%,42% 20%);
+  display:flex;align-items:center;justify-content:center;text-align:center;font-family:DG;font-size:54px;line-height:1.1;transform:rotate(8deg)}
+svg.deco{position:absolute;left:0;top:0;width:1080px;height:1528px}
+/* 情報 */
+.info{position:absolute;left:48px;right:48px;bottom:48px;background:#111;color:#fff;border-radius:28px;padding:28px 36px;display:grid;grid-template-columns:auto 1fr;column-gap:32px;align-items:end;border:6px solid #fff}
+.info .d{font-family:AB;font-size:96px;line-height:.9;color:#ffe600;white-space:nowrap}
+.info .d small{font-family:ZK;font-weight:700;font-size:30px;color:#fff;margin:0 6px}
+.info .y{font-family:AB;font-size:30px;color:#00c8ff;margin-bottom:8px}
+.info .v{font-size:30px;font-weight:700;line-height:1.35;text-align:right;white-space:nowrap}
+.info .v span{display:block;font-size:20px;font-weight:400;line-height:1.6;margin-top:8px}
+.kick{position:absolute;left:48px;top:1105px;background:#111;color:#ffe600;font-size:30px;font-weight:700;padding:8px 18px;transform:rotate(-6deg)}
+</style></head><body>
+<div class="burst"></div><div class="halo"></div>
+<div class="checker"></div>
+<div class="starline"></div>
+<div class="ph star"><img src="p1_h.png" alt=""></div>
+<div class="ph circ"><img src="p2_h.png" alt=""></div>
+<div class="ph snap"><div class="in"><img src="p3_h.png" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div></div>
+<div class="tape" style="left:120px;top:870px;transform:rotate(-10deg)"></div>
+<div class="boom">3日間<br>だけ！</div>
+<svg class="deco" id="deco"></svg>
+<p class="t t1"><span class="back">じゃじゃ馬</span><span class="front">じゃじゃ馬</span></p>
+<p class="t t2"><span class="back">ならし</span><span class="front">ならし</span></p>
+<div class="ribbon">劇団ほしまつり 春の大喜劇 ★ THE TAMING OF THE SHREW</div>
+<div class="info">
+  <div><p class="y">2027</p><p class="d">4.16<small>金</small>–18<small>日</small></p></div>
+  <p class="v">港町市民会館 ホール<span>全席自由 2,000円／高校生以下 500円<br>作 W.シェイクスピア／演出 夏目 しずく</span></p>
+</div>
+<script>
+// 立体：墨の段を斜め下へ14段
+document.querySelectorAll('.t .back').forEach(e=>{let s=[];for(let i=1;i<=16;i++)s.push(`${i}px ${i}px 0 #111`);e.style.textShadow=s.join(',')});
+let seed=5; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const avoid=[[0,600,1080,1120],[0,1120,1080,1528],[620,20,1080,360],[680,320,1060,690],[-40,30,500,570]];
+const ok=(x,y)=>!avoid.some(([a,b,c,d])=>x>a&&x<c&&y>b&&y<d);
+const svg=document.getElementById('deco'); const pal=['#ffe600','#00c8ff','#ffffff','#ff2e88'];
+const bolt=s=>`<path d="M${-s*.2} ${-s} L${s*.45} ${-s*.15} L${s*.05} ${-s*.1} L${s*.3} ${s} L${-s*.45} ${s*.05} L${-s*.05} 0Z"`;
+const heart=s=>`<path d="M0 ${s*.35} C ${-s*1.1} ${-s*.35}, ${-s*.45} ${-s*1.05}, 0 ${-s*.4} C ${s*.45} ${-s*1.05}, ${s*1.1} ${-s*.35}, 0 ${s*.35}Z"`;
+const shoe=s=>`<path d="M${-s*.6} ${s*.7} L${-s*.6} 0 A ${s*.6} ${s*.6} 0 0 1 ${s*.6} 0 L${s*.6} ${s*.7}" fill="none" stroke-width="${s*.32}"`;
+let n=0,t=0;
+while(n<34&&t<4000){t++;const x=rnd()*1080,y=rnd()*1180;if(!ok(x,y))continue;const c=pal[Math.floor(rnd()*4)],k=rnd(),r=((rnd()-.5)*60)|0,s=22+rnd()*26;let e;
+ if(k<.25)e=bolt(s)+` fill="${c}" stroke="#111" stroke-width="5" stroke-linejoin="round"/>`;
+ else if(k<.45)e=heart(s)+` fill="${c}" stroke="#111" stroke-width="5"/>`;
+ else if(k<.6)e=shoe(s)+` stroke="${c}"/>`+shoe(s).replace(/stroke-width="[^"]+"/,`stroke-width="${s*.32+10}"`)+` stroke="#111" style="display:none"/>`;
+ else if(k<.8){const p=[];for(let i=0;i<10;i++){const rr=i%2?s*.42:s,aa=Math.PI*i/5-Math.PI/2;p.push((rr*Math.cos(aa)).toFixed(1)+','+(rr*Math.sin(aa)).toFixed(1))}e=`<polygon points="${p.join(' ')}" fill="${c}" stroke="#111" stroke-width="5" stroke-linejoin="round"/>`;}
+ else e=`<text x="0" y="${s*.4}" font-family="DG" font-size="${s*1.6}" fill="${c}" stroke="#111" stroke-width="5" paint-order="stroke" text-anchor="middle">!</text>`;
+ svg.insertAdjacentHTML('beforeend',`<g transform="translate(${x|0} ${y|0}) rotate(${r})">${e}</g>`);n++;}
+// 題名の横の集中線
+for(let i=0;i<14;i++){const y=640+i*34,l=40+rnd()*90;svg.insertAdjacentHTML('beforeend',`<line x1="${1050-l}" y1="${y}" x2="1078" y2="${y-8}" stroke="#111" stroke-width="6" stroke-linecap="round"/>`)}
+</script>
+</body></html>

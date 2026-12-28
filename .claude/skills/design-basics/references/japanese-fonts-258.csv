@@ -1,0 +1,259 @@
+番号,書体,分類,漢字（記事）,漢字（実測）,旧字・異体字で足りない字,使用条件,根拠,注意,配布元
+001,永代ゴシック,ゴシック,常用・第一水準ほど,,,商用可（確認済み）,【通常版／商用可】,商標登録・アプリ組み込みは作者へ連絡（記事）,https://kohakuno-typelib.booth.pm/items/5917344
+002,ZEN丸ゴシック,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/zen-marugothic
+003,BIZ UDゴシック,ゴシック,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/morisawa-biz-ud-gothic/
+004,LINE Seed JP,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,書体名の表示を強くすすめている（必須ではない）,https://seed.line.me/index_jp.html
+005,ZEN角ゴシック,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/zen-kakugothic
+006,デラゴシック,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Dela+Gothic+One
+007,キウイ丸,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/Kiwi-KawagotoKajiru/Kiwi-Maru
+008,まるぱんだ,ゴシック,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用が可能です,,https://noctatelier.booth.pm/items/8965730
+009,夏蝉丸ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,SILオープンフォントライセンスの下で配布され、商用利用もできます,,https://mokuzai.booth.pm/items/4525676
+010,源柔ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,のもとで使用することができますので、商用利用などにおいても特に制約なくお使い頂けます,,http://jikasei.me/font/genjyuu/
+011,Rounded Mgen+,ゴシック,第二水準ほど以上,,,商用可（確認済み）,オープンなライセンスで、商用・非商用問わず、使用用途に制限はなく自由にご使用頂けます,,http://jikasei.me/font/rounded-mgenplus/
+012,ステッキ,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/fontworks-fonts/Stick
+013,ロゴたいぷゴシック コンデンスド,ゴシック,第二水準ほど以上,,,商用可（確認済み）,また商用・非商用問わず使用可能なので、安心してダウンロードしてください,,https://fontna.com/blog/logotypegothic_c.html
+014,でらすこゴシック,ゴシック,記載なし,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、ゲーム等への組み込みも可能です,,https://kinomimi.booth.pm/items/5777441
+015,源ノ角ゴシック Code,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/adobe-fonts/source-han-code-jp
+016,せのびゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,配布元の規約：商用、非商用問わず。連絡・表記不要,,https://modi.jpn.org/font_senobi.php
+017,JK丸ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,企業・サービスの印刷物で利用可。ロゴも可、報告不要,,https://font.cutegirl.jp/jkmarugo.html
+018,ほのか新丸ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,無料ダウンロード、漢字付き書体、商用利用可能,,https://font.gloomy.jp/honoka-maru-gothic-dl.html
+019,なごみ極細ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用利用可能です,,https://font.websozai.jp/line-font2-mihon.html
+020,ひぐれゴシック,ゴシック,記載なし,,,商用可（確認済み）,個人・商用にかかわらず無償で使用することができます,,https://mokuzai.booth.pm/items/4571997
+021,略字少なめ丸ゴシック細,ゴシック,第二水準ほど以上,,,商用可（確認済み）,略字少なめ丸ゴ細はRounded Mgen+の1cのlightを改造し漢字の大部分を源泉丸ゴシックLにしたフォントであり、SIL Open ,,https://nukosuki.booth.pm/items/1314137
+022,源ノ角ゴシック（Source Han Sans）,ゴシック,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/adobe-fonts/source-han-sans
+023,ニコ角＋フォント,ゴシック,記載なし,,,商用可（確認済み）,商用利用も可能です,,https://nicofont.pupu.jp/nicokaku-plus.html
+024,源暎ゴシック P/N/M,ゴシック,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-gothic.html
+025,略字少なめトゲトゲ,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用・R18問わず漫画、イラスト、動画等には普通に使えると思います,作者の書き方は「普通に使えると思います」。心配なら別の書体に,https://nukosuki.booth.pm/items/2998290
+026,モボ,ゴシック,記載なし,,,商用可（確認済み）,商用利用可能なオープンソースのフォントです,,https://flopdesign.booth.pm/items/4647262
+027,やさしさゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,フリーフォントのやさしさゴシックは、自由にダウンロードし、商用・非商用問わず使用できます,,https://fontna.com/blog/yasashigothic.html
+028,KTきよすなゴシック,ゴシック,記載なし,,,商用可（確認済み）,商用・非商用問わずご自由にご利用いただけます,,https://kohakuno-typelib.booth.pm/items/5389901
+029,けいなんむぎまるJP,ゴシック,第二水準ほど以上,,,商用可（確認済み）,こちらも「けいなんポップ体JP」同様、SIL Open Font License1.1の下で公開します,,https://mikannnoki-font.booth.pm/items/7287351
+030,JKゴシックM,ゴシック,第二水準ほど以上,,,商用可（確認済み）,企業・サービスの印刷物で利用可。ロゴも可、報告不要,,https://font.cutegirl.jp/jk-font-medium.html
+031,ふてほど丸ゴシック,ゴシック,記載なし,,,商用可（確認済み）,商用利用もご自由に,,https://infiniterainbow.booth.pm/items/6468734
+032,IPAexフォント,ゴシック,第二水準ほど以上,,,商用可（確認済み）,「IPAexフォント(Ver.001以降)」および「IPAフォント(Ver.003以降)」には、オープンソースライセンスとしての国際的な慣習,,https://moji.or.jp/ipafont
+033,源暎エムゴ,ゴシック,第二水準ほど以上,,,商用可（確認済み）,SIL Open Font License,,https://okoneya.jp/font/genei-m-gothic.html
+034,紙モノゴシック,ゴシック,教育漢字ほど,,,商用可（確認済み）,無償利用・商用利用問わず、自由にご使用いただけます,,https://suzumi-bato.booth.pm/items/5537769
+035,つぐみ丸ゴシック,ゴシック,記載なし,,,商用可（確認済み）,個人・商用にかかわらず無償で使用することができます,,https://mokuzai.booth.pm/items/4850863
+036,JKゴシックL,ゴシック,第二水準ほど以上,,,商用可（確認済み）,企業・サービスの印刷物で利用可。ロゴも可、報告不要,,https://font.cutegirl.jp/jk-font-light.html
+037,すきまゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,オープンソースである源ノ角ゴシックが大元となっているため、商用・非商用問わず利用が可能で、改変も源ノ角ゴシック (Source Hans S,,https://oppekebekkanko.booth.pm/items/2117070
+038,ざらめゴシック,ゴシック,記載なし,,,商用可（確認済み）,個人・商用にかかわらず無償で使用することができます,,https://mokuzai.booth.pm/items/7724393
+039,大正略字フォント,ゴシック,記載なし,,,商用可（確認済み）,SIL Open Font License 1.1の下で使用できます,,https://nukosuki.booth.pm/items/363104
+040,源暎きわみゴ,ゴシック,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-kiwamigo.html
+041,Bizin Gothic,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/yuru7/bizin-gothic
+042,シロフクG,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用にも無償でお使いいただけます,,https://chibadesign.booth.pm/items/5245037
+043,マステ丸 ラウンド25,ゴシック,第二水準ほど以上,,,商用可（確認済み）,本フォントは商用・私用に関わらず無料で使用することが出来ます,,https://torisippo.booth.pm/items/7469603
+044,マステフォント ゴシック15,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用・私用に関わらず使用可。印刷物も可,,https://torisippo.booth.pm/items/6010071
+045,ロゴたいぷゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,は無料でダウンロードでき商用・非商用問わず使用可能です,,https://fontna.com/blog/logotypegothic.html
+046,M+A1,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用利用可,,https://microraptor.booth.pm/items/2347968
+047,フロップデザインフォントM+,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://flopdesign.com/freefont/flopdesignfont.html
+048,ニコカ,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用利用も可能です,,https://nicofont.pupu.jp/nicoca.html
+049,源暎ゴシック KL,ゴシック,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-gothic-kl.html
+050,UDEV Gothic,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/yuru7/udev-gothic
+051,M+ FONTS,ゴシック,第二水準ほど以上,第一水準2965/2965・第二水準2071/3390,濵鷗德瀨黑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://mplusfonts.github.io/
+052,IBM Plex Sans JP,ゴシック,記載なし,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/IBM/plex
+053,黒薔薇ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,配布元の規約：商用、非商用問わず。連絡・表記不要,,https://modi.jpn.org/font_kurobara-gothic.php
+054,Cica,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/miiton/Cica
+055,略字フォント,ゴシック,記載なし,,,商用可（確認済み）,略字フォント3はApache License 2.0のもとで使用できます,,https://nukosuki.booth.pm/items/134190
+056,くらむぼん,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://flopdesign.com/freefont/kuramubon.html
+057,略字GSゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,SIL Open Font License 1.1の元で使用できます,,https://nukosuki.booth.pm/items/450272
+058,源直ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,当フォントは「SIL Open Font License 1.1」の下で公開しており、どなたでも安心してお使いいただけます,,https://rwi.booth.pm/items/7279219
+059,源ノ等幅（Source Han Mono）,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/adobe-fonts/source-han-mono
+060,やさしさゴシックV2 Bold,ゴシック,第二水準ほど以上,,,商用可（確認済み）,License: フリーフォント（商用可）,,https://flopdesign.booth.pm/items/1833993
+061,ハーフトーンFont,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用可,,https://huwahuwa.ff-design.net/halftonefont
+062,源泉丸ゴシック,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/ButTaiwan/gensen-font
+063,スマートフォントUI+,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://flopdesign.com/freefont/smartfont.html
+064,Mgen+,ゴシック,第二水準ほど以上,,,商用可（確認済み）,オープンなライセンスで、商用・非商用問わず、使用用途に制限はなく自由にご使用頂けますが、フォントファイルの再配布の際などに、一部条件がありま,,http://jikasei.me/font/mgenplus/
+065,Kazesawa,ゴシック,第二水準ほど以上,,,商用可（確認済み）,Kazesawa フォントは、非常にゆるいライセンスの M+ フォントと、SIL Open Font License のもとに配布されている,,https://kazesawa.github.io/
+066,ねこスプーン,ゴシック,常用・第一水準ほど,,,商用可（確認済み）,商用・非商用を問わず、フォントの使用・改変・ソフトウェアへの埋め込み・同梱・再配布が可能です,,https://inatsuka.com/extra/nekospoon
+067,源真ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,SIL OFL 1.1。商用も制約なし,,https://jikasei.me/font/genshin
+068,源暎モノゴ/モノコード,ゴシック,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-mono-go.html
+069,築豊35ポイントゴチック,ゴシック,記載なし,,,商用可（確認済み）,SILオープンフォントライセンスでの配布なので、商用・個人利用可能です,,https://typographish.booth.pm/items/5466077
+070,つなぎゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,個人・商用にかかわらず無償で使用することができます,,https://mokuzai.booth.pm/items/3885939
+071,新レトロ丸ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,SILオープンフォントライセンスでの配布なので、商用・個人利用可能です,,https://booth.pm/ja/items/4607768
+072,刻ゴシック,ゴシック,記載なし,,,商用可（確認済み）,商用利用・プログラムへの埋め込み,,https://freefonts.jp/font-koku-go.html
+073,さわらびゴシック,ゴシック,記載なし,第一水準2965/2965・第二水準1450/3390,﨑濵邉邊德濱瀨惠,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Sawarabi+Gothic
+074,源暎ラテゴ/ラテミン,ゴシック,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-latin.html
+075,源暎Nuゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,：SIL Open Font License 1.1,,https://okoneya.jp/font/genei-nu-gothic.html
+076,ぼくたちのゴシック2,ゴシック,記載なし,,,商用可（確認済み）,配布元：全て商用利用可（Apache 2.0）,,https://fontopo.com/?p=94
+077,木漏れ日ゴシック,ゴシック,第二水準ほど以上,,,商用可（確認済み）,元の梅フォント：商業的な利用でも自由,,https://modi.jpn.org/font_komorebi-gothic.php
+078,いろはマル,ゴシック,第二水準ほど以上,,,商用可（確認済み）,商用・非商用問わず、広い範囲でお使いいただけます,,https://modi.jpn.org/font_irohamaru.php
+079,白源（HackGen）,ゴシック,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/yuru7/HackGen
+080,新コミック体,ゴシック,記載なし,,,商用可（確認済み）,無料試用版あり商用利用可仮名のみ（漢字・英数字なし） …,,https://font910.jp/font-list/conposite-comic.html
+081,しんばしごちっく,ゴシック,第二水準ほど以上,,,商用可（確認済み）,・源ノ角ゴシックと同じ SIL Open Font License 1.1 のもとで使用することができます,,https://typingart.booth.pm/items/8413749
+082,段太フォント,ゴシック,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず無償で使用可能です｡,,https://yattyann.booth.pm/items/7798024
+083,網走明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,商用利用もご自由に,,https://infiniterainbow.booth.pm/items/7231863
+084,ZENオールド明朝,明朝,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/zen-oldmincho
+085,しっぽり明朝,明朝,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fontdasu.com/shippori-mincho/
+086,BIZ UD明朝,明朝,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/morisawa-biz-ud-mincho/
+087,ひな明朝,明朝,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Hina+Mincho
+088,焚火フォント,明朝,第二水準ほど以上,,,商用可（確認済み）,商用、非商用、同人誌、映像字幕、パッケージ、書籍、雑誌、漫画etc..など特に改変製作者であるfontgraphicへの報告や許諾は必要ござ,,https://fontgraphic.booth.pm/items/2073492
+089,源界明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://flopdesign.booth.pm/items/1028548
+090,ニューテゴミン,明朝,記載なし,第一水準2965/2965・第二水準3390/3390,髙﨑濵鷗德瀨黑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/New+Tegomin
+091,夜永オールド明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,ライセンス：SIL Open Font License 1.1,,https://branch-nuts.booth.pm/items/3489185
+092,築豊初号明朝OFL,明朝,第二水準ほど以上,,,商用可（確認済み）,SILオープンフォントライセンスでの配布なので、商用・個人利用可能です,,https://typographish.booth.pm/items/6419033
+093,コーポレートやわ明,明朝,第二水準ほど以上,,,商用可（確認済み）,商用における目的（ロゴでの使用、販促物での使用、商品への使用など）でもそのままフォントを利用することができます,,https://logotype.jp/corp-yawamin.html
+094,ボトムズ,明朝,第二水準ほど以上,,,商用可（確認済み）,商用にも無償でお使いいただけます,,https://chibadesign.booth.pm/items/5270205
+095,大正活字っぽい？フォントT5,明朝,第二水準ほど以上,,,商用可（確認済み）,商用・R18問わず漫画、イラスト、動画等には普通に使えると思います,作者の書き方は「普通に使えると思います」。心配なら別の書体に,https://nukosuki.booth.pm/items/738177
+096,ほのか明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,無料ダウンロード、漢字付き書体、商用利用可能,,https://font.gloomy.jp/honoka-mincho-dl.html
+097,流線形,明朝,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://booth.pm/ja/items/6383865
+098,幻ノにじみ明朝,明朝,記載なし,,,商用可（確認済み）,商用・非商用問わず使用可能なので、安心してダウンロードしてください,,https://fontna.com/blog/nijimi_mincho.html
+099,うつくし明朝体オールド,明朝,第二水準ほど以上,,,商用可（確認済み）,うつくし明朝体は商用可の日本語書体,,https://booth.pm/ja/items/2296448
+100,しっぽり明朝SS,明朝,第二水準ほど以上,,,商用可（確認済み）,元の「しっぽり明朝」がSIL OFL。配布頁はオープンソースと記載,,https://fontdasu.booth.pm/items/7484480
+101,略字超少明朝ステンシル風,明朝,第二水準ほど以上,,,商用可（確認済み）,SIL Open Font License 1.1の下でご利用できます,,https://nukosuki.booth.pm/items/1919695
+102,源様明朝,明朝,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/ButTaiwan/genyo-font
+103,装甲明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://booth.pm/ja/items/1028555
+104,略字超少明朝穴,明朝,第二水準ほど以上,,,商用可（確認済み）,SIL OPEN FONT LICENSE Version 1.1の下で使用できます,,https://nukosuki.booth.pm/items/1534386
+105,源雲明朝,明朝,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/ButTaiwan/genwan-font
+106,廻募（エモ）,明朝,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://flopdesign.booth.pm/items/1157087
+107,こころ明朝体,明朝,記載なし,,,商用可（確認済み）,商用利用可能です,,https://fontopo.com/?p=520
+108,築豊明朝,明朝,記載なし,,,商用可（確認済み）,SILオープンフォントライセンスでの配布なので、商用・個人利用可能です,,https://typographish.booth.pm/items/4404547
+109,うつくし明朝体,明朝,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://flopdesign.com/freefont/utsukushi-mincho-font.html
+110,字雲（Jigmo）,明朝,第二水準ほど以上,,,商用可（確認済み）,CC0 1.0ライセンス,,https://kamichikoichi.github.io/jigmo
+111,ニュークリア明朝,明朝,記載なし,,,商用可（確認済み）,商用利用もご自由に,,https://infiniterainbow.booth.pm/items/7132951
+112,あおさぎ,明朝,常用・第一水準ほど,,,商用可（確認済み）,フリーフォント/商用利用可能,,https://ymnk-design.booth.pm/items/4742238
+113,刻明朝,明朝,記載なし,,,商用可（確認済み）,IPAフォントライセンスに準じる,,https://freefonts.jp/font-koku-min.html
+114,はんなり明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,商用利用可能です,,https://typingart.net/?p=44
+115,Xano 明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,誰もが自由に無償で利用可（印刷を明記）,,https://www.asahi-net.or.jp/~sd5a-ucd/freefonts/XANO-mincho/
+116,はれのそら明朝,明朝,記載なし,,,商用可（確認済み）,配布元：全て商用利用可（IPAフォントライセンス）,,https://fontopo.com/?p=377
+117,馬酔木明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,改変・再配布・商用利用可（詳細は上記ライセンス参照）,新字を打つと旧字で出る,https://metasta.github.io/asebi/
+118,源暎ちくご明朝,明朝,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-chikumin.html
+119,Oradano 明朝,明朝,常用・第一水準ほど,,,商用可（確認済み）,誰もが自由に無償で利用可（印刷を明記）,,https://www.asahi-net.or.jp/~sd5a-ucd/freefonts/Oradano-Mincho/
+120,さわらび明朝,明朝,記載なし,第一水準2950/2965・第二水準340/3390,髙﨑濵邉邊鷗德廣濱櫻齋齊眞瀨黑惠,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Sawarabi+Mincho
+121,倫明朝,明朝,記載なし,,,商用可（確認済み）,個人・商用を問わず，無料で使えます,,https://rinmincho.pages.dev/
+122,したたる明朝初号,明朝,第二水準ほど以上,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,,https://fontdasu.booth.pm/items/8661997
+123,なぎの,手書き,記載なし,,,商用可（確認済み）,商用利用もOKです,,https://microraptor.booth.pm/items/5010245
+124,モッチーポップ,手書き,記載なし,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fontdasu.com/1750
+125,よもぎフォント,手書き,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Yomogi
+126,Yusei Magic,手書き,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Yusei+Magic
+127,クレー One,手書き,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Klee+One
+128,ZEN紅道,手書き,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/zen-kurenaido
+129,851マカポップ,手書き,第二水準ほど以上,,,商用可（確認済み）,商用利用可,,https://pm85122.onamae.jp/851mkpop.html
+130,ゆずポップ,手書き,常用・第一水準ほど,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,商標登録は不可（記事）,http://black-yuzunyan.lolipop.jp/fonts-yuzu-pop
+131,チョーク体,手書き,第二水準ほど以上,,,商用可（確認済み）,商用場面での利用も無料で報告なしに行え、アプリへの組み込みなどにも利用可能です,,https://font.cutegirl.jp/chalk-font-free.html
+132,あんずもじ2020/等幅2020,手書き,記載なし,,,商用可（確認済み）,規約：商用にも使える。同梱の説明を必ず読む,,https://apricot.ciao.jp/site3-7.html
+133,殴り書きクレヨン,手書き,常用・第一水準ほど,,,商用可（確認済み）,商用利用も可能ですが、可読性・正確性の保証はできないためご注意ください,,http://font.sumomo.ne.jp/font_2.html
+134,ダーツフォント,手書き,常用・第一水準ほど,,,商用可（確認済み）,商用利用OK,,http://www.p-darts.jp/font/dartsfont/
+135,ぴろ字,手書き,常用・第一水準ほど,,,商用可（確認済み）,・商用・非商用・同人利用すべてOK,,https://hhhhhhiroko.booth.pm/items/7719397
+136,KFひま字,手書き,常用・第一水準ほど,,,商用可（確認済み）,KF STUDIOが制作したフォントは基本的に商用・非商用とも無料でお使いいただけます,,https://kfstudio.net/font/kfhimaji
+137,073 TEGUSE,手書き,記載なし,,,商用可（確認済み）,〇商用利用・収益化可能,,https://073-kanakafont.booth.pm/items/5500648
+138,あるぺんフォント フリー版,手書き,教育漢字ほど,,,商用可（確認済み）,非商用・商用を問わずご自由に使用可能です,,https://na77.booth.pm/items/6761565
+139,坂本フリーフォント,手書き,第二水準ほど以上,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,,https://suzuri.jp/c_sakamotomako/digital_products/106535
+140,りいてがきN,手書き,第二水準ほど以上,,,商用可（確認済み）,規約：商用・非商用を問わない,ロゴの商標・意匠登録は不可,https://aoirii.babyblue.jp/font/riitn/index.html
+141,立冬のころに,手書き,第二水準ほど以上,,,商用可（確認済み）,商用利用も可能です,,https://yuu-tsurunohito.booth.pm/items/7555296
+142,お手製Rwiフォント v3.0,手書き,常用・第一水準ほど,,,商用可（確認済み）,旧M+ FONT LICENSEと同じ,,https://rwi.booth.pm/items/4114624
+143,全員集合！ポップ体,手書き,常用・第一水準ほど,,,商用可（確認済み）,商用利用可能（自己責任）、反社会的利用は禁止でお願いします,,https://mikannnoki-font.booth.pm/items/4356584
+144,藍原サインペン フリー版,手書き,教育漢字ほど,,,商用可（確認済み）,広告・デザインなどの商用での利用も可能です,商標登録は不可,https://faraway.booth.pm/items/82611
+145,charifont,手書き,常用・第一水準ほど,,,商用可（確認済み）,・商用・非商用を問わず利用可能です,,https://charlotte-trpg.booth.pm/items/7750377
+146,適当ポエム,手書き,第二水準ほど以上,,,商用可（確認済み）,商用利用が可能で、クレジット表記は不要です,,https://cktrc.booth.pm/items/4806814
+147,オとマの漢字,手書き,記載なし,,,商用可（確認済み）,個人利用・商用利用にかかわらず無償で使用可能です｡,,https://yattyann.booth.pm/items/5916663
+148,やさしさゴシック手書き,手書き,第二水準ほど以上,,,商用可（確認済み）,フリーフォントのやさしさゴシック手書きは、自由にダウンロードし、商用・非商用問わず使用できます,,https://booth.pm/ja/items/4002758
+149,まるふにゃふぉんと,手書き,常用・第一水準ほど,,,商用可（確認済み）,商用も可,商標・意匠登録は不可,https://popucreate.booth.pm/items/7335278
+150,あかずきんポップ,手書き,第二水準ほど以上,,,商用可（確認済み）,License: フリーフォント（商用可）,,https://flopdesign.booth.pm/items/1748058
+151,しろくまフォント,手書き,常用・第一水準ほど,,,商用可（確認済み）,個人・商用利用ともに無料で利用できます,ロゴの商標登録は不可,https://lazypolarbear.com/entry/font-shirokuma
+152,ピグモ00,手書き,第二水準ほど以上,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/pigmo
+153,夜の手書きフォント,手書き,教育漢字ほど,,,商用可（確認済み）,【無料・商用可】夜の手書きフォント Yorutegaki,,https://gnash15.booth.pm/items/6661424
+154,チョークS,手書き,第二水準ほど以上,,,商用可（確認済み）,商用場面での利用も無料で報告なしに行え、アプリへの組み込みなどにも利用可能です,,https://font.cutegirl.jp/chalk-s.html
+155,kawaii手書き文字,手書き,常用・第一水準ほど,,,商用可（確認済み）,個人/商用にかかわらず、無料でフォントをお使いいただけます,,https://font.spicy-sweet.com/
+156,ほそふわフォント,手書き,常用・第一水準ほど,,,商用可（確認済み）,商用可,,https://huwahuwa.ff-design.net/%e3%81%bb%e3%81%9d%e3%81%b5%e3%82%8f%e3%83%95%e3%82%a9%e3%83%b3%e3%83%88
+157,夜すがら手書きフォント,手書き,教育漢字ほど,,,商用可（確認済み）,こちらのフォントは商用・非商用問わず無償ですが、,,https://booth.pm/ja/items/2801268
+158,しょかきペン体楷行草,手書き,教育漢字ほど,,,商用可（確認済み）,画像素材の一部として使用し、配布することは商用・非商用問わず可能です,,https://shokaki.booth.pm/items/4543906
+159,細鳴りフォント,手書き,第二水準ほど以上,,,商用可（確認済み）,SIL Open Font License 1.1,,https://alwaysnarisozai.booth.pm/items/4969666
+160,エビハラのくせ字,手書き,記載なし,,,商用可（確認済み）,・商用利用もOKです（同人も可）,,https://booth.pm/ja/items/3965615
+161,851チカラヅヨク,手書き,常用・第一水準ほど,,,商用可（確認済み）,商用利用可,,https://pm85122.onamae.jp/851ch-dz.html
+162,クラフト明朝,手書き,常用・第一水準ほど,,,商用可（確認済み）,個人・商用問わず無料でご使用いただけます,,https://booth.pm/ja/items/3308018
+163,無心フォント,手書き,第二水準ほど以上,,,商用可（確認済み）,商用、非商用問わずご自由にどうぞ,,https://modi.jpn.org/font_mushin.php
+164,仕事メモ書き/遊びメモ書き,手書き,記載なし,,,商用可（確認済み）,・ 商用利用可能です,,http://font.sumomo.ne.jp/shigoto.html
+165,しょかき楷月,手書き,教育漢字ほど,,,商用可（確認済み）,画像素材の一部として使用し、配布することは商用・非商用問わず可能です,,https://booth.pm/ja/items/1799480
+166,こよみゆる,手書き,常用・第一水準ほど,,,商用可（確認済み）,・商用利用可能です,,https://iki-font.booth.pm/items/8185365
+167,ふい字,手書き,第二水準ほど以上,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,,https://www.vector.co.jp/soft/data/writing/se337659.html
+168,みかちゃん,手書き,第二水準ほど以上,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,,https://www.vector.co.jp/soft/data/writing/se207702.html
+169,じゆうちょうフォント,手書き,第二水準ほど以上,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,,https://yokutobanaitori.web.fc2.com/tegakifont.html
+170,不知火,毛筆,教育漢字ほど,,,商用可（確認済み）,無償利用・商用利用問わず、自由にご使用いただけます,,https://suzumi-bato.booth.pm/items/7666814
+171,佑字,毛筆,記載なし,第一水準2965/2965・第二水準3390/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Yuji+Syuku
+172,衡山毛筆フォント,毛筆,第二水準ほど以上,,,商用可（確認済み）,商用利用可能でロゴ等へもご利用いただけます,,https://opentype.jp/kouzanmouhitufont.htm
+173,はなぞめフォント,毛筆,第二水準ほど以上,,,商用可（確認済み）,規約：商用利用を許可,文字が主体の制作物の販売は不可。LINE絵文字不可,http://www.asterism-m.com/font/hanazomefont/
+174,ポッタ One,毛筆,記載なし,第一水準2965/2965・第二水準3390/3390,髙﨑濵鷗德瀨黑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/go108go/Potta
+175,りいてがき筆,毛筆,第二水準ほど以上,,,商用可（確認済み）,規約：商用・非商用を問わない,ロゴの商標・意匠登録は不可,http://aoirii.babyblue.jp/font/riitf/index.html
+176,藍原筆文字楷書,毛筆,教育漢字ほど,,,商用可（確認済み）,"width=device-width, user-scalable=yes, maximum-scale=1.0, minimum-scal",,https://faraway.work/font.html
+177,があた草書,毛筆,常用・第一水準ほど,,,商用可（確認済み）,このフォントは商用問わず自由に使用・改造・再配布できますが全て無保証とします,一部のかなが変体仮名で出る,https://nukosuki.booth.pm/items/318557
+178,おつとめフォント,毛筆,第二水準ほど以上,,,商用可（確認済み）,商用利用も可能です,,https://font.sleepcows.com/
+179,しょかきうたげ,毛筆,教育漢字ほど,,,商用可（確認済み）,販売頁の規約：商用・非商用を問わない（無料版あり）,略字・俗字が多い。人名は字の形を確認,https://shokaki.hatenablog.jp/entry/2019/08/06/172131
+180,珊瑚,ドット,第二水準ほど以上,,,商用可（確認済み）,個人利用、商用利用に関わらず、使用用途を問わず無料で利用することができます,,https://tanukifont.com/sango
+181,ドットゴシック16,ドット,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/DotGothic16
+182,マルモニカ,ドット,第二水準ほど以上,,,商用可（確認済み）,マルモニカ【無料・商用利用可】,,https://00ff.booth.pm/items/2958237
+183,ころまめ,ドット,第二水準ほど以上,,,商用可（確認済み）,個人でも商用でも無料で使えます,,https://midori-t.booth.pm/items/9035201
+184,PixelGameFontJP-Futogo,ドット,記載なし,,,商用可（確認済み）,個人・商用問わず、無料でご利用いただけます！,,https://take8jp.booth.pm/items/9128548
+185,PixelMplus,ドット,第二水準ほど以上,,,商用可（確認済み）,M+ FONT LICENSE。商業利用も自由,,https://itouhiro.hatenablog.com/entry/20130602/font
+186,横浜ドット,ドット,教育漢字ほど,,,条件つきで商用可,Xで @sakujitetsu をフォローするか、公開時の投稿をリポスト,商標・意匠・著作権の登録は不可,https://typingart.booth.pm/items/6277569
+187,マルモニ改変,ドット,記載なし,,,商用可（確認済み）,.ttfファイルを同梱してのゲームリリースや、商用利用も可能です,,https://rwi.booth.pm/items/7302005
+188,レシートフォント,ドット,常用・第一水準ほど,,,商用可（確認済み）,商用利用可能（自己責任）、反社会的利用禁止でお願いします,,https://mikannnoki-font.booth.pm/items/6128508
+189,縁架ドットゴシック24,ドット,教育漢字ほど,,,商用可（確認済み）,商用利用可・フリーフォントです,,https://enthiesia.booth.pm/items/6784825
+190,縁架ドット明朝24,ドット,教育漢字ほど,,,商用可（確認済み）,商用利用可・フリーフォントです,,https://enthiesia.booth.pm/items/6784922
+191,でんきチップ,ドット,常用・第一水準ほど,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/hicchicc/x8y12pxDenkiChip
+192,レゲエ One,デザイン,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/fontworks-fonts/Reggae
+193,ロックンロール One,デザイン,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/fontworks-fonts/RocknRoll
+194,ランパート One,デザイン,第二水準ほど以上,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Rampart+One
+195,トレイン One,デザイン,第二水準ほど以上,第一水準2965/2965・第二水準0/3390,髙﨑濵邉邊鷗德澤廣濱櫻齋齊眞瀨黑惠,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Train+One
+196,マメロン,デザイン,記載なし,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/mamelon/index.html
+197,ポプらむ☆キウイ,デザイン,常用・第一水準ほど,,,商用可（確認済み）,"ライセンスはSIL Open Font License, Version 1.1に基づいています",,http://www.kiwi-kawagoto.com/poprumkiwi/index.html
+198,ラノベPOP V2,デザイン,記載なし,,,商用可（確認済み）,License: フリーフォント（商用可）,,https://booth.pm/ja/items/2328262
+199,けいふぉんと！,デザイン,記載なし,,,商用可（確認済み）,商用利用については特に制限しておりませんが、,,http://font.sumomo.ne.jp/font_1.html
+200,解星 特ミン,デザイン,記載なし,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Kaisei+Tokumin
+201,解星 デコール,デザイン,記載なし,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Kaisei+Decol
+202,コロージョンM,デザイン,第二水準ほど以上,,,商用可（確認済み）,商用にも無償でお使いいただけます,,https://chibadesign.booth.pm/items/8708512
+203,コーポレート・ロゴ,デザイン,第二水準ほど以上,,,商用可（確認済み）,商用目的でのフォント利用について,,https://logotype.jp/corporate-logo-font-dl.html
+204,ほのかアンティーク角,デザイン,第二水準ほど以上,,,商用可（確認済み）,無料ダウンロード、漢字付き書体、商用利用可能,,https://font.gloomy.jp/honoka-antique-kaku-dl.html
+205,バナナスリップplus,デザイン,常用・第一水準ほど,,,商用可（確認済み）,商用利用可・商標登録不可,商標登録は不可,https://ymnk-design.com/%e3%83%90%e3%83%8a%e3%83%8a%e3%82%b9%e3%83%aa%e3%83%83%e3%83%97
+206,廻想体 ネクスト UP,デザイン,常用・第一水準ほど,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/kaiso
+207,チーズゴシック,デザイン,第二水準ほど以上,,,商用可（確認済み）,• 商用利用 可,アプリ組み込み・ウェブフォント不可（記事）,https://nippori30.booth.pm/items/4159437
+208,ほのか新アンティーク丸,デザイン,第二水準ほど以上,,,商用可（確認済み）,無料ダウンロード、漢字付き書体、商用利用可能,,https://font.gloomy.jp/honoka-antique-maru-dl.html
+209,シャープ旧ロゴ ver.3,デザイン,常用・第一水準ほど,,,商用可（確認済み）,商用可能（自己責任）、反社会的利用禁止でお願いします,,https://mikannnoki-font.booth.pm/items/1648901
+210,源暎アンチック,デザイン,第二水準ほど以上,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-antique.html
+211,ZENアンチック/アンチックS,デザイン,記載なし,第一水準2965/2965・第二水準3390/3390,鷗,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://github.com/googlefonts/zen-antique
+212,カットガラスG,デザイン,第二水準ほど以上,,,商用可（確認済み）,私用・商用に無償でお使いいただけます,,https://chibadesign.booth.pm/items/5313709
+213,ぎっしりフォント,デザイン,教育漢字ほど,,,商用可（確認済み）,商用・個人利用を問わずロゴやポスターに使えるTrueType形式のフリーフォントです,,https://keisukechiba.booth.pm/items/4652044
+214,切絵字,デザイン,常用・第一水準ほど,,,商用可（確認済み）,・WEBサイト、印刷物、映像への利用は個人、商用問わずＯＫですが、商標権などの権利を,,https://fub.booth.pm/items/2449888
+215,けいなんポップ体JP,デザイン,第二水準ほど以上,,,商用可（確認済み）,このフォントに関しては、SIL Open Font License1.1の下で公開します,,https://mikannnoki-font.booth.pm/items/7106424
+216,晩秋レトロミン,デザイン,教育漢字ほど,,,商用可（確認済み）,無償利用・商用利用問わず、自由にご使用いただけます,,https://suzumi-bato.booth.pm/items/4674383
+217,異世明・異世ゴ,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://flopdesign.booth.pm/items/2291468
+218,絶叫ボレロ,デザイン,記載なし,,,商用可（確認済み）,商用利用もご自由に,,https://infiniterainbow.booth.pm/items/6860577
+219,タイムマシンわ号,デザイン,記載なし,,,商用可（確認済み）,商用・非商用いずれでもお使い頂けます,,https://modi.jpn.org/font_timemachine-wa.php
+220,継ぎ接ぎぱっち,デザイン,教育漢字ほど,,,商用可（確認済み）,個人利用から商用利用まで自由に使用可能です,,https://vo8ov.booth.pm/items/6541636
+221,きなりゴシック mini,デザイン,教育漢字ほど,,,商用可（確認済み）,■mini版も商用利用可能,,https://ymnk-design.com/きなりゴシック/
+222,SY図あミン,デザイン,記載なし,,,商用可（確認済み）,縦書き可、商用利用可、再配布・改変可,,https://cheapslumber.booth.pm/items/3881821
+223,ユムール,デザイン,常用・第一水準ほど,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/humour/
+224,瞬きノ明朝,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://flopdesign.booth.pm/items/3793828
+225,瀞ノグリッチ黒体/明朝,デザイン,第二水準ほど以上,,,商用可（確認済み）,商用利用可,一部の字が欠けている（記事）,https://microraptor.booth.pm/items/3041172
+226,解星 オプティ,デザイン,記載なし,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Kaisei+Opti
+227,解星 春の海,デザイン,記載なし,第一水準2965/2965・第二水準3390/3390,﨑,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fonts.google.com/specimen/Kaisei+HarunoUmi
+228,やさしさアンチック,デザイン,記載なし,,,商用可（確認済み）,フリーフォントのやさしさアンチックは、自由にダウンロードし、商用・非商用問わず使用できます,,https://fontna.com/blog/yasashisaAntique.html
+229,しっぽりアンチック,デザイン,第二水準ほど以上,第一水準2965/2965・第二水準3386/3390,なし,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,,https://fontdasu.com/1460
+230,GL-ノバンチカ源,デザイン,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/Gutenberg-Labo/GL-NovantiquaMinamoto
+231,びぜんアンチック,デザイン,記載なし,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/download.html
+232,オとマのペ,デザイン,教育漢字ほど,第一水準240/2965・第二水準0/3390,髙﨑濵邉邊祐鷗德澤廣濱櫻齋齊眞瀨黑惠,商用可（確認済み）,npmの公開版に同梱の SIL OFL 1.1,"Google Fonts版は漢字240字だけ。配布元の版は1,026字（記事）",https://github.com/Gutenberg-Labo/Otomanopee
+233,ふぉんとうは怖い明朝体,デザイン,記載なし,,,商用可（確認済み）,また商用・非商用問わず使用可能なので、安心してダウンロードして下さい,,https://fontna.com/blog/fonthakowai.html
+234,源暎ぽっぷる,デザイン,記載なし,,,商用可（確認済み）,源暎フォント共通：SIL OFL 1.1。制作物は有償・無償を問わない,,https://okoneya.jp/font/genei-pople.html
+235,どきどきファンタジア,デザイン,常用・第一水準ほど,,,商用可（確認済み）,□あらゆる商用・デザイン用途（印刷物・ゲーム・うちわ文字・アプリ・映像・動画・ロゴ・同人作品）に使用できる、オープンソースの書体になります,,https://flopdesign.booth.pm/items/4106184
+236,ポプらむ☆キュート,デザイン,常用・第一水準ほど,,,商用可（確認済み）,：商用可,,https://moji-waku.com/poprumcute/index.html
+237,零ゴシック,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人利用・商用利用にかかわらず、無償で使用することができます,,https://flopdesign.booth.pm/items/2658538
+238,瀞ノクーゲル黒体/明朝,デザイン,第二水準ほど以上,,,記事の記載のみ,配布元の頁を開けなかった,,https://github.com/amazusa/ToronoKugel
+239,金畫字（キンカクジ）,デザイン,第二水準ほど以上,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/kinkaku/index.html
+240,トガリテ,デザイン,記載なし,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/togalite/
+241,ロンドB スクエア,デザイン,記載なし,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/ronde/
+242,マキナス 4,デザイン,記載なし,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/makinas/
+243,鉄瓶ゴシック,デザイン,記載なし,,,商用可（確認済み）,また商用・非商用問わず使用可能なので、安心してダウンロードして下さい,,https://booth.pm/ja/items/3970314
+244,コーポレート・ロゴ丸,デザイン,第二水準ほど以上,,,商用可（確認済み）,本フォントファイルは、源ノ角ゴシックと同じSIL Open Font License 1.1のもとで利用でき、商用場面での利用も可能です,,https://logotype.jp/font-corpmaru.html
+245,にくまる,デザイン,記載なし,,,商用可（確認済み）,商用・非商用問わず使用可能なので、安心してダウンロードしてください,,https://booth.pm/ja/items/4571432
+246,ニコモジ＋,デザイン,第二水準ほど以上,,,記事の記載のみ,配布元の頁に商用の記載が見つからない,,https://nicofont.pupu.jp/
+247,吐き溜,デザイン,第二水準ほど以上,,,商用可（確認済み）,印刷物に加工して販売も可,商用は、なるべく作者へ報告か表記,http://www.ankokukoubou.com/font/hakidame.htm
+248,ビルの谷間と高架下,デザイン,教育漢字ほど,,,条件つきで商用可,Xで作者をフォロー（記事の記載。配布頁の本文では未確認）,"漢字 約1,000字。商標・意匠・著作権の登録は不可",https://booth.pm/ja/items/5199816
+249,図電ピッピ,デザイン,記載なし,,,商用可（確認済み）,（商用可）／ライセンス詳細は▶︎,,https://moji-waku.com/zudenpippi/
+250,キリバリ,デザイン,第二水準ほど以上,,,商用可（確認済み）,・個人・商用を問わず無料で使えます（同人誌、動画、配信、ゲーム、グッズなど）,,https://yatai-eureka.booth.pm/items/8889398
+251,わたあめ,デザイン,記載なし,,,商用可（確認済み）,"SIL Open Font License, Version 1.1（SIL Open Font License 1.1）の下で提供されます",,https://torisippo.booth.pm/items/8788388
+252,冒険ゴシック,デザイン,記載なし,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、動画・サムネイル・ゲーム等への組み込みなどご自由にご利用ください,,https://lavsic.booth.pm/items/8614459
+253,侵食明朝,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、動画・サムネイル・ゲーム等への組み込みなどご自由にご利用ください,,https://lavsic.booth.pm/items/8571086
+254,怪聞書,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、動画・サムネイル・ゲーム等への組み込みなどご自由にご利用ください,,https://lavsic.booth.pm/items/8356578
+255,白光明朝,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、動画・サムネイル・ゲーム等への組み込みなどご自由にご利用ください,,https://lavsic.booth.pm/items/8292561
+256,黒華明朝,デザイン,第二水準ほど以上,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、動画・サムネイル・ゲーム等への組み込みなどご自由にご利用ください,,https://lavsic.booth.pm/items/8271642
+257,スミカク,デザイン,教育漢字ほど,,,商用可（確認済み）,【通常版】スミカク(商用利用可),,https://845-fonts.booth.pm/items/8183402
+258,雨墨ゴシック,デザイン,記載なし,,,商用可（確認済み）,個人・商用にかかわらず無償で使用可能で、動画・サムネイル・ゲーム等への組み込みなどご自由にご利用ください,,https://lavsic.booth.pm/items/6764266

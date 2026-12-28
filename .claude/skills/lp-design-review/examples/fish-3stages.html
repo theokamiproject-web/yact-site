@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>練習：魚の影絵 3段階</title>
+<style>
+:root{--sea:#0B1F3A;--c:#A9B6CA;--paper:#F3EEE3}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--sea);color:var(--paper);font-family:"Noto Sans CJK JP",sans-serif;padding:16px}
+h1{font-size:17px;font-weight:700;margin-bottom:8px}
+.lane{position:relative;height:120px;border-top:1px solid #2A4468;overflow:hidden}
+.lane p{position:absolute;left:0;top:6px;font-size:13px;color:#A9B6CA}
+.fish{position:absolute;top:44px;left:0;width:120px;height:48px}
+.fish svg{width:100%;height:100%;overflow:visible;display:block}
+/* 段階1 固い：1枚の絵を等速で横に動かし、上下に揺らすだけ */
+.s1{animation:cross 10s linear infinite}
+.s1 svg{animation:bob1 1s ease-in-out infinite alternate}
+@keyframes cross{from{transform:translateX(380px)}to{transform:translateX(-140px)}}
+@keyframes bob1{to{transform:translateY(-6px)}}
+.s2,.s3{animation:cross 10s linear infinite}
+@media (prefers-reduced-motion:reduce){.fish,.fish svg{animation:none!important}}
+</style></head><body>
+<h1>練習：魚の影絵 3段階（固い → なめらか → 生きている）</h1>
+<div class="lane"><p>1 固い：1枚の絵が滑って上下に揺れる</p><div class="fish s1"><svg viewBox="0 0 120 48"><path fill="#A9B6CA" d="M8 24C18 12 44 10 66 16 78 19 86 22 92 24 86 26 78 29 66 32 44 38 18 36 8 24Z M88 24L114 8 108 24 114 40Z"/></svg></div></div>
+<div class="lane"><p>2 なめらか：背骨の曲線で体全体が同じ幅でしなる</p><div class="fish s2"><svg viewBox="0 0 120 48" id="f2"></svg></div></div>
+<div class="lane"><p>3 生きている：尾ほど大きく振れ、ひれが遅れ、加速と滑走がある</p><div class="fish s3"><svg viewBox="0 0 120 48" id="f3"></svg></div></div>
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var NS='http://www.w3.org/2000/svg',C='#A9B6CA',BG='#0B1F3A';
+  function mk(svg,tag,a){var e=document.createElementNS(NS,tag);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+  function f(v){return Math.round(v*100)/100;}
+  function lerp(k,s){if(s<=k[0][0])return k[0][1];for(var i=1;i<k.length;i++)if(s<=k[i][0]){var a=k[i-1],b=k[i],t=(s-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*t;}return k[k.length-1][1];}
+  // 体の半幅（頭は丸く、胴が太く、尾柄で細る）
+  var HW=[[0,6.2],[.05,8.2],[.15,9.6],[.35,10],[.6,6.5],[.82,2.6],[1,1.6]];  /* 先端も幅を持たせ、下の丸い頭とつなぐ */
+  function body(spine,N){var top=[],bot=[];for(var i=0;i<=N;i++){var s=i/N,p=spine(s),q=spine(Math.min(1,s+.01)),r=spine(Math.max(0,s-.01)),dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,h=lerp(HW,s);top.push([p[0]+nx*h,p[1]+ny*h]);bot.push([p[0]-nx*h,p[1]-ny*h]);}
+    var hp=spine(0),hq=spine(.04),ha=Math.atan2(hq[1]-hp[1],hq[0]-hp[0]),hr=lerp(HW,0),cap='';for(var k=1;k<12;k++){var a=ha-Math.PI/2-Math.PI*k/12;cap+='L'+f(hp[0]+hr*Math.cos(a))+' '+f(hp[1]+hr*Math.sin(a));}
+    return 'M'+top.map(function(p){return f(p[0])+' '+f(p[1]);}).join('L')+'L'+bot.reverse().map(function(p){return f(p[0])+' '+f(p[1]);}).join('L')+cap+'Z';}  /* 頭は半円で丸く閉じる */
+  function tail(e,ang,sz){var pts=[[0,-1.6],[9,-9],[20,-16],[15,-5],[12,0],[15,5],[20,16],[9,9],[0,1.6]].map(function(v){var c=Math.cos(ang),s=Math.sin(ang);return [e[0]+sz*(v[0]*c-v[1]*s),e[1]+sz*(v[0]*s+v[1]*c)];});
+    var d='M'+f(pts[0][0])+' '+f(pts[0][1]);for(var k=1;k<9;k+=2)d+='Q'+f(pts[k][0])+' '+f(pts[k][1])+' '+f(pts[k+1][0])+' '+f(pts[k+1][1]);return d+'Z';}
+  // 段階2：振れ幅が一定（体全体が同じだけ揺れる）＝ヘビのように見える
+  var s2=document.getElementById('f2'),b2=mk(s2,'path',{fill:C}),t2=mk(s2,'path',{fill:C});
+  function draw2(t){var sp=function(s){return [8+82*s,24+3*Math.sin(2*Math.PI*1.0*s-2*Math.PI*t/0.8)];};b2.setAttribute('d',body(sp,40));var e=sp(1),e2=sp(.96);t2.setAttribute('d',tail(e,Math.atan2(e[1]-e2[1],e[0]-e2[0]),1));}
+  // 段階3：
+  //  ・振れ幅は頭でほぼ0、尾で最大（体の後ろ1/3で振る型）。体に乗る波は約0.5（アジ・サバ型は半波まで）
+  //  ・尾びれは尾柄より1/4周期遅れて、最大25°しなる（遅れてついてくる動き）
+  //  ・胸びれは別のゆっくりした周期で小さく羽ばたく（二次的な動き）
+  //  ・2回強く振って加速 → 1.2秒滑走（振れ幅が減る）を繰り返す
+  //  ・頭の向きが体のうねりに少し遅れて左右に向く（進路のゆらぎ）
+  var s3=document.getElementById('f3'),b3=mk(s3,'path',{fill:C}),pfBg=mk(s3,'path',{fill:'none',stroke:BG,'stroke-width':1.4,'stroke-linejoin':'round'}),pf=mk(s3,'path',{fill:C}),t3=mk(s3,'path',{fill:C}),df=mk(s3,'path',{fill:C}),eye=mk(s3,'circle',{r:1.1,fill:BG});
+  var AMP=[[0,.3],[.3,.6],[.55,1.8],[.8,4.4],[1,6.2]],T=.7,BURST=2,GL=1.2,CYC=BURST*T+GL;
+  function env(t){var u=t%CYC,k=BURST*T;if(u<k)return 1;var v=(u-k)/GL;return .25+.75*(.5+.5*Math.cos(2*Math.PI*v));}
+  function draw3(t){var E=env(t),ph=2*Math.PI*t/T;
+    var sp=function(s){return [8+82*s,24+E*lerp(AMP,s)*Math.sin(2*Math.PI*.5*s-ph)];};
+    b3.setAttribute('d',body(sp,40));
+    var e=sp(1),e2=sp(.95),base=Math.atan2(e[1]-e2[1],e[0]-e2[0]),lag=E*.44*Math.sin(2*Math.PI*.5-ph-Math.PI/2);
+    t3.setAttribute('d',tail(e,base+lag,1.05));
+    var d0=sp(.3),d1=sp(.48);df.setAttribute('d','M'+f(d0[0])+' '+f(d0[1]-9)+'Q'+f(d0[0]+6)+' '+f(d0[1]-17)+' '+f(d1[0]+2)+' '+f(d1[1]-10)+'Z');
+    var pa=.45+.3*Math.sin(2*Math.PI*t/1.6),c0=sp(.2),pd='M'+f(c0[0])+' '+f(c0[1]+2)+'Q'+f(c0[0]+9*Math.cos(pa-.4))+' '+f(c0[1]+2+9*Math.sin(pa-.4))+' '+f(c0[0]+13*Math.cos(pa))+' '+f(c0[1]+2+13*Math.sin(pa))+'Q'+f(c0[0]+8)+' '+f(c0[1]+6)+' '+f(c0[0]+7)+' '+f(c0[1]+3)+'Z';pfBg.setAttribute('d',pd);pf.setAttribute('d',pd);  /* 胸びれ：体と重なる所は地の色で縁取って切れ目を作る。周期1.6秒は尾(0.7秒)と整数比にしない */
+    var h=sp(.06);eye.setAttribute('cx',f(h[0]+1.5));eye.setAttribute('cy',f(h[1]-2.5));
+    s3.style.transform='rotate('+f(-E*3*Math.sin(ph-1.2))+'deg)';}
+  var t0=performance.now();function loop(ts){if(window.__manual)return;var t=(ts-t0)/1000;draw2(t);draw3(t);requestAnimationFrame(loop);}
+  draw2(0);draw3(0);requestAnimationFrame(loop);
+  window.__draw=function(t){draw2(t);draw3(t);};window.__manual=false;
+})();
+</script></body></html>
