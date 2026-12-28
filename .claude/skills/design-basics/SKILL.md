@@ -56,7 +56,7 @@ description: 題字・ロゴの造形と、印刷物（チラシ・表紙・ポ�
 - `references/margin-grid.md` … 版面・余白・グリッド（JLReq、8の倍数）／`type-setting.md` … 本文の文字組み（和文と欧文の違い、ウェブの落とし穴）／`hierarchy-spacing.md` … ジャンプ率・余白の近接と、依頼者の過去の指摘との対応
 - `references/lettering-logo.md` … 題字とロゴの造形（光学補正、改変手法、縮小・反転検証）／`logo-making.md` … ロゴを一から作る工程（連想20語→ラフ30→3→清書→検証）、捨てる基準／`block-kanji.md` … **塊の作字**（書体を使わず太い画・一定の細い隙間・丸・線の束で漢字を組む。105点の実測値、道具 `scripts/block_kanji.py`）
 - `references/color.md` … 配色（WCAG、色覚の多様性と模擬、OKLCH、5色の役割と面積、印刷の総インキ量）
-- `references/latin-fonts.md` … 欧文書体（使用条件を確かめた147書体、題字の見本12書体と合わせる和文、最小サイズを測る `scripts/thin_stroke.py`、決まり）／`references/three-d.md` … Blender で舞台セット・立体文字を作る（用意、時間、手順、つまずき。道具箱は `scripts/lib3d.py`）
+- `references/japanese-fonts.md` … **日本語の無料書体**258の使用条件、公演ジャンル別の候補、髙・﨑が出る書体。題名と出演者名の字が全部ある書体だけで見本を作る `scripts/jp_font.py`／`references/latin-fonts.md` … 欧文書体（使用条件を確かめた147書体、題字の見本12書体と合わせる和文、最小サイズを測る `scripts/thin_stroke.py`、決まり）／`references/three-d.md` … Blender で舞台セット・立体文字を作る（用意、時間、手順、つまずき。道具箱は `scripts/lib3d.py`）
 - `references/photo.md` … 写真（解像度、三分割と視線の空き、文字の重ねとスクリム、2色化）
 - `references/reel.md` … **告知動画15〜30秒**（長さ・カット・文字の秒数の基準、作る順、点検 `scripts/reel_check.py`、見本 `examples/reel/`、素材サイトの使用条件）
 - `references/sns.md` … SNS画像（Instagram・X・ストーリーズ・リールのサイズ、隠れる範囲、文字の大きさの逆算）
