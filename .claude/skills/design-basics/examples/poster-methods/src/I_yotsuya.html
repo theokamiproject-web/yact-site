@@ -1,0 +1,64 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8">
+<!-- 版面表（練習I「東海道四谷怪談」：和の派手。墨・朱・金）
+  判型 1080×1528（1.41）／紙面端 48
+  構図：左の列（幅380）に朱と墨のうろこ模様、その上に白い筆の題名を縦に／右に大きな提灯（650×860）の中に幽霊の写真（墨×燃える橙）／金の花火3つ／提灯の下に千社札の出演者4枚／下に墨の帯と金の日付
+  文字サイズ：題名 約300（画像、幅470で提灯に少しかかる）／東海道 44／千社札 30／日付 72／情報 28・20
+  余白の段階：16／32／48
+  配色：墨 #0e0b0b／朱 #d8231a／金 #e8b83a／白 #fff6e8／橙 #ff6a2a（写真の明部だけ）
+-->
+<style>
+@font-face{font-family:SB;src:url(ShipporiB1_800.ttf)}
+@font-face{font-family:ZK;src:url(ZenKaku700.ttf);font-weight:700}
+@font-face{font-family:ZK;src:url(ZenKaku400.ttf);font-weight:400}
+@font-face{font-family:AB;src:url(ArchivoBlack.ttf)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1528px;position:relative;overflow:hidden;background:#0e0b0b;color:#fff6e8;font-family:ZK,sans-serif}
+.uroko{position:absolute;left:0;top:0;width:380px;height:1300px;
+  background:conic-gradient(from 150deg at 50% 0,#d8231a 0 60deg,transparent 0) 0 0/90px 78px,
+             conic-gradient(from 150deg at 50% 0,#d8231a 0 60deg,transparent 0) 45px 39px/90px 78px,#0e0b0b}
+.uroko:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,11,0) 60%,#0e0b0b)}
+.title{position:absolute;left:0px;top:40px;width:470px;filter:drop-shadow(8px 8px 0 #0e0b0b)}
+.tokaido{position:absolute;left:28px;top:60px;writing-mode:vertical-rl;font-family:SB;font-size:44px;color:#e8b83a;letter-spacing:.2em}
+/* 提灯 */
+.lantern{position:absolute;left:400px;top:150px;width:640px;height:860px}
+.lantern .body{position:absolute;left:0;top:70px;width:640px;height:720px;border-radius:50%/50%;overflow:hidden;background:#120606;
+  box-shadow:0 0 120px 30px rgba(255,106,42,.45)}
+.lantern .body img{width:100%;height:100%;object-fit:cover}
+.lantern .ribs{position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(14,11,11,0) 0 52px,rgba(14,11,11,.55) 52px 58px)}
+.lantern .cap{position:absolute;left:150px;width:340px;height:80px;background:#0e0b0b;border:6px solid #e8b83a;border-radius:10px}
+.lantern .cap.t{top:20px}.lantern .cap.b{bottom:20px}
+.lantern .kan{position:absolute;left:300px;top:-60px;width:40px;height:90px;border:6px solid #e8b83a;border-radius:20px 20px 0 0;border-bottom:none}
+.mon{position:absolute;left:220px;top:300px;width:200px;height:200px;border-radius:50%;border:8px solid #d8231a;display:flex;align-items:center;justify-content:center;font-family:SB;font-size:130px;color:#d8231a;opacity:.0}
+svg.deco{position:absolute;left:0;top:0;width:1080px;height:1528px}
+/* 千社札 */
+.fuda{position:absolute;top:1030px;right:48px;display:flex;gap:16px;flex-direction:row-reverse}
+.fuda p{width:80px;height:240px;background:#fff6e8;color:#0e0b0b;border:5px solid #0e0b0b;outline:4px solid #e8b83a;writing-mode:vertical-rl;font-family:SB;font-size:30px;display:flex;align-items:center;justify-content:center;letter-spacing:.08em}
+.fuda p:nth-child(2n){transform:rotate(3deg)}.fuda p:nth-child(2n+1){transform:rotate(-2deg)}
+.fuda p.red{background:#d8231a;color:#fff6e8}
+.band{position:absolute;left:0;right:0;bottom:0;height:220px;background:#d8231a;border-top:8px solid #e8b83a;display:flex;align-items:center;justify-content:space-between;padding:0 48px}
+.band .d{font-family:AB;font-size:72px;line-height:1;color:#fff6e8;white-space:nowrap;text-shadow:5px 5px 0 #0e0b0b}
+.band .d small{font-family:ZK;font-weight:700;font-size:30px;margin:0 6px;color:#0e0b0b;text-shadow:none}
+.band .v{text-align:right;font-size:28px;font-weight:700;line-height:1.4;white-space:nowrap;color:#fff6e8}
+.band .v span{display:block;font-size:20px;font-weight:400;line-height:1.6;margin-top:6px}
+.kick{position:absolute;left:48px;top:1225px;font-family:SB;font-size:30px;color:#e8b83a;letter-spacing:.06em}
+</style></head><body>
+<div class="uroko"></div>
+<svg class="deco" id="deco"></svg>
+<div class="lantern"><div class="kan"></div><div class="body"><img src="ghost_d.png" alt=""><div class="ribs"></div></div><div class="cap t"></div><div class="cap b"></div></div>
+<img class="title" src="title.png" alt="四谷怪談">
+<p class="tokaido">東海道</p>
+<div class="fuda"><p class="red">お岩</p><p>伊右衛門</p><p>直助</p><p class="red">お袖</p></div>
+<p class="kick">劇団ほしまつり 夏の怪談興行</p>
+<div class="band"><p class="d">2027.8.13<small>金</small>–15<small>日</small></p><p class="v">港町市民会館 ホール<span>全席自由 2,500円／開演 19:00<br>作 鶴屋南北／脚色・演出 夏目 しずく</span></p></div>
+<script>
+let seed=3; const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const svg=document.getElementById('deco');
+function fire(cx,cy,R,c,n){let g='';for(let i=0;i<n;i++){const a=i*2*Math.PI/n+rnd()*.1,r1=R*(.25+rnd()*.1),r2=R*(.8+rnd()*.25);
+  g+=`<line x1="${cx+r1*Math.cos(a)}" y1="${cy+r1*Math.sin(a)}" x2="${cx+r2*Math.cos(a)}" y2="${cy+r2*Math.sin(a)}" stroke="${c}" stroke-width="${4+rnd()*3}" stroke-linecap="round"/>`;
+  g+=`<circle cx="${cx+(r2+12)*Math.cos(a)}" cy="${cy+(r2+12)*Math.sin(a)}" r="${3+rnd()*4}" fill="${c}"/>`}
+  svg.insertAdjacentHTML('beforeend',g)}
+fire(960,120,130,'#e8b83a',28); fire(470,1080,110,'#e8b83a',24); fire(860,1100,70,'#d8231a',18); fire(1040,560,90,'#d8231a',20);
+// 火の粉
+for(let i=0;i<60;i++){const x=380+rnd()*700,y=rnd()*1290; if(x>420&&x<1020&&y>200&&y<1000)continue; svg.insertAdjacentHTML('beforeend',`<circle cx="${x}" cy="${y}" r="${1.5+rnd()*3.5}" fill="${rnd()<.6?'#e8b83a':'#ff6a2a'}" opacity="${.5+rnd()*.5}"/>`)}
+</script>
+</body></html>

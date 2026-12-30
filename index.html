@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>由利本荘市民劇団を立ち上げる会</title>
+<title>由利本荘市民劇団を立ち上げる会｜秋田県由利本荘市の市民劇団</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=RocknRoll+One&display=swap">
 
-<meta name="description" content="秋田県由利本荘市の市民劇団です。年齢も経験も問いません。毎月のワークショップと朗読劇の公演を、10代から60代までのメンバーで続けています。見学は無料。2026年11月23日は道の駅岩城「アキタウミヨコ」で朗読劇を上演します。">
+<meta name="description" content="秋田県由利本荘市で、市民劇団をつくる会です。年齢も演劇経験も問いません。毎月のワークショップと公演を、10代から60代までのメンバーで続けています。見学は無料。2027年3月14日、東林寺で演劇公演を行います。">
 <link rel="canonical" href="https://theokamiproject-web.github.io/yact-site/">
 <meta name="theme-color" content="#1A6B60">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231A6B60'/%3E%3Ccircle cx='32' cy='40' r='9' fill='%23FBD87A'/%3E%3Cpath d='M0 56 L18 40 L28 47 L40 30 L52 44 L64 36 L64 64 L0 64 Z' fill='%23157A6B'/%3E%3Cpath d='M40 30 L47 37 L43 38 L40 35 L36 39 L33 36 Z' fill='%23EEF7F4'/%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
 <meta property="og:site_name" content="由利本荘市民劇団を立ち上げる会">
 <meta property="og:url" content="https://theokamiproject-web.github.io/yact-site/">
 <meta property="og:title" content="演劇、やってみない？｜由利本荘市民劇団を立ち上げる会">
-<meta property="og:description" content="秋田県由利本荘市の市民劇団です。年齢も経験も問いません。毎月のワークショップと朗読劇の公演を、10代から60代までのメンバーで続けています。見学は無料。2026年11月23日は道の駅岩城「アキタウミヨコ」で朗読劇を上演します。">
+<meta property="og:description" content="秋田県由利本荘市で、市民劇団をつくる会です。年齢も演劇経験も問いません。毎月のワークショップと公演を、10代から60代までのメンバーで続けています。見学は無料。2027年3月14日、東林寺で演劇公演を行います。">
 <meta property="og:image" content="https://theokamiproject-web.github.io/yact-site/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -175,6 +175,14 @@ h2{font-family:var(--pop);font-weight:400;font-size:clamp(22px,4.4vw,28px);
 .ev.soon .ev-d b{color:var(--green)}
 .ev.soon{background:linear-gradient(90deg,rgba(154,91,16,.10),rgba(154,91,16,0) 62%)}
 .ev.past{display:none}   /* 終わった予定は載せない */
+.okami-fly{display:grid;grid-template-columns:150px 1fr;gap:18px;align-items:center;
+  margin-top:8px;padding:18px 0 22px;border-top:1px solid var(--line)}
+.okami-fly img{width:100%;height:auto;border:1px solid var(--line);background:#fff;display:block}
+.okami-fly p{font-size:14px;color:var(--ink-2);line-height:1.9}
+.okami-fly p a{color:var(--yam-w);font-weight:700}
+.okami-fly.past{display:none}
+.okami-fly p{min-width:0}
+@media (max-width:400px){.okami-fly{grid-template-columns:110px 1fr;gap:14px}}
 .tbd{border-top:1px solid var(--line);padding:24px 0;display:grid;grid-template-columns:118px 1fr;gap:18px}
 .tbd>b{font-family:var(--num);font-weight:900;font-size:20px}
 .tbd p{font-size:14.5px;color:var(--ink-2);line-height:2}
@@ -232,6 +240,7 @@ h2{font-family:var(--pop);font-weight:400;font-size:clamp(22px,4.4vw,28px);
 .engi .cast{grid-column:2;font-size:13.5px;word-break:keep-all;line-break:strict}
 .engi .cast small{font-size:12px;color:var(--mute)}
 .kouen dd .note{font-size:13px;color:var(--mute)}
+.kouen > p.note{font-size:13.5px;color:var(--mute);margin:14px 0 0;line-height:1.8}
 .engi li+li{border-top:1px dotted var(--line);padding-top:12px}
 .kouen dd{margin:0;color:var(--ink-2)}
 .boshu{margin-top:28px;border:2px solid var(--green);padding:24px 24px 26px}
@@ -489,6 +498,33 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
   if(!r && "IntersectionObserver" in window){ document.documentElement.className += " js-anim"; }
 }catch(e){}})();
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "PerformingGroup",
+  "name": "由利本荘市民劇団を立ち上げる会",
+  "alternateName": "Y-ACT",
+  "url": "https://theokamiproject-web.github.io/yact-site/",
+  "image": "https://theokamiproject-web.github.io/yact-site/img/og.png",
+  "description": "秋田県由利本荘市で、市民劇団をつくる会です。年齢も演劇経験も問いません。毎月のワークショップと公演を、10代から60代までのメンバーで続けています。見学は無料。2027年3月14日、東林寺で演劇公演を行います。",
+  "foundingDate": "2024-10-01",
+  "founder": {
+    "@type": "Person",
+    "name": "真坂雅"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "由利本荘市",
+    "addressRegion": "秋田県",
+    "addressCountry": "JP"
+  },
+  "areaServed": "秋田県由利本荘市",
+  "email": "theokamiproject@gmail.com",
+  "sameAs": [
+    "https://lin.ee/xSWLOJ2g"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -506,11 +542,10 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
       <a class="line" href="https://lin.ee/xSWLOJ2g" target="_blank" rel="noopener">LINE</a>
     </nav>
 
-    <a class="next-show" id="next-show" data-until="2026-11-23T17:00"
-       href="https://docs.google.com/forms/d/e/1FAIpQLSc9NlFPtxZid80DMvs8ZNgQDLFhs5-PE1PUmylOlO-fDP51JQ/viewform" target="_blank" rel="noopener">
-      <b>11月23日<small>（月・祝）</small></b>
-      <span>アキタウミヨコお座敷シアター　入場無料</span>
-      <em>ご予約はこちら</em>
+    <a class="next-show" id="next-show" data-until="2026-12-28T15:00" href="ws2026/">
+      <b>12月26日<small>（土）</small>〜28日<small>（月）</small></b>
+      <span>3都市ワークショップ　1コマ500円</span>
+      <em>申し込みはこちら</em>
     </a>
 
     <h1>演劇、<br>やってみない？</h1>
@@ -642,12 +677,12 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
         <p class="ev-note">前日の11/7とは場所が違います（岩城です）</p>
       </div>
     </li>
-    <li class="ev rv" data-start="2026-11-14T13:00" data-end="2026-11-14T17:00" data-slots="">
+    <li class="ev rv" data-start="2026-11-14T13:00" data-end="2026-11-14T18:30" data-slots="13:00-18:30|朗読劇稽古|無料">
       <div class="ev-d"><b>11/14</b><span>土</span></div>
       <div>
         <p class="ev-t">朗読劇稽古</p>
-        <p class="ev-time">時間は調整中です</p>
-        <p class="ev-pl">市民交流学習センター</p>
+        <p class="ev-time">13:00-18:30</p>
+        <p class="ev-pl">岩城会館　鶴潟の間</p>
       </div>
     </li>
     <li class="ev rv" data-start="2026-11-15T13:00" data-end="2026-11-15T16:45" data-slots="13:00-14:45|ワークショップ 1コマ目|2,000円;15:00-16:45|ワークショップ 2コマ目|2,000円">
@@ -655,24 +690,32 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
       <div>
         <p class="ev-t">ワークショップ（2コマ）</p>
         <p class="ev-time">13:00-14:45 ／ 15:00-16:45</p>
-        <p class="ev-pl">市民交流学習センター</p>
+        <p class="ev-pl">市民交流学習センター 第1研修室</p>
         <p class="ev-note">1コマ 2,000円／はじめての方・見学の方・高校生以下は無料</p>
       </div>
     </li>
-    <li class="ev rv" data-start="2026-11-21T13:00" data-end="2026-11-21T18:00" data-slots="">
+    <li class="ev rv" data-start="2026-11-20T18:00" data-end="2026-11-20T22:00" data-slots="18:00-22:00|朗読劇稽古（夜）|無料">
+      <div class="ev-d"><b>11/20</b><span>金</span></div>
+      <div>
+        <p class="ev-t">朗読劇稽古（夜）</p>
+        <p class="ev-time">18:00-22:00</p>
+        <p class="ev-pl">市民交流学習センター 第1研修室</p>
+      </div>
+    </li>
+    <li class="ev rv" data-start="2026-11-21T13:00" data-end="2026-11-21T18:30" data-slots="13:00-18:30|朗読劇稽古|無料">
       <div class="ev-d"><b>11/21</b><span>土</span></div>
       <div>
         <p class="ev-t">朗読劇稽古</p>
-        <p class="ev-time">時間は調整中です</p>
-        <p class="ev-pl">市民交流学習センター</p>
+        <p class="ev-time">13:00-18:30</p>
+        <p class="ev-pl">市民交流学習センター 第1・第2研修室</p>
       </div>
     </li>
-    <li class="ev rv" data-start="2026-11-22T13:00" data-end="2026-11-22T18:00" data-slots="">
+    <li class="ev rv" data-start="2026-11-22T13:00" data-end="2026-11-22T18:00" data-slots="13:00-18:00|最終稽古|無料">
       <div class="ev-d"><b>11/22</b><span>日</span></div>
       <div>
         <p class="ev-t">最終稽古</p>
-        <p class="ev-time">時間は調整中です</p>
-        <p class="ev-pl">市民交流学習センター</p>
+        <p class="ev-time">13:00-18:00</p>
+        <p class="ev-pl">岩城会館　鶴潟の間</p>
       </div>
     </li>
     <li class="ev rv" data-start="2026-11-23T11:00" data-end="2026-11-23T16:00" data-slots="11:00-16:00|本番 アキタウミヨコお座敷シアター|無料">
@@ -684,7 +727,44 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
         <p class="ev-note">温泉「港の湯」の大広間ではありません／入場無料・カンパ制</p>
       </div>
     </li>
+    <li class="ev rv" data-start="2026-12-26T12:30" data-end="2026-12-26T15:00" data-slots="12:30-13:30|演劇ワークショップ|500円;13:45-15:00|声・歌唱ワークショップ|500円">
+      <div class="ev-d"><b>12/26</b><span>土</span></div>
+      <div>
+        <p class="ev-t" style="word-break:keep-all">【OKAMI企画 主催】<br>演劇＋歌唱ワークショップ（にかほ市）</p>
+        <p class="ev-time">12:30-13:30 演劇（真坂 雅）<br>13:45-15:00 声・歌唱（マスムラエミコ）</p>
+        <p class="ev-pl">仁賀保勤労青少年ホーム 視聴覚室／音楽ホール</p>
+        <p class="ev-note"><span style="display:inline-block">1コマ500円／60歳以上無料／</span><span style="display:inline-block">立ち上げる会のU18会員は無料</span></p>
+        <p class="ev-pl">立ち上げる会のメンバーも参加できます。くわしい内容と申し込みは<a href="ws2026/" style="color:var(--yam-w);font-weight:700">申込ページ</a>から（当日参加もOK）</p>
+      </div>
+    </li>
+    <li class="ev rv" data-start="2026-12-27T15:30" data-end="2026-12-27T17:45" data-slots="15:30-16:30|演劇ワークショップ|500円;16:45-17:45|初心者向けダンスワークショップ|500円">
+      <div class="ev-d"><b>12/27</b><span>日</span></div>
+      <div>
+        <p class="ev-t" style="word-break:keep-all">【OKAMI企画 主催】<br>演劇＋ダンスワークショップ（由利本荘市）</p>
+        <p class="ev-time">15:30-16:30 演劇（真坂 雅）<br>16:45-17:45 初心者向けダンス（IGA）</p>
+        <p class="ev-pl">由利本荘市文化交流館カダーレ ギャラリー1・2</p>
+        <p class="ev-note"><span style="display:inline-block">1コマ500円／60歳以上無料／</span><span style="display:inline-block">立ち上げる会のU18会員は無料</span></p>
+        <p class="ev-pl">立ち上げる会のメンバーも参加できます。くわしい内容と申し込みは<a href="ws2026/" style="color:var(--yam-w);font-weight:700">申込ページ</a>から（当日参加もOK）</p>
+      </div>
+    </li>
+    <li class="ev rv" data-start="2026-12-28T12:30" data-end="2026-12-28T14:45" data-slots="12:30-13:30|演劇1コマ目|500円;13:45-14:45|演劇2コマ目|500円">
+      <div class="ev-d"><b>12/28</b><span>月</span></div>
+      <div>
+        <p class="ev-t" style="word-break:keep-all">【OKAMI企画 主催】<br>演劇ワークショップ 2コマ（秋田市）</p>
+        <p class="ev-time">12:30-13:30 ／ 13:45-14:45（真坂 雅）</p>
+        <p class="ev-pl">秋田市西部市民サービスセンター（ウェスター）洋室6・7</p>
+        <p class="ev-note"><span style="display:inline-block">1コマ500円／60歳以上無料／</span><span style="display:inline-block">立ち上げる会のU18会員は無料</span></p>
+        <p class="ev-pl">立ち上げる会のメンバーも参加できます。くわしい内容と申し込みは<a href="ws2026/" style="color:var(--yam-w);font-weight:700">申込ページ</a>から（当日参加もOK）</p>
+      </div>
+    </li>
   </ul>
+
+  <div class="okami-fly rv" data-until="2026-12-28T15:00">
+    <a href="okami_ws_2026.pdf" target="_blank" rel="noopener">
+      <img src="img/okami-ws-2026.jpg" alt="OKAMI企画 主催 秋田3都市巡回「声とからだであそぶ3日間」チラシ。2026年12月26日から28日、にかほ市・由利本荘市・秋田市" width="639" height="904" loading="lazy" decoding="async">
+    </a>
+    <p>【OKAMI企画 主催】<br>「声とからだであそぶ3日間」<br>12/26〜28のチラシです。<br><a href="ws2026/">申込ページを開く</a><br><a href="okami_ws_2026.pdf" target="_blank" rel="noopener">チラシを開く（PDF）</a></p>
+  </div>
 
   <div class="tbd solo">
     <p>以降のスケジュールは調整中です。決まりしだい、このページと公式LINEでお知らせします。</p>
@@ -743,8 +823,22 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
 <section id="kouen" class="wrap">
   <div class="h-rule"><h2>公演</h2></div>
   <div class="kouen rv">
-    <div class="cd" id="cd">2026年11月23日（月・祝）開催</div>
-    <h3>朗読劇公演<br>道の駅岩城「アキタウミヨコ」</h3>
+    <div class="cd" id="cd">2027年3月14日（日）開催</div>
+    <h3>旗揚げプレ公演<br><span style="display:inline-block">『ふるさと組曲』</span></h3>
+    <dl>
+      <dt>日時</dt><dd>2027年3月14日（日）<br>14:00／17:00の2回公演</dd>
+      <dt>会場</dt><dd>東林寺（由利本荘市）</dd>
+      <dt>作・演出</dt><dd>寺戸隆之<span class="note">（ノアノオモチャバコ）</span><br>新作書き下ろし</dd>
+      <dt>入場</dt><dd>無料（カンパ制）</dd>
+    </dl>
+    <p class="note">出演者・ご予約の方法は、決まりしだい<span style="display:inline-block">このページと公式LINEで</span><span style="display:inline-block">お知らせします。</span></p>
+  </div>
+
+  <details class="fold">
+    <summary>終了した公演：<span style="display:inline-block">11月23日</span><span style="display:inline-block">アキタウミヨコお座敷シアター</span></summary>
+  <div class="kouen rv">
+    <div class="cd">2026年11月23日（月・祝）開催　終了しました</div>
+    <h3>朗読劇公演<br>道の駅岩城<span style="display:inline-block">「アキタウミヨコ」</span></h3>
     <dl>
       <dt>日時</dt><dd>2026年11月23日（月・祝）　1日3回公演<br><span class="note">各回入れ替え制／開場は各回の開演30分前</span></dd>
       <dt>演目</dt><dd>
@@ -760,14 +854,14 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
       <dt>会場</dt><dd>道の駅岩城「アキタウミヨコ」本館2階大広間【日本海】<br><span style="color:var(--yam-w);font-size:13.5px;font-weight:700">※ 岩城温泉「港の湯」の大広間ではありません。本館の2階です。</span></dd>
       <dt>脚本・演出</dt><dd>寺戸隆之<span class="note">（ノアノオモチャバコ）</span></dd>
       <dt>MC</dt><dd>真坂 雅</dd>
-      <dt>ご予約</dt><dd>ご予約は回ごとに承ります。ご希望の回をお選びください。（複数回のご予約もできます）</dd>
     </dl>
     <div class="fee"><b>入場無料（カンパ制）</b>
-    <p>お食事券付きチケット（1000円）もご予約可能です。<br>
+    <p>観劇は無料。お食事券セット（任意・1,000円・当日払い）もあります。<br>
     ご飯や温泉の前後に、ふらりと朗読を楽しみませんか？<br>
     お一人でも、ご家族やご友人とでも楽しめる作品たちをお届けします。</p></div>
-    <a class="btn-w" href="https://docs.google.com/forms/d/e/1FAIpQLSc9NlFPtxZid80DMvs8ZNgQDLFhs5-PE1PUmylOlO-fDP51JQ/viewform" target="_blank" rel="noopener">ご予約フォームへ（入場無料）</a>
+    <p class="pdf-link"><a href="umiyoko-flyer.pdf" download="アキタウミヨコお座敷シアター_チラシ.pdf">公演チラシをダウンロード（PDF・約0.8MB）</a></p>
   </div>
+  </details>
 
   <div class="tbd">
     <b class="num">この先</b>
@@ -812,7 +906,7 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
     </div>
   </details>
 
-  <p class="sub">2025年、旧8市町をひと月ずつまわりました。由利本荘市の「住みつづけたいまちづくり事業補助金」に採択され、教育委員会にも後押しをいただいています。</p>
+  <p class="sub">2025年、旧8市町をひと月ずつまわりました。由利本荘市の「ともしび元気プログラム事業」の補助を受け、教育委員会にも後押しをいただいています。</p>
 
   <div class="stats rv">
     <div><b data-count="178" data-suffix="名">178名</b><span>2025年に参加された方（のべ）</span></div>
@@ -888,7 +982,7 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
 <section id="tsukuru" class="wrap">
   <div class="h-rule"><h2>一緒につくる</h2></div>
   <ul class="make">
-    <li class="rv"><b>サポーターになる</b><span>個人のサポーターは年額3,000円です。企業として応援してくださる場合は年額10,000円から承っています。公演のパンフレットと、<a href="#ouen" style="color:var(--yam-w);font-weight:700">このページのいちばん下</a>に、お名前とロゴを掲載させていただきます。社員のみなさまのワークショップ参加もできます。</span></li>
+    <li class="rv"><b>サポーターになる</b><span>個人のサポーターは年額3,000円です。企業として応援してくださる場合は年額10,000円から承っています。公演のパンフレットと、<a href="#ouen" style="color:var(--yam-w);font-weight:700">このページのいちばん下</a>に、広告を掲載させていただきます（大きさはご相談ください）。社員のみなさまのワークショップ参加もできます。</span></li>
   </ul>
   <div class="chirashi rv">
     <h3>チラシ</h3>
@@ -906,7 +1000,7 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
     <a class="btn-w" href="chirashi_2026.pdf" download="由利本荘市民劇団チラシ_2026.pdf">チラシをダウンロード（PDF・約1.5MB）</a>
   </div>
 
-  <p class="irai">ワークショップ・講演のご依頼は、会長・真坂が代表を務める<a href="https://theokamiproject.jimdofree.com/" target="_blank" rel="noopener">OKAMI企画</a>で承っています。地域住民向け・子ども向けのコミュニケーション講座、教育従事者向けの研修、学校・公民館・施設への出張に対応しています。</p>
+  <p class="irai">ワークショップ・講演のご依頼は、会長・真坂が代表を務める<a href="https://theokamiproject-web.github.io/" target="_blank" rel="noopener">OKAMI企画</a>で承っています。地域住民向け・子ども向けのコミュニケーション講座、教育従事者向けの研修、学校・公民館・施設への出張に対応しています。</p>
   <a class="btn-w" href="https://lin.ee/xSWLOJ2g" target="_blank" rel="noopener">公式LINEを友だち追加</a>
 </section>
 
@@ -917,13 +1011,13 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
     <div class="cols">
       <div id="ouen">
         <h3>後援</h3>
-        <p>秋田県教育委員会　／　由利本荘市教育委員会　／　秋田魁新報社</p>
+        <p>秋田県教育委員会　／　由利本荘市　／　由利本荘市教育委員会　／　にかほ市教育委員会　／　秋田魁新報社</p>
         <h3 style="margin-top:22px">助成</h3>
         <p>秋田県芸術文化振興基金助成事業<br>住みつづけたいまちづくり事業（由利本荘市）</p>
         <h3 style="margin-top:22px">応援してくださる企業・団体</h3>
         <div class="ouen-slot">
           <p class="ouen-names">二田 耕平　／　小杉 利洋</p>
-          <p>この欄に、応援してくださる企業・団体さまのお名前とロゴを掲載します。<br>
+          <p>この欄に、応援してくださる企業・団体さまの広告を掲載します。<br>
           年額10,000円から承っています。<a href="mailto:theokamiproject@gmail.com">ご連絡はこちら</a></p>
         </div>
       </div>
@@ -957,8 +1051,7 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
 
 <div class="bar">
   <p>観に来る方も、やってみたい方も。</p>
-  <a class="b-show" id="bar-show" data-until="2026-11-23T17:00"
-     href="https://docs.google.com/forms/d/e/1FAIpQLSc9NlFPtxZid80DMvs8ZNgQDLFhs5-PE1PUmylOlO-fDP51JQ/viewform" target="_blank" rel="noopener">11/23を予約する</a>
+  <a class="b-show" id="bar-show" data-until="2026-12-28T15:00" href="ws2026/">12月のWSに申し込む</a>
   <a class="b-join" href="https://lin.ee/xSWLOJ2g" target="_blank" rel="noopener">LINEで見学</a>
 </div>
 
@@ -971,13 +1064,13 @@ a.btn-w{display:inline-block;margin-top:16px;background:var(--green);color:var(-
   try{
     var el = document.getElementById("cd");
     if(el){
-      var target = new Date(2026,10,23);
+      var target = new Date(2027,2,14);
       var now = new Date();
       var d0 = new Date(now.getFullYear(),now.getMonth(),now.getDate());
       var days = Math.round((target - d0)/86400000);
-      if(days > 0){ el.textContent = "11月23日まで あと" + days + "日"; }
+      if(days > 0){ el.textContent = "3月14日まで あと" + days + "日"; }
       else if(days === 0){ el.textContent = "本日、開催します"; }
-      else { el.textContent = "2026年11月23日 開催"; }
+      else { el.textContent = "2027年3月14日 開催"; }
     }
   }catch(e){}
 

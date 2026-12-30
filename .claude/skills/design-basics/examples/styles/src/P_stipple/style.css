@@ -1,0 +1,19 @@
+/* 版面表（A4縦・両面）『離れて見れば』架空公演
+   判型：A4 210×297mm＋塗り足し3mm＝216×303mm。座標は塗り足し込み。左右の余白12mm
+   おもて：主役は中央、題名は縦組み3字ずつを左右に引き離す（1字33mm）。うら：上40%が点、下が文章
+   本文 Zen Kaku Gothic New 500 10.5pt・行送り1.8（濃い地に白字なので細くしない） */
+@font-face{font-family:Ant;src:url(fonts/Antique400.ttf)}
+@font-face{font-family:Zen;src:url(fonts/Zen500.ttf);font-weight:500}
+@font-face{font-family:Zen;src:url(fonts/Zen700.ttf);font-weight:700}
+@page{size:216mm 303mm;margin:0}
+:root{--ground:#2A0E1A;--ink:#F8E9D8;--y:#FFCE3A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#888}
+body{font-family:Zen,sans-serif;font-weight:500;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:216mm;height:303mm;overflow:hidden;background:var(--ground);break-after:page}
+.page:last-child{break-after:auto}
+.art{position:absolute;left:0;top:0;width:216mm;height:303mm;display:block}
+.abs{position:absolute}
+.ant{font-family:Ant;font-weight:400}
+.v{writing-mode:vertical-rl}
+b{font-weight:700}
